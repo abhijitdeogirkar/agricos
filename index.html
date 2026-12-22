@@ -214,7 +214,7 @@
       font-weight: 800; padding: 4px 14px; border-radius: 8px;
       font-size: 0.92rem; letter-spacing: 0.5px; margin-bottom: 10px;
     }
-    .pass-qr-box { background: #fff; padding: 10px; border-radius: 12px; display: inline-block; }
+    .pass-qr-box { background: #fff; padding: 10px; border-radius: 12px; display: inline-block; line-height: 0; }
     .pass-footer {
       background: #f59e0b; color: #064e3b; text-align: center;
       padding: 7px 6px 4px; font-weight: 800; font-size: 0.82rem;
@@ -731,6 +731,71 @@
     }
   }
 
+  // PNG आणि PDF डाउनलोडमध्ये १००% अचूक दिसण्यासाठी शुद्ध HTML ब्लॉक्समध्ये QR कोड तयार करणे
+  function renderPassQR(text) {
+    const qrBox = document.getElementById('qrcode');
+    qrBox.innerHTML = '';
+    const str = String(text || '').trim();
+    if (!str || typeof QRCode === 'undefined') return;
+
+    const tmp = document.createElement('div');
+    const qr = new QRCode(tmp, {
+      text: str,
+      width: 130,
+      height: 130,
+      colorDark: "#064e3b",
+      colorLight: "#ffffff",
+      correctLevel: QRCode.CorrectLevel.H
+    });
+
+    if (qr && qr._oQRCode && typeof qr._oQRCode.getModuleCount === 'function') {
+      const model = qr._oQRCode;
+      const count = model.getModuleCount();
+      const cell = Math.max(2, Math.floor(136 / count));
+      const size = count * cell;
+
+      const wrap = document.createElement('div');
+      wrap.style.position = 'relative';
+      wrap.style.width = size + 'px';
+      wrap.style.height = size + 'px';
+      wrap.style.backgroundColor = '#ffffff';
+      wrap.style.margin = '0 auto';
+
+      const frag = document.createDocumentFragment();
+      for (let r = 0; r < count; r++) {
+        let c = 0;
+        while (c < count) {
+          if (model.isDark(r, c)) {
+            let run = 1;
+            while (c + run < count && model.isDark(r, c + run)) run++;
+            const block = document.createElement('div');
+            block.style.position = 'absolute';
+            block.style.left = (c * cell) + 'px';
+            block.style.top = (r * cell) + 'px';
+            block.style.width = (run * cell) + 'px';
+            block.style.height = cell + 'px';
+            block.style.backgroundColor = '#064e3b';
+            frag.appendChild(block);
+            c += run;
+          } else {
+            c++;
+          }
+        }
+      }
+      wrap.appendChild(frag);
+      qrBox.appendChild(wrap);
+    } else {
+      new QRCode(qrBox, {
+        text: str,
+        width: 130,
+        height: 130,
+        colorDark: "#064e3b",
+        colorLight: "#ffffff",
+        correctLevel: QRCode.CorrectLevel.H
+      });
+    }
+  }
+
   (function populateYears() {
     const sel = document.getElementById('admissionYear');
     sel.innerHTML = '<option value="">निवडा...</option>';
@@ -1101,18 +1166,7 @@
     document.getElementById('posterName').textContent = info.fullName;
     document.getElementById('posterTaluka').textContent = `${info.occupationType} | ता. ${info.taluka}, जि. वाशिम`;
 
-    const qrBox = document.getElementById('qrcode');
-    qrBox.innerHTML = '';
-    if (typeof QRCode !== 'undefined') {
-      new QRCode(qrBox, {
-        text: currentRegId,
-        width: 130,
-        height: 130,
-        colorDark: "#064e3b",
-        colorLight: "#ffffff",
-        correctLevel: QRCode.CorrectLevel.H
-      });
-    }
+    renderPassQR(currentRegId);
 
     document.getElementById('resultSection').classList.remove('hidden');
 
@@ -1185,7 +1239,7 @@
     try {
       const fId = safeFileId(currentRegId);
       const el = document.getElementById('statusPosterCard');
-      const canvas = await html2canvas(el, { scale: 2.5, useCORS: true, backgroundColor: null });
+      const canvas = await html2canvas(el, { scale: 2, useCORS: true, backgroundColor: null });
       const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
       const file = new File([blob], `Agricos_Status_${fId}.png`, { type: 'image/png' });
 
@@ -1212,7 +1266,7 @@
       return;
     }
     const el = document.getElementById(elementId);
-    const canvas = await html2canvas(el, { scale: 2.5, useCORS: true, backgroundColor: null });
+    const canvas = await html2canvas(el, { scale: 2, useCORS: true, backgroundColor: null });
     const link = document.createElement('a');
     link.download = filename;
     link.href = canvas.toDataURL('image/png');
@@ -1227,7 +1281,7 @@
     }
     const el = document.getElementById('entryPassCard');
     const stripEl = document.getElementById('pdfMapStrip');
-    const canvas = await html2canvas(el, { scale: 2.5, useCORS: true, backgroundColor: null });
+    const canvas = await html2canvas(el, { scale: 2, useCORS: true, backgroundColor: null });
 
     const { jsPDF } = window.jspdf;
     const pdfWidth = 105;
