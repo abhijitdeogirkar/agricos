@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>राज्य ॲग्रीकॉस दिन २०२६ - वाशिम जिल्हा नोंदणी</title>
+  <title>राज्य ॲग्रीकॉस दिन २०२६ - वत्सगुल्म ॲग्रीकॉस युनियन, वाशिम</title>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
@@ -12,7 +12,6 @@
       --primary: #14532d;
       --primary-light: #166534;
       --gold: #d97706;
-      --gold-light: #fef3c7;
       --bg: #f0fdf4;
       --card: #ffffff;
       --text: #1f2937;
@@ -23,19 +22,19 @@
 
     header {
       background: linear-gradient(135deg, #064e3b, #166534);
-      color: #fff; text-align: center; padding: 20px 15px;
+      color: #fff; text-align: center; padding: 18px 14px;
       border-bottom: 4px solid #f59e0b;
     }
-    header h1 { margin: 0; font-size: 1.35rem; color: #fde68a; }
-    header p { margin: 5px 0 0; font-size: 0.9rem; opacity: 0.95; }
+    header h1 { margin: 0; font-size: 1.3rem; color: #fde68a; }
+    header p { margin: 5px 0 0; font-size: 0.88rem; opacity: 0.95; }
 
-    .container { max-width: 650px; margin: 16px auto; padding: 0 12px; }
+    .container { max-width: 660px; margin: 16px auto; padding: 0 12px; }
 
     .tabs { display: flex; gap: 8px; margin-bottom: 16px; }
     .tab-btn {
-      flex: 1; padding: 12px; border: 2px solid var(--primary);
+      flex: 1; padding: 12px 8px; border: 2px solid var(--primary);
       background: #fff; color: var(--primary); font-weight: 700;
-      border-radius: 10px; cursor: pointer; font-size: 0.95rem;
+      border-radius: 10px; cursor: pointer; font-size: 0.92rem;
     }
     .tab-btn.active { background: var(--primary); color: #fff; }
 
@@ -46,16 +45,17 @@
     .section-title {
       font-size: 1.05rem; font-weight: 700; color: var(--primary);
       border-left: 4px solid var(--gold); padding-left: 10px;
-      margin: 18px 0 12px;
+      margin: 20px 0 10px;
     }
     .section-title:first-child { margin-top: 0; }
+    .section-sub { font-size: 0.82rem; color: #4b5563; margin: -6px 0 12px 14px; }
 
     .form-group { margin-bottom: 13px; }
     label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 5px; }
     .req { color: #dc2626; }
-    input[type="text"], input[type="tel"], input[type="number"], select, textarea {
+    input[type="text"], input[type="tel"], input[type="email"], input[type="number"], select, textarea {
       width: 100%; padding: 10px 12px; border: 1.5px solid var(--border);
-      border-radius: 8px; font-size: 0.95rem; background: #fff;
+      border-radius: 8px; font-size: 0.94rem; background: #fff;
     }
     input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary); }
     input:disabled { background: #e5e7eb; color: #6b7280; }
@@ -64,25 +64,59 @@
     @media (max-width: 500px) { .row { grid-template-columns: 1fr; } }
 
     .checkbox-inline {
-      display: flex; align-items: center; gap: 8px; font-size: 0.85rem;
+      display: flex; align-items: center; gap: 8px; font-size: 0.84rem;
       margin-top: 6px; cursor: pointer; font-weight: 500; color: #374151;
     }
     .checkbox-inline input { width: 17px; height: 17px; accent-color: var(--primary); }
 
+    /* Photo Camera & Gallery Buttons */
     .photo-box {
-      display: flex; align-items: center; gap: 14px;
+      display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
       background: #f9fafb; padding: 12px; border-radius: 10px; border: 1.5px dashed #9ca3af;
     }
     .photo-preview {
-      width: 78px; height: 78px; border-radius: 50%; object-fit: cover;
+      width: 82px; height: 82px; border-radius: 50%; object-fit: cover;
       border: 3px solid var(--primary); background: #e5e7eb; flex-shrink: 0;
     }
+    .photo-actions { display: flex; gap: 8px; flex-wrap: wrap; flex: 1; }
+    .btn-photo {
+      flex: 1; min-width: 120px; padding: 9px 10px; border-radius: 8px;
+      border: 1.5px solid var(--primary); background: #ecfdf5; color: var(--primary);
+      font-weight: 700; font-size: 0.82rem; cursor: pointer; text-align: center;
+    }
+    .btn-photo.cam { background: #fef3c7; border-color: #d97706; color: #92400e; }
 
+    /* Privacy Radio Cards */
+    .privacy-box { background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 10px; margin-bottom: 14px; }
+    .radio-option {
+      display: flex; align-items: flex-start; gap: 9px; padding: 8px;
+      border-radius: 8px; cursor: pointer; font-size: 0.84rem; line-height: 1.4; font-weight: 500;
+    }
+    .radio-option:hover { background: #ecfdf5; }
+    .radio-option input { margin-top: 3px; width: 17px; height: 17px; accent-color: var(--primary); flex-shrink: 0; }
+
+    /* Skills & Custom Tag Adder */
     .skills-grid {
       display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px;
       background: #f9fafb; padding: 10px; border-radius: 8px; border: 1px solid #e5e7eb;
     }
+    @media (max-width: 460px) { .skills-grid { grid-template-columns: 1fr; } }
     .skill-item { display: flex; align-items: center; gap: 6px; font-size: 0.84rem; cursor: pointer; }
+    .custom-skill-row { display: flex; gap: 8px; margin-top: 8px; }
+    .btn-add-tag {
+      padding: 0 14px; background: var(--primary); color: #fff; border: none;
+      border-radius: 8px; font-weight: 700; cursor: pointer; white-space: nowrap;
+    }
+    .tag-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .tag-chip {
+      background: #dcfce7; color: #14532d; border: 1px solid #86efac;
+      padding: 4px 10px; border-radius: 20px; font-size: 0.8rem; font-weight: 600;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .tag-chip button {
+      background: none; border: none; color: #dc2626; font-weight: 800;
+      cursor: pointer; padding: 0; font-size: 0.9rem;
+    }
 
     .note-box {
       background: #fef3c7; border: 1px solid #f59e0b; color: #92400e;
@@ -91,53 +125,57 @@
 
     .btn-submit {
       width: 100%; padding: 14px; background: linear-gradient(135deg, #15803d, #14532d);
-      color: #fff; border: none; border-radius: 10px; font-size: 1.05rem;
+      color: #fff; border: none; border-radius: 10px; font-size: 1.02rem;
       font-weight: 700; cursor: pointer; margin-top: 10px;
     }
     .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; }
     .btn-download {
       width: 100%; padding: 12px; background: #d97706; color: #fff;
-      border: none; border-radius: 10px; font-size: 0.98rem; font-weight: 700;
+      border: none; border-radius: 10px; font-size: 0.96rem; font-weight: 700;
       cursor: pointer; margin-top: 10px;
     }
-
     .hidden { display: none !important; }
 
     /* ===== MULTIPLEX ENTRY PASS DESIGN ===== */
     .pass-wrapper {
       background: linear-gradient(160deg, #064e3b 0%, #14532d 60%, #166534 100%);
       color: #fff; border-radius: 18px; overflow: hidden;
-      border: 3px solid #f59e0b; max-width: 390px; margin: 0 auto;
+      border: 3px solid #f59e0b; max-width: 400px; margin: 0 auto;
       box-shadow: 0 10px 25px rgba(0,0,0,0.2);
     }
     .pass-header {
-      background: rgba(0,0,0,0.25); padding: 14px; text-align: center;
+      background: rgba(0,0,0,0.25); padding: 12px 10px; text-align: center;
       border-bottom: 2px dashed rgba(253,230,138,0.5);
     }
     .pass-header .tag {
       display: inline-block; background: #f59e0b; color: #064e3b;
-      font-weight: 800; font-size: 0.72rem; padding: 3px 10px; border-radius: 20px;
-      margin-bottom: 5px;
+      font-weight: 800; font-size: 0.7rem; padding: 3px 10px; border-radius: 20px; margin-bottom: 4px;
     }
-    .pass-header h2 { margin: 2px 0; font-size: 1.15rem; color: #fde68a; }
-    .pass-header p { margin: 0; font-size: 0.8rem; opacity: 0.9; }
+    .pass-header h2 { margin: 2px 0; font-size: 1.08rem; color: #fde68a; }
+    .pass-header p { margin: 0; font-size: 0.78rem; opacity: 0.95; }
 
-    .pass-body { padding: 18px 16px; text-align: center; }
+    .pass-visual-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 12px 6px; gap: 6px;
+    }
+    .side-graphic {
+      width: 78px; height: 96px; object-fit: contain;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.4));
+    }
     .pass-photo {
       width: 96px; height: 96px; border-radius: 50%; object-fit: cover;
-      border: 4px solid #fbbf24; margin-bottom: 10px; background: #fff;
+      border: 4px solid #fbbf24; background: #fff; flex-shrink: 0;
     }
-    .pass-name { font-size: 1.25rem; font-weight: 800; margin: 0; color: #fff; }
-    .pass-meta { font-size: 0.85rem; color: #d1fae5; margin: 4px 0 10px; }
+
+    .pass-body { padding: 4px 14px 16px; text-align: center; }
+    .pass-name { font-size: 1.2rem; font-weight: 800; margin: 4px 0 0; color: #fff; }
+    .pass-meta { font-size: 0.84rem; color: #d1fae5; margin: 4px 0 8px; }
     .pass-id-badge {
       display: inline-block; background: #fef3c7; color: #78350f;
-      font-weight: 800; padding: 5px 14px; border-radius: 8px;
-      font-size: 0.95rem; letter-spacing: 0.5px; margin-bottom: 14px;
+      font-weight: 800; padding: 4px 14px; border-radius: 8px;
+      font-size: 0.92rem; letter-spacing: 0.5px; margin-bottom: 12px;
     }
-    .pass-qr-box {
-      background: #fff; padding: 12px; border-radius: 12px;
-      display: inline-block; margin-bottom: 8px;
-    }
+    .pass-qr-box { background: #fff; padding: 10px; border-radius: 12px; display: inline-block; }
     .pass-footer {
       background: #f59e0b; color: #064e3b; text-align: center;
       padding: 8px; font-weight: 800; font-size: 0.82rem;
@@ -145,28 +183,35 @@
 
     /* ===== I AM ATTENDING POSTER DESIGN ===== */
     .poster-wrapper {
-      width: 360px; max-width: 100%; margin: 0 auto;
+      width: 380px; max-width: 100%; margin: 0 auto;
       background: radial-gradient(circle at top, #166534, #052e16);
-      border: 5px solid #f59e0b; border-radius: 16px; padding: 20px 16px;
-      text-align: center; color: #fff; position: relative;
+      border: 5px solid #f59e0b; border-radius: 16px; padding: 16px 12px;
+      text-align: center; color: #fff;
     }
     .poster-top-badge {
       background: #f59e0b; color: #052e16; font-weight: 800;
-      display: inline-block; padding: 4px 14px; border-radius: 20px; font-size: 0.78rem;
+      display: inline-block; padding: 4px 14px; border-radius: 20px; font-size: 0.76rem;
     }
-    .poster-title { color: #fde68a; font-size: 1.25rem; font-weight: 800; margin: 10px 0 4px; }
-    .poster-sub { font-size: 0.85rem; color: #dcfce7; margin: 0 0 14px; }
+    .poster-title { color: #fde68a; font-size: 1.18rem; font-weight: 800; margin: 8px 0 2px; }
+    .poster-sub { font-size: 0.8rem; color: #dcfce7; margin: 0 0 10px; }
+    .poster-visual-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px; margin: 6px 0;
+    }
+    .poster-side-img {
+      width: 82px; height: 105px; object-fit: contain;
+      filter: drop-shadow(0 2px 5px rgba(0,0,0,0.45));
+    }
     .poster-photo {
-      width: 120px; height: 120px; border-radius: 50%; object-fit: cover;
-      border: 4px solid #fbbf24; box-shadow: 0 0 0 5px rgba(251,191,36,0.25);
+      width: 112px; height: 112px; border-radius: 50%; object-fit: cover;
+      border: 4px solid #fbbf24; box-shadow: 0 0 0 4px rgba(251,191,36,0.25); flex-shrink: 0;
     }
     .poster-quote {
       background: rgba(255,255,255,0.12); border-radius: 10px;
-      padding: 10px; margin: 14px 0 10px; font-size: 0.92rem; font-weight: 600;
+      padding: 9px; margin: 10px 0 8px; font-size: 0.88rem; font-weight: 600;
       color: #fef3c7; border: 1px solid rgba(253,230,138,0.4);
     }
-    .poster-name { font-size: 1.15rem; font-weight: 800; margin: 6px 0 2px; color: #fff; }
-    .poster-taluka { font-size: 0.82rem; color: #a7f3d0; margin: 0 0 12px; }
+    .poster-name { font-size: 1.12rem; font-weight: 800; margin: 4px 0 2px; color: #fff; }
+    .poster-taluka { font-size: 0.8rem; color: #a7f3d0; margin: 0 0 10px; }
     .poster-bottom {
       border-top: 1px solid rgba(255,255,255,0.25); padding-top: 8px;
       font-size: 0.78rem; color: #fde68a; font-weight: 700;
@@ -177,13 +222,13 @@
 
 <header>
   <h1>🌾 राज्य ॲग्रीकॉस – कृषी विद्यार्थी दिन २०२६</h1>
-  <p>२७ डिसेंबर २०२६ | वाशिम जिल्हा ॲग्रीकॉस वार्षिक संमेलन नोंदणी</p>
+  <p>२७ डिसेंबर २०२६ | वत्सगुल्म ॲग्रीकॉस युनियन, वाशिम</p>
 </header>
 
 <div class="container">
   <div class="tabs">
     <button class="tab-btn active" id="tabReg" onclick="switchTab('register')">📝 नवीन नोंदणी</button>
-    <button class="tab-btn" id="tabFind" onclick="switchTab('find')">🎟️ माझा पास शोधा</button>
+    <button class="tab-btn" id="tabFind" onclick="switchTab('find')">🔍 माझे रजिस्ट्रेशन शोधा</button>
   </div>
 
   <!-- ================= नोंदणी फॉर्म ================= -->
@@ -195,9 +240,15 @@
         <label>तुमचा फोटो (पास व पोस्टरसाठी) <span class="req">*</span></label>
         <div class="photo-box">
           <img id="photoPreview" class="photo-preview" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='80'><rect width='100%' height='100%' fill='%23d1d5db'/><text x='50%' y='54%' dominant-baseline='middle' text-anchor='middle' font-size='12' fill='%234b5563'>फोटो</text></svg>" alt="Preview">
-          <div>
-            <input type="file" id="photoInput" accept="image/*" required>
-            <div style="font-size:0.75rem; color:#6b7280; margin-top:4px;">फोटो आपोआप क्रॉप व कॉम्प्रेस होईल.</div>
+          <div class="photo-actions">
+            <label class="btn-photo cam">
+              📷 कॅमेऱ्याने काढा
+              <input type="file" id="cameraInput" accept="image/*" capture="user" style="display:none;">
+            </label>
+            <label class="btn-photo">
+              🖼️ गॅलरीतून निवडा
+              <input type="file" id="galleryInput" accept="image/*" style="display:none;">
+            </label>
           </div>
         </div>
       </div>
@@ -223,6 +274,10 @@
 
       <div class="row">
         <div class="form-group">
+          <label>ईमेल आयडी (Email ID)</label>
+          <input type="email" id="email" placeholder="example@gmail.com">
+        </div>
+        <div class="form-group">
           <label>रक्तगट (Blood Group) <span class="req">*</span></label>
           <select id="bloodGroup" required>
             <option value="">निवडा...</option>
@@ -233,13 +288,13 @@
             <option>माहित नाही</option>
           </select>
         </div>
+      </div>
+
+      <div class="row">
         <div class="form-group">
           <label>मूळ गाव <span class="req">*</span></label>
           <input type="text" id="village" placeholder="गावाचे नाव" required>
         </div>
-      </div>
-
-      <div class="row">
         <div class="form-group">
           <label>तालुका <span class="req">*</span></label>
           <select id="taluka" required>
@@ -253,15 +308,26 @@
             <option>इतर</option>
           </select>
         </div>
-        <div class="form-group">
-          <label>जिल्हा <span class="req">*</span></label>
-          <input type="text" id="district" value="वाशिम" required>
-        </div>
       </div>
 
-      <label class="checkbox-inline" style="background:#f3f4f6; padding:8px; border-radius:8px; margin-bottom:12px;">
-        <input type="checkbox" id="hideNumber"> माझा मोबाईल नंबर भविष्यातील डिरेक्टरीमध्ये लपवा (Hide Number)
-      </label>
+      <div class="form-group">
+        <label>जिल्हा <span class="req">*</span></label>
+        <input type="text" id="district" value="वाशिम" required>
+      </div>
+
+      <div class="form-group">
+        <label>प्रायव्हसी पर्याय (डिरेक्टरी संमती) <span class="req">*</span></label>
+        <div class="privacy-box">
+          <label class="radio-option">
+            <input type="radio" name="privacyConsent" value="Publish" checked required>
+            <span>भविष्यात तयार होणाऱ्या <b>वत्सगुल्म ॲग्रीकॉस डिरेक्टरी</b> मध्ये माझा फोटो, संपर्क क्रमांक व ईमेल आयडी पब्लिश करण्यास माझी हरकत नाही.</span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="privacyConsent" value="Hide" required>
+            <span>डिरेक्टरी मध्ये माझा फोटो, मोबाईल क्रमांक व ईमेल आयडी <b>Hide (लपविण्यात)</b> करण्यात यावा.</span>
+          </label>
+        </div>
+      </div>
 
       <div class="section-title">२. शैक्षणिक माहिती व युनिक आयडी</div>
 
@@ -293,25 +359,30 @@
 
       <div class="row">
         <div class="form-group">
-          <label>महाविद्यालयाचे नाव <span class="req">*</span></label>
+          <label>महाविद्यालयाचे नाव <span style="font-weight:400; font-size:0.8rem;">(शक्यतो UG च्या कॉलेजचे नाव टाकावे)</span> <span class="req">*</span></label>
           <input type="text" id="college" placeholder="महाविद्यालयाचे नाव" required>
         </div>
         <div class="form-group">
-          <label>उत्तीर्ण वर्ष (Passout Year) <span class="req">*</span></label>
-          <input type="number" id="passoutYear" min="1960" max="2030" placeholder="उदा. 2005" required>
+          <label>प्रवेश वर्ष (Admission Year) <span class="req">*</span></label>
+          <select id="admissionYear" required></select>
         </div>
       </div>
 
       <div class="form-group">
         <label>विद्यापीठाचे नाव <span class="req">*</span></label>
-        <select id="university" required>
+        <select id="university" onchange="toggleOtherUni()" required>
           <option value="">निवडा...</option>
           <option>डॉ. पंजाबराव देशमुख कृषी विद्यापीठ, अकोला</option>
           <option>महात्मा फुले कृषी विद्यापीठ, राहुरी</option>
           <option>वसंतराव नाईक मराठवाडा कृषी विद्यापीठ, परभणी</option>
           <option>डॉ. बाळासाहेब सावंत कोकण कृषी विद्यापीठ, दापोली</option>
-          <option>इतर विद्यापीठ</option>
+          <option value="इतर">इतर विद्यापीठ</option>
         </select>
+      </div>
+
+      <div class="form-group hidden" id="otherUniGroup">
+        <label>इतर विद्यापीठाचे नाव लिहा <span class="req">*</span></label>
+        <input type="text" id="otherUniversityName" placeholder="विद्यापीठाचे पूर्ण नाव टाका">
       </div>
 
       <div class="form-group">
@@ -340,25 +411,42 @@
           <option value="राजकीय क्षेत्र">राजकीय क्षेत्र</option>
         </select>
       </div>
-
       <div id="dynamicOccFields"></div>
 
-      <div class="section-title">४. विशेष कौशल्य व उल्लेखनीय कार्य</div>
+      <div class="section-title">४. विशेष कौशल्य</div>
+      <div class="section-sub">(ज्या विषयात आपण रिसोर्स पर्सन म्हणून इतरांना मार्गदर्शन करू शकता त्याबाबत माहिती द्यावी)</div>
 
       <div class="form-group">
-        <label>तुमचे विशेष कौशल्य / मार्गदर्शनाचे क्षेत्र (लागू असलेले निवडा)</label>
         <div class="skills-grid">
-          <label class="skill-item"><input type="checkbox" name="skills" value="मृद परीक्षण"> मृद परीक्षण</label>
-          <label class="skill-item"><input type="checkbox" name="skills" value="ठिबक व सिंचन"> ठिबक व सिंचन</label>
-          <label class="skill-item"><input type="checkbox" name="skills" value="ड्रोन / डिजिटल शेती"> ड्रोन / डिजिटल शेती</label>
+          <label class="skill-item"><input type="checkbox" name="skills" value="मृद परीक्षण व आरोग्य"> मृद परीक्षण व आरोग्य</label>
+          <label class="skill-item"><input type="checkbox" name="skills" value="ठिबक व सूक्ष्म सिंचन"> ठिबक व सूक्ष्म सिंचन</label>
+          <label class="skill-item"><input type="checkbox" name="skills" value="ड्रोन व डिजिटल शेती"> ड्रोन व डिजिटल शेती</label>
           <label class="skill-item"><input type="checkbox" name="skills" value="फळबाग व्यवस्थापन"> फळबाग व्यवस्थापन</label>
-          <label class="skill-item"><input type="checkbox" name="skills" value="पीक संरक्षण"> पीक संरक्षण</label>
-          <label class="skill-item"><input type="checkbox" name="skills" value="कृषी प्रक्रिया व स्टार्टअप"> कृषी प्रक्रिया / स्टार्टअप</label>
-          <label class="skill-item"><input type="checkbox" name="skills" value="शासकीय योजना"> शासकीय योजना</label>
-          <label class="skill-item"><input type="checkbox" name="skills" value="सेंद्रिय शेती"> सेंद्रिय शेती</label>
+          <label class="skill-item"><input type="checkbox" name="skills" value="एकात्मिक पीक संरक्षण"> एकात्मिक पीक संरक्षण</label>
+          <label class="skill-item"><input type="checkbox" name="skills" value="कृषी प्रक्रिया व स्टार्टअप"> कृषी प्रक्रिया व स्टार्टअप</label>
+          <label class="skill-item"><input type="checkbox" name="skills" value="शासकीय कृषी योजना"> शासकीय कृषी योजना</label>
+          <label class="skill-item"><input type="checkbox" name="skills" value="सेंद्रिय व नैसर्गिक शेती"> सेंद्रिय व नैसर्गिक शेती</label>
+          <label class="skill-item"><input type="checkbox" name="skills" value="हवामान अनुकूल शेती"> हवामान अनुकूल शेती</label>
+          <label class="skill-item"><input type="checkbox" name="skills" value="शेतकरी उत्पादक कंपनी (FPO)"> शेतकरी उत्पादक कंपनी (FPO)</label>
+          <label class="skill-item"><input type="checkbox" name="skills" value="पशुपालन व दुग्धव्यवसाय"> पशुपालन व दुग्धव्यवसाय</label>
+          <label class="skill-item"><input type="checkbox" name="skills" value="कृषी यांत्रिकीकरण"> कृषी यांत्रिकीकरण</label>
+          <label class="skill-item"><input type="checkbox" name="skills" value="कृषी माल बाजारपेठ व निर्यात"> बाजारपेठ व निर्यात</label>
+          <label class="skill-item"><input type="checkbox" name="skills" value="स्पर्धा परीक्षा व करिअर मार्गदर्शन"> स्पर्धा परीक्षा व करिअर मार्गदर्शन</label>
+          <label class="skill-item" style="grid-column: 1 / -1; font-weight:700; color:#14532d;">
+            <input type="checkbox" id="otherSkillChk" onchange="toggleOtherSkills()"> इतर विषय (अनेक विषय ॲड करण्यासाठी येथे टिक करा)
+          </label>
+        </div>
+
+        <div id="otherSkillsBox" class="hidden">
+          <div class="custom-skill-row">
+            <input type="text" id="customSkillInput" placeholder="विषयाचे नाव लिहा (उदा. रेशीम उद्योग)">
+            <button type="button" class="btn-add-tag" onclick="addCustomSkill()">+ जोडा</button>
+          </div>
+          <div id="customSkillTags" class="tag-list"></div>
         </div>
       </div>
 
+      <div class="section-title">५. उल्लेखनीय कार्य</div>
       <div class="form-group">
         <label>आजपर्यंत केलेले उल्लेखनीय कार्य (भूषविलेली पदे, मिळालेले पुरस्कार, विशेष उपक्रम)</label>
         <textarea id="achievements" rows="3" placeholder="संक्षिप्त माहिती लिहा..."></textarea>
@@ -368,21 +456,21 @@
     </form>
   </div>
 
-  <!-- ================= माझा पास शोधा ================= -->
+  <!-- ================= माझे रजिस्ट्रेशन शोधा ================= -->
   <div id="findSection" class="card hidden">
-    <div class="section-title">आधी नोंदणी केली असल्यास तुमचा पास मिळवा</div>
+    <div class="section-title">माझे रजिस्ट्रेशन व पास शोधा</div>
     <div class="form-group">
-      <label>नोंदणीकृत मोबाईल क्रमांक किंवा युनिक आयडी टाका</label>
-      <input type="text" id="searchQuery" placeholder="उदा. 98XXXXXXXX किंवा WSMAGRI-001">
+      <label>नोंदणीकृत रजिस्ट्रेशन नंबर किंवा मोबाईल क्रमांक टाका</label>
+      <input type="text" id="searchQuery" placeholder="उदा. PDKV/... किंवा WSMAGRI-001 किंवा 98XXXXXXXX">
     </div>
-    <button class="btn-submit" id="findBtn" onclick="findMyPass()">पास शोधा 🔍</button>
+    <button class="btn-submit" id="findBtn" onclick="findMyPass()">माहिती व पास शोधा 🔍</button>
   </div>
 
   <!-- ================= आउटपुट: QR पास व स्टेटस पोस्टर ================= -->
   <div id="resultSection" class="hidden">
     <div class="card" style="text-align:center;">
       <h3 style="color:#15803d; margin-top:0;">🎉 तुमचा डिजिटल एंट्री पास तयार आहे!</h3>
-      <p style="font-size:0.85rem; color:#4b5563; margin-bottom:14px;">२७ डिसेंबरला कार्यक्रमस्थळी हा QR कोड दाखवून उपस्थिती नोंदवा.</p>
+      <p style="font-size:0.84rem; color:#4b5563; margin-bottom:12px;">२७ डिसेंबरला कार्यक्रमस्थळी हा QR कोड दाखवून उपस्थिती नोंदवा.</p>
 
       <div id="entryPassCard" class="pass-wrapper">
         <div class="pass-header">
@@ -390,15 +478,19 @@
           <h2>राज्य ॲग्रीकॉस – कृषी विद्यार्थी दिन</h2>
           <p>२७ डिसेंबर २०२६ • वाशिम जिल्हा वार्षिक संमेलन</p>
         </div>
-        <div class="pass-body">
+        <div class="pass-visual-row">
+          <img src="bhausaheb1.png" class="side-graphic" alt="डॉ. पंजाबराव देशमुख" onerror="this.style.visibility='hidden'">
           <img id="passPhoto" class="pass-photo" src="" alt="Member">
+          <img src="washim_map.png" class="side-graphic" alt="वाशिम जिल्हा नकाशा" onerror="this.style.visibility='hidden'">
+        </div>
+        <div class="pass-body">
           <h3 id="passName" class="pass-name"></h3>
           <div id="passMeta" class="pass-meta"></div>
           <div id="passIdBadge" class="pass-id-badge"></div>
           <br>
           <div class="pass-qr-box"><div id="qrcode"></div></div>
         </div>
-        <div class="pass-footer">वत्सलमा ॲग्रीकॉस, जिल्हा वाशिम</div>
+        <div class="pass-footer">वत्सगुल्म ॲग्रीकॉस युनियन, वाशिम</div>
       </div>
 
       <button class="btn-download" onclick="downloadImage('entryPassCard', 'Agricos_Entry_Pass.png')">⬇️ एंट्री पास डाउनलोड करा (PNG)</button>
@@ -406,29 +498,47 @@
 
     <div class="card" style="text-align:center;">
       <h3 style="color:#b45309; margin-top:0;">📢 व्हॉट्सॲप स्टेटससाठी 'I am Attending' पोस्टर</h3>
-      <p style="font-size:0.85rem; color:#4b5563; margin-bottom:14px;">हे पोस्टर डाउनलोड करून तुमच्या व्हॉट्सॲप स्टेटसवर नक्की ठेवा!</p>
+      <p style="font-size:0.84rem; color:#4b5563; margin-bottom:12px;">हे पोस्टर डाउनलोड करून तुमच्या व्हॉट्सॲप स्टेटसवर नक्की ठेवा!</p>
 
       <div id="statusPosterCard" class="poster-wrapper">
         <span class="poster-top-badge">🌾 २७ डिसेंबर २०२६ • वाशिम 🌾</span>
         <div class="poster-title">राज्य ॲग्रीकॉस – कृषी विद्यार्थी दिन</div>
         <div class="poster-sub">डॉ. पंजाबराव देशमुख जयंती व वाशिम जिल्हा ॲग्रीकॉस संमेलन</div>
-        <img id="posterPhoto" class="poster-photo" src="" alt="Member">
+        <div class="poster-visual-row">
+          <img src="bhausaheb1.png" class="poster-side-img" alt="डॉ. पंजाबराव देशमुख" onerror="this.style.visibility='hidden'">
+          <img id="posterPhoto" class="poster-photo" src="" alt="Member">
+          <img src="washim_map.png" class="poster-side-img" alt="वाशिम जिल्हा नकाशा" onerror="this.style.visibility='hidden'">
+        </div>
         <div class="poster-quote">"मी २७ डिसेंबरला वाशिम जिल्हा ॲग्रीकॉस दिनात सहभागी होत आहे! तुम्हीही नक्की या!"</div>
         <div id="posterName" class="poster-name"></div>
         <div id="posterTaluka" class="poster-taluka"></div>
-        <div class="poster-bottom">सस्नेह निमंत्रक: वत्सलमा ॲग्रीकॉस, जिल्हा वाशिम</div>
+        <div class="poster-bottom">सस्नेह निमंत्रक: वत्सगुल्म ॲग्रीकॉस युनियन, वाशिम</div>
       </div>
 
       <button class="btn-download" style="background:#15803d;" onclick="downloadImage('statusPosterCard', 'I_Am_Attending_Agricos_Day.png')">⬇️ स्टेटस पोस्टर डाउनलोड करा (PNG)</button>
+      <button class="btn-submit" style="background:#374151; margin-top:12px;" onclick="switchTab('register')">➕ नवीन रजिस्ट्रेशन करा</button>
     </div>
   </div>
 </div>
 
 <script>
   // === येथे तुमची Apps Script Web App URL पेस्ट करा ===
-  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwNLnoIav_y3KmS5LcJFS5AD8nvPHczyk3_AFBlGyd5MU7HPJysoSxcaLl29uIh6umD/exec";
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzlNl-ICLehYiz-Stb9FsFBdm4QEEljJJeEnxQuIxe36cjQm1VcsTQcakiyOLVju6iK/exec";
 
+  const DEFAULT_PREVIEW = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='80'><rect width='100%' height='100%' fill='%23d1d5db'/><text x='50%' y='54%' dominant-baseline='middle' text-anchor='middle' font-size='12' fill='%234b5563'>फोटो</text></svg>";
   let compressedPhotoBase64 = "";
+  let customSkills = [];
+
+  // प्रवेश वर्षे (1980 ते 2026) ड्रॉपडाऊन भरणे
+  (function populateYears() {
+    const sel = document.getElementById('admissionYear');
+    sel.innerHTML = '<option value="">निवडा...</option>';
+    for (let y = 2026; y >= 1980; y--) {
+      const opt = document.createElement('option');
+      opt.value = y; opt.textContent = y;
+      sel.appendChild(opt);
+    }
+  })();
 
   function switchTab(tab) {
     document.getElementById('registerSection').classList.toggle('hidden', tab !== 'register');
@@ -448,16 +558,22 @@
     if (document.getElementById('sameAsMobile').checked) syncWhatsApp();
   });
 
+  function toggleOtherUni() {
+    const isOther = document.getElementById('university').value === 'इतर';
+    document.getElementById('otherUniGroup').classList.toggle('hidden', !isOther);
+    const inp = document.getElementById('otherUniversityName');
+    inp.required = isOther;
+    if (!isOther) inp.value = '';
+  }
+
   function toggleUniReg() {
     const noReg = document.getElementById('noUniReg').checked;
     const input = document.getElementById('uniRegNo');
-    const star = document.getElementById('uniReqStar');
-    const note = document.getElementById('autoIdNote');
     input.disabled = noReg;
     input.required = !noReg;
     if (noReg) input.value = '';
-    star.classList.toggle('hidden', noReg);
-    note.classList.toggle('hidden', !noReg);
+    document.getElementById('uniReqStar').classList.toggle('hidden', noReg);
+    document.getElementById('autoIdNote').classList.toggle('hidden', !noReg);
   }
 
   function renderOccupationFields() {
@@ -491,8 +607,36 @@
     }
   }
 
-  // फोटो ऑटो-क्रॉप (Square) व कॉम्प्रेशन
-  document.getElementById('photoInput').addEventListener('change', function(e) {
+  // इतर कौशल्य (Multiple Custom Skills)
+  function toggleOtherSkills() {
+    const show = document.getElementById('otherSkillChk').checked;
+    document.getElementById('otherSkillsBox').classList.toggle('hidden', !show);
+    if (!show) { customSkills = []; renderCustomSkillTags(); }
+  }
+  function addCustomSkill() {
+    const inp = document.getElementById('customSkillInput');
+    const val = inp.value.trim();
+    if (!val) return;
+    if (!customSkills.includes(val)) {
+      customSkills.push(val);
+      renderCustomSkillTags();
+    }
+    inp.value = '';
+    inp.focus();
+  }
+  function removeCustomSkill(idx) {
+    customSkills.splice(idx, 1);
+    renderCustomSkillTags();
+  }
+  function renderCustomSkillTags() {
+    const container = document.getElementById('customSkillTags');
+    container.innerHTML = customSkills.map((s, i) =>
+      `<span class="tag-chip">${s} <button type="button" onclick="removeCustomSkill(${i})">×</button></span>`
+    ).join('');
+  }
+
+  // कॅमेरा व गॅलरी दोन्हीसाठी फोटो कॉम्प्रेशन
+  function handlePhotoFile(e) {
     const file = e.target.files[0];
     if (!file) return;
     const reader = new FileReader();
@@ -513,23 +657,48 @@
       img.src = event.target.result;
     };
     reader.readAsDataURL(file);
-  });
+  }
+  document.getElementById('cameraInput').addEventListener('change', handlePhotoFile);
+  document.getElementById('galleryInput').addEventListener('change', handlePhotoFile);
+
+  // फॉर्म पूर्णपणे रिकामा (Reset) करणे
+  function resetFullForm() {
+    document.getElementById('regForm').reset();
+    document.getElementById('district').value = 'वाशिम';
+    document.getElementById('whatsapp').readOnly = false;
+    document.getElementById('photoPreview').src = DEFAULT_PREVIEW;
+    compressedPhotoBase64 = "";
+    customSkills = [];
+    renderCustomSkillTags();
+    document.getElementById('otherSkillsBox').classList.add('hidden');
+    document.getElementById('otherUniGroup').classList.add('hidden');
+    document.getElementById('dynamicOccFields').innerHTML = '';
+    toggleUniReg();
+  }
 
   document.getElementById('regForm').addEventListener('submit', async function(e) {
     e.preventDefault();
-    if (!compressedPhotoBase64) { alert('कृपया तुमचा फोटो अपलोड करा.'); return; }
+    if (!compressedPhotoBase64) { alert('कृपया कॅमेऱ्यातून किंवा गॅलरीतून तुमचा फोटो निवडा.'); return; }
 
     const btn = document.getElementById('submitBtn');
     btn.disabled = true; btn.textContent = 'नोंदणी सुरू आहे... कृपया थांबा ⏳';
 
-    const skills = Array.from(document.querySelectorAll('input[name="skills"]:checked')).map(c => c.value).join(', ');
+    const checkedSkills = Array.from(document.querySelectorAll('input[name="skills"]:checked')).map(c => c.value);
+    const allSkills = [...checkedSkills, ...customSkills].join(', ');
+    const selectedUni = document.getElementById('university').value;
+    const finalUni = selectedUni === 'इतर' ? document.getElementById('otherUniversityName').value.trim() : selectedUni;
+    const privacyVal = document.querySelector('input[name="privacyConsent"]:checked').value;
+
+    const savedPhotoForPass = compressedPhotoBase64;
+
     const payload = {
       action: 'register',
-      photoBase64: compressedPhotoBase64,
+      photoBase64: savedPhotoForPass,
       fullName: document.getElementById('fullName').value.trim(),
       mobile: document.getElementById('mobile').value.trim(),
       whatsapp: document.getElementById('whatsapp').value.trim(),
-      hideNumber: document.getElementById('hideNumber').checked,
+      email: document.getElementById('email').value.trim(),
+      privacyConsent: privacyVal,
       bloodGroup: document.getElementById('bloodGroup').value,
       village: document.getElementById('village').value.trim(),
       taluka: document.getElementById('taluka').value,
@@ -537,14 +706,14 @@
       education: document.getElementById('education').value,
       branch: document.getElementById('branch').value,
       college: document.getElementById('college').value.trim(),
-      passoutYear: document.getElementById('passoutYear').value,
-      university: document.getElementById('university').value,
+      admissionYear: document.getElementById('admissionYear').value,
+      university: finalUni,
       noUniReg: document.getElementById('noUniReg').checked,
       uniRegNo: document.getElementById('uniRegNo').value.trim(),
       occupationType: document.getElementById('occupationType').value,
       occupationDetail1: document.getElementById('occ1') ? document.getElementById('occ1').value.trim() : '',
       occupationDetail2: document.getElementById('occ2') ? document.getElementById('occ2').value.trim() : '',
-      expertise: skills,
+      expertise: allSkills,
       achievements: document.getElementById('achievements').value.trim()
     };
 
@@ -556,14 +725,18 @@
       });
       const result = await res.json();
       if (result.status === 'success') {
+        resetFullForm(); // नोंदणी होताच मूळ फॉर्म पूर्ण ब्लँक करणे
         showPassAndPoster({
           regId: result.regId,
           fullName: result.fullName,
           taluka: result.taluka,
           occupationType: result.occupationType,
-          photoBase64: compressedPhotoBase64
+          photoBase64: savedPhotoForPass
         });
         document.getElementById('registerSection').classList.add('hidden');
+      } else if (result.status === 'duplicate') {
+        alert(result.message);
+        switchTab('find');
       } else {
         alert(result.message);
       }
@@ -576,7 +749,7 @@
 
   async function findMyPass() {
     const q = document.getElementById('searchQuery').value.trim();
-    if (!q) { alert('कृपया मोबाईल नंबर किंवा युनिक आयडी टाका.'); return; }
+    if (!q) { alert('कृपया रजिस्ट्रेशन नंबर किंवा मोबाईल क्रमांक टाका.'); return; }
     const btn = document.getElementById('findBtn');
     btn.disabled = true; btn.textContent = 'शोध सुरू आहे... ⏳';
 
@@ -595,7 +768,7 @@
     } catch (err) {
       alert('सर्व्हरशी संपर्क होऊ शकला नाही.');
     } finally {
-      btn.disabled = false; btn.textContent = 'पास शोधा 🔍';
+      btn.disabled = false; btn.textContent = 'माहिती व पास शोधा 🔍';
     }
   }
 
@@ -616,8 +789,8 @@
     qrBox.innerHTML = '';
     new QRCode(qrBox, {
       text: info.regId,
-      width: 135,
-      height: 135,
+      width: 130,
+      height: 130,
       colorDark: "#064e3b",
       colorLight: "#ffffff",
       correctLevel: QRCode.CorrectLevel.H
