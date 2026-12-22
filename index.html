@@ -23,11 +23,15 @@
 
     header {
       background: linear-gradient(135deg, #064e3b, #166534);
-      color: #fff; text-align: center; padding: 18px 14px;
+      color: #fff; text-align: center; padding: 16px 14px 12px;
       border-bottom: 4px solid #f59e0b;
     }
     header h1 { margin: 0; font-size: 1.32rem; color: #fde68a; }
-    header p { margin: 5px 0 0; font-size: 0.88rem; opacity: 0.95; }
+    header p { margin: 4px 0 0; font-size: 0.88rem; opacity: 0.95; }
+    .header-credit {
+      margin-top: 6px; font-size: 0.68rem; color: #a7f3d0;
+      opacity: 0.9; letter-spacing: 0.3px;
+    }
 
     .container { max-width: 660px; margin: 16px auto; padding: 0 12px; }
 
@@ -128,15 +132,10 @@
     }
     .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; }
     .btn-wa {
-      display: block; width: 100%; padding: 12px; background: #16a34a; color: #fff;
-      border: none; text-decoration: none; border-radius: 10px; font-size: 0.95rem;
-      font-weight: 700; text-align: center; margin-top: 10px; cursor: pointer;
+      display: block; width: 100%; padding: 13px 10px; background: #16a34a; color: #fff;
+      border: none; text-decoration: none; border-radius: 10px; font-size: 0.94rem;
+      font-weight: 700; text-align: center; margin-top: 12px; cursor: pointer;
       box-shadow: 0 3px 8px rgba(22,163,74,0.28);
-    }
-    .btn-wa-share {
-      display: block; width: 100%; padding: 11px; background: #0d9488; color: #fff;
-      border: none; border-radius: 10px; font-size: 0.92rem; font-weight: 700;
-      text-align: center; margin-top: 8px; cursor: pointer;
     }
     .btn-map {
       display: block; width: 100%; padding: 12px; background: #1d4ed8; color: #fff;
@@ -272,6 +271,7 @@
 <header>
   <h1>🌾 ॲग्रीकॉस दिन 2026 वाशिम</h1>
   <p>२७ डिसेंबर २०२६ | वत्सगुल्म ॲग्रीकॉस युनियन, वाशिम</p>
+  <div class="header-credit">© Web App Developed By Abhijit Deogirkar</div>
 </header>
 
 <div class="container">
@@ -545,14 +545,9 @@
         <div class="pass-credit">© Web App Developed By Abhijit Deogirkar</div>
       </div>
 
-      <!-- स्वतःच्या व्हॉट्सॲपवर मॅजिक लिंक सेव्ह करण्याचे बटण -->
-      <button class="btn-wa" onclick="saveMagicLinkToWhatsApp()">
-        📲 माझ्या व्हॉट्सॲपवर पास लिंक व लोकेशन सेव्ह करा
-      </button>
-
-      <!-- थेट PDF पास व्हॉट्सॲपवर शेअर करण्याचे बटण (Web Share API) -->
-      <button class="btn-wa-share" onclick="sharePdfPass()">
-        📤 PDF पास थेट व्हॉट्सॲपवर पाठवा (Share PDF)
+      <!-- एकाच बटनाने PDF पास + मॅजिक लिंक + Google Maps व्हॉट्सॲपवर पाठवा -->
+      <button class="btn-wa" onclick="shareAllToWhatsApp()">
+        📲 व्हॉट्सॲपवर PDF पास, लिंक व लोकेशन सेव्ह करा
       </button>
 
       <a class="btn-map" target="_blank" rel="noopener" href="https://maps.app.goo.gl/S8RCKMzZsgPN84T26">
@@ -607,10 +602,10 @@
       <b>वत्सगुल्म ॲग्रीकॉस युनियन, वाशिम</b> द्वारा आयोजित या ऐतिहासिक स्नेहसंमेलनात आपली प्रत्यक्ष भेट घेण्यासाठी आम्ही आतुरतेने वाट पाहत आहोत. <b>आपले सहर्ष स्वागत आहे!</b> 🙏
     </p>
     <div class="modal-notice">
-      📲 <b>सूचना:</b> आपला डिजिटल एंट्री पास (फोटो व क्लिकेबल PDF) तसेच स्टेटस पोस्टर आपल्या मोबाईलमध्ये सेव्ह झाले आहे. पास कधीही सहज उघडण्यासाठी खालील हिरवे बटण दाबून <b>स्वतःच्या व्हॉट्सॲपवर सेव्ह करा</b>.
+      📲 <b>सूचना:</b> आपला डिजिटल एंट्री पास (फोटो व क्लिकेबल PDF) तसेच स्टेटस पोस्टर आपल्या मोबाईलमध्ये सेव्ह झाले आहे. खालील हिरवे बटण दाबून <b>PDF पास, लिंक व लोकेशन</b> स्वतःच्या व्हॉट्सॲपवर सेव्ह करा.
     </div>
-    <button class="btn-wa" style="margin-top:0; margin-bottom:8px;" onclick="saveMagicLinkToWhatsApp()">
-      📲 माझ्या व्हॉट्सॲपवर पास व लोकेशन सेव्ह करा
+    <button class="btn-wa" style="margin-top:0; margin-bottom:8px;" onclick="shareAllToWhatsApp()">
+      📲 व्हॉट्सॲपवर PDF पास, लिंक व लोकेशन सेव्ह करा
     </button>
     <a class="btn-map" style="margin-top:0; margin-bottom:8px;" target="_blank" rel="noopener" href="https://maps.app.goo.gl/S8RCKMzZsgPN84T26">
       📍 कार्यक्रमस्थळाचे लोकेशन पहा (Google Maps)
@@ -933,8 +928,8 @@
     }
   }
 
-  // पर्याय १: स्वतःच्या व्हॉट्सॲपवर मॅजिक पास लिंक व Google Maps सेव्ह करणे
-  function saveMagicLinkToWhatsApp() {
+  // एकाच बटनाने PDF पास + मॅजिक लिंक + Google Maps व्हॉट्सॲपवर शेअर करणे
+  async function shareAllToWhatsApp() {
     const baseUrl = window.location.origin + window.location.pathname;
     const magicLink = `${baseUrl}?id=${encodeURIComponent(currentRegId)}`;
     const msg = `🌾 *ॲग्रीकॉस दिन 2026 वाशिम - माझा एंट्री पास* 🌾\n\n` +
@@ -944,16 +939,6 @@
                 `📍 *कार्यक्रमस्थळ (Google Maps):*\n${MAP_URL}\n\n` +
                 `_वत्सगुल्म ॲग्रीकॉस युनियन, वाशिम_`;
 
-    const waPhone = (currentMember.whatsapp && currentMember.whatsapp.length === 10)
-      ? `91${currentMember.whatsapp}` : '';
-    const waUrl = waPhone
-      ? `https://wa.me/${waPhone}?text=${encodeURIComponent(msg)}`
-      : `https://wa.me/?text=${encodeURIComponent(msg)}`;
-    window.open(waUrl, '_blank');
-  }
-
-  // पर्याय २ (अ): Web Share API द्वारे थेट PDF पास व्हॉट्सॲपवर शेअर करणे
-  async function sharePdfPass() {
     try {
       const doc = await buildPdfPassDoc();
       const pdfBlob = doc.output('blob');
@@ -963,18 +948,24 @@
         await navigator.share({
           files: [file],
           title: 'ॲग्रीकॉस दिन 2026 वाशिम - एंट्री पास',
-          text: `माझा ॲग्रीकॉस दिन 2026 वाशिम एंट्री पास (ID: ${currentRegId})\n📍 लोकेशन: ${MAP_URL}`
+          text: msg
         });
-      } else {
-        doc.save(`Agricos_Pass_${currentRegId || '2026'}.pdf`);
-        alert('तुमच्या ब्राउझरमध्ये डायरेक्ट शेअर सपोर्ट नाही, त्यामुळे PDF पास डाउनलोड केला आहे.');
+        return;
       }
+      // फाईल शेअरिंग सपोर्ट नसल्यास PDF डाउनलोड + व्हॉट्सॲप मेसेज उघडणे
+      doc.save(`Agricos_Pass_${currentRegId || '2026'}.pdf`);
     } catch (err) {
-      if (err.name !== 'AbortError') downloadPdfPass(currentRegId);
+      if (err.name === 'AbortError') return;
     }
+
+    const waPhone = (currentMember.whatsapp && currentMember.whatsapp.length === 10)
+      ? `91${currentMember.whatsapp}` : '';
+    const waUrl = waPhone
+      ? `https://wa.me/${waPhone}?text=${encodeURIComponent(msg)}`
+      : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+    window.open(waUrl, '_blank');
   }
 
-  // पर्याय २ (ब): Web Share API द्वारे थेट स्टेटस पोस्टर व्हॉट्सॲपवर शेअर करणे
   async function shareStatusPoster() {
     try {
       const el = document.getElementById('statusPosterCard');
