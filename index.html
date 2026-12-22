@@ -198,7 +198,7 @@
       filter: drop-shadow(0 2px 4px rgba(0,0,0,0.4));
     }
     .pass-photo {
-      width: 96px; height: 96px; border-radius: 50%; object-fit: cover;
+      width: 96px; height: 96px; border-radius: 50%; object-fit: cover; object-position: top;
       border: 4px solid #fbbf24; background: #fff; flex-shrink: 0;
     }
 
@@ -246,7 +246,7 @@
       filter: drop-shadow(0 2px 5px rgba(0,0,0,0.45));
     }
     .poster-photo {
-      width: 112px; height: 112px; border-radius: 50%; object-fit: cover;
+      width: 112px; height: 112px; border-radius: 50%; object-fit: cover; object-position: top;
       border: 4px solid #fbbf24; box-shadow: 0 0 0 4px rgba(251,191,36,0.25); flex-shrink: 0;
     }
     .poster-quote {
@@ -849,6 +849,42 @@
   document.getElementById('cameraInput').addEventListener('change', handlePhotoFile);
   document.getElementById('galleryInput').addEventListener('change', handlePhotoFile);
 
+  // फोटोखाली हिरव्या व सोनेरी पट्टीवर नाव आणि पदनाम इम्बॉस करणे
+  function createEmbossedPhoto(base64Img, name, designation) {
+    return new Promise((resolve) => {
+      const img = new Image();
+      img.onload = function() {
+        const w = 400, h = 480; // 400x400 फोटो + 80px खालची पट्टी
+        const canvas = document.createElement('canvas');
+        canvas.width = w; canvas.height = h;
+        const ctx = canvas.getContext('2d');
+
+        // वरच्या भागात फोटो
+        ctx.drawImage(img, 0, 0, 400, 400);
+
+        // खालील गडद हिरवी पट्टी व सोनेरी बॉर्डर
+        ctx.fillStyle = '#064e3b';
+        ctx.fillRect(0, 400, w, 80);
+        ctx.fillStyle = '#f59e0b';
+        ctx.fillRect(0, 400, w, 4);
+
+        // नाव (पांढऱ्या ठळक अक्षरात)
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 21px "Noto Sans Devanagari", sans-serif';
+        ctx.fillText(name, w / 2, 434, w - 20);
+
+        // पदनाम / व्यवसाय (सोनेरी अक्षरात)
+        ctx.fillStyle = '#fde68a';
+        ctx.font = '600 15px "Noto Sans Devanagari", sans-serif';
+        ctx.fillText(designation, w / 2, 462, w - 20);
+
+        resolve(canvas.toDataURL('image/jpeg', 0.85));
+      };
+      img.src = base64Img;
+    });
+  }
+
   function resetFullForm() {
     document.getElementById('regForm').reset();
     document.getElementById('district').value = 'वाशिम';
@@ -879,9 +915,18 @@
     const savedPhotoForPass = compressedPhotoBase64;
     const savedWaNumber = document.getElementById('whatsapp').value.trim();
 
+    const occTypeVal = document.getElementById('occupationType').value;
+    const occ1Val = document.getElementById('occ1') ? document.getElementById('occ1').value.trim() : '';
+    const designationForStrip = occ1Val ? occ1Val : occTypeVal;
+    const embossedPhotoForDrive = await createEmbossedPhoto(
+      savedPhotoForPass,
+      document.getElementById('fullName').value.trim(),
+      designationForStrip
+    );
+
     const payload = {
       action: 'register',
-      photoBase64: savedPhotoForPass,
+      photoBase64: embossedPhotoForDrive,
       fullName: document.getElementById('fullName').value.trim(),
       mobile: document.getElementById('mobile').value.trim(),
       whatsapp: savedWaNumber,
@@ -898,8 +943,8 @@
       university: finalUni,
       noUniReg: document.getElementById('noUniReg').checked,
       uniRegNo: document.getElementById('uniRegNo').value.trim(),
-      occupationType: document.getElementById('occupationType').value,
-      occupationDetail1: document.getElementById('occ1') ? document.getElementById('occ1').value.trim() : '',
+      occupationType: occTypeVal,
+      occupationDetail1: occ1Val,
       occupationDetail2: document.getElementById('occ2') ? document.getElementById('occ2').value.trim() : '',
       expertise: allSkills,
       achievements: document.getElementById('achievements').value.trim(),
