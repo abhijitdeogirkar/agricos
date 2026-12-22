@@ -198,7 +198,7 @@
       filter: drop-shadow(0 2px 4px rgba(0,0,0,0.4));
     }
     .pass-photo {
-      width: 96px; height: 96px; border-radius: 50%; object-fit: cover; object-position: top;
+      width: 96px; height: 96px; border-radius: 50%; object-fit: cover;
       border: 4px solid #fbbf24; background: #fff; flex-shrink: 0;
     }
 
@@ -210,14 +210,7 @@
       font-weight: 800; padding: 4px 14px; border-radius: 8px;
       font-size: 0.92rem; letter-spacing: 0.5px; margin-bottom: 10px;
     }
-    .pass-qr-box {
-      background: #fff; padding: 10px; border-radius: 12px;
-      display: inline-block; line-height: 0;
-    }
-    #qrcode { width: 130px; height: 130px; margin: 0 auto; }
-    #qrcode img, #qrcode canvas {
-      display: block; width: 130px !important; height: 130px !important;
-    }
+    .pass-qr-box { background: #fff; padding: 10px; border-radius: 12px; display: inline-block; }
     .pass-footer {
       background: #f59e0b; color: #064e3b; text-align: center;
       padding: 7px 6px 4px; font-weight: 800; font-size: 0.82rem;
@@ -253,7 +246,7 @@
       filter: drop-shadow(0 2px 5px rgba(0,0,0,0.45));
     }
     .poster-photo {
-      width: 112px; height: 112px; border-radius: 50%; object-fit: cover; object-position: top;
+      width: 112px; height: 112px; border-radius: 50%; object-fit: cover;
       border: 4px solid #fbbf24; box-shadow: 0 0 0 4px rgba(251,191,36,0.25); flex-shrink: 0;
     }
     .poster-quote {
@@ -692,7 +685,6 @@
   let customSkills = [];
   let currentRegId = "";
   let currentMember = {};
-  let currentQrDataUrl = "";
 
   (function populateYears() {
     const sel = document.getElementById('admissionYear');
@@ -857,172 +849,6 @@
   document.getElementById('cameraInput').addEventListener('change', handlePhotoFile);
   document.getElementById('galleryInput').addEventListener('change', handlePhotoFile);
 
-  // फोटोखाली हिरव्या व सोनेरी पट्टीवर नाव आणि पदनाम इम्बॉस करणे
-  function createEmbossedPhoto(base64Img, name, designation) {
-    return new Promise((resolve) => {
-      const img = new Image();
-      img.onload = function() {
-        const w = 400, h = 480; // 400x400 फोटो + 80px खालची पट्टी
-        const canvas = document.createElement('canvas');
-        canvas.width = w; canvas.height = h;
-        const ctx = canvas.getContext('2d');
-
-        // वरच्या भागात फोटो
-        ctx.drawImage(img, 0, 0, 400, 400);
-
-        // खालील गडद हिरवी पट्टी व सोनेरी बॉर्डर
-        ctx.fillStyle = '#064e3b';
-        ctx.fillRect(0, 400, w, 80);
-        ctx.fillStyle = '#f59e0b';
-        ctx.fillRect(0, 400, w, 4);
-
-        // नाव (पांढऱ्या ठळक अक्षरात)
-        ctx.textAlign = 'center';
-        ctx.fillStyle = '#ffffff';
-        ctx.font = 'bold 21px "Noto Sans Devanagari", sans-serif';
-        ctx.fillText(name, w / 2, 434, w - 20);
-
-        // पदनाम / व्यवसाय (सोनेरी अक्षरात)
-        ctx.fillStyle = '#fde68a';
-        ctx.font = '600 15px "Noto Sans Devanagari", sans-serif';
-        ctx.fillText(designation, w / 2, 462, w - 20);
-
-        resolve(canvas.toDataURL('image/jpeg', 0.85));
-      };
-      img.src = base64Img;
-    });
-  }
-
-  // इम्बॉस केलेल्या 400x480 फोटोमधून पास/पोस्टरसाठी वरचा चौरस चेहरा अचूक कापणे
-  function cropTopSquare(dataUrl) {
-    return new Promise((resolve) => {
-      if (!dataUrl || !dataUrl.startsWith('data:image/') || dataUrl.startsWith('data:image/svg')) {
-        return resolve(dataUrl);
-      }
-      const img = new Image();
-      img.onload = function() {
-        if (img.height <= img.width) return resolve(dataUrl);
-        const size = img.width;
-        const canvas = document.createElement('canvas');
-        canvas.width = size; canvas.height = size;
-        canvas.getContext('2d').drawImage(img, 0, 0, size, size, 0, 0, size, size);
-        resolve(canvas.toDataURL('image/jpeg', 0.9));
-      };
-      img.onerror = () => resolve(dataUrl);
-      img.src = dataUrl;
-    });
-  }
-
-  function loadImgElement(src) {
-    return new Promise((resolve) => {
-      const img = new Image();
-      img.onload = () => resolve(img);
-      img.onerror = () => resolve(null);
-      img.src = src;
-    });
-  }
-
-  // स्वच्छ PNG स्वरूपात QR कोड तयार करणे (लपलेला canvas न ठेवता)
-  async function renderCleanQR(text) {
-    const qrBox = document.getElementById('qrcode');
-    qrBox.innerHTML = '';
-    currentQrDataUrl = '';
-
-    const tmp = document.createElement('div');
-    tmp.style.position = 'fixed';
-    tmp.style.left = '-9999px';
-    tmp.style.top = '0';
-    document.body.appendChild(tmp);
-
-    new QRCode(tmp, {
-      text: String(text || ''),
-      width: 260,
-      height: 260,
-      colorDark: "#064e3b",
-      colorLight: "#ffffff",
-      correctLevel: QRCode.CorrectLevel.H
-    });
-
-    let dataUrl = '';
-    const tmpCanvas = tmp.querySelector('canvas');
-    if (tmpCanvas) {
-      try { dataUrl = tmpCanvas.toDataURL('image/png'); } catch (e) {}
-    }
-    if (!dataUrl) {
-      const tmpImg = tmp.querySelector('img');
-      if (tmpImg && tmpImg.src) dataUrl = tmpImg.src;
-    }
-    document.body.removeChild(tmp);
-
-    if (!dataUrl) return;
-    currentQrDataUrl = dataUrl;
-
-    const img = document.createElement('img');
-    img.id = 'qrFinalImg';
-    img.alt = 'QR Pass Code';
-    img.width = 130;
-    img.height = 130;
-    img.style.display = 'block';
-    img.style.width = '130px';
-    img.style.height = '130px';
-    img.src = dataUrl;
-    qrBox.appendChild(img);
-
-    await new Promise((resolve) => {
-      if (img.complete && img.naturalWidth > 0) return resolve();
-      img.onload = resolve;
-      img.onerror = resolve;
-    });
-  }
-
-  async function waitForImages(container) {
-    const imgs = Array.from(container.querySelectorAll('img'));
-    await Promise.all(imgs.map(img => {
-      if (img.complete) return Promise.resolve();
-      return new Promise(res => { img.onload = res; img.onerror = res; });
-    }));
-  }
-
-  // html2canvas + पाससाठी QR कोड थेट कॅनव्हासवर ओव्हरले करणे (100% खात्रीशीर)
-  async function captureElementCanvas(elementId) {
-    const el = document.getElementById(elementId);
-    await waitForImages(el);
-    if (document.fonts && document.fonts.ready) {
-      await document.fonts.ready;
-    }
-
-    const canvas = await html2canvas(el, {
-      scale: 2.5,
-      useCORS: true,
-      backgroundColor: null,
-      logging: false
-    });
-
-    if (elementId === 'entryPassCard' && currentQrDataUrl) {
-      const qrEl = document.getElementById('qrFinalImg');
-      if (qrEl) {
-        const cardRect = el.getBoundingClientRect();
-        const qrRect = qrEl.getBoundingClientRect();
-        if (cardRect.width > 0 && cardRect.height > 0 && qrRect.width > 0 && qrRect.height > 0) {
-          const scaleX = canvas.width / cardRect.width;
-          const scaleY = canvas.height / cardRect.height;
-          const qrImg = await loadImgElement(currentQrDataUrl);
-          if (qrImg) {
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(
-              qrImg,
-              (qrRect.left - cardRect.left) * scaleX,
-              (qrRect.top - cardRect.top) * scaleY,
-              qrRect.width * scaleX,
-              qrRect.height * scaleY
-            );
-          }
-        }
-      }
-    }
-    return canvas;
-  }
-
   function resetFullForm() {
     document.getElementById('regForm').reset();
     document.getElementById('district').value = 'वाशिम';
@@ -1053,18 +879,9 @@
     const savedPhotoForPass = compressedPhotoBase64;
     const savedWaNumber = document.getElementById('whatsapp').value.trim();
 
-    const occTypeVal = document.getElementById('occupationType').value;
-    const occ1Val = document.getElementById('occ1') ? document.getElementById('occ1').value.trim() : '';
-    const designationForStrip = occ1Val ? occ1Val : occTypeVal;
-    const embossedPhotoForDrive = await createEmbossedPhoto(
-      savedPhotoForPass,
-      document.getElementById('fullName').value.trim(),
-      designationForStrip
-    );
-
     const payload = {
       action: 'register',
-      photoBase64: embossedPhotoForDrive,
+      photoBase64: savedPhotoForPass,
       fullName: document.getElementById('fullName').value.trim(),
       mobile: document.getElementById('mobile').value.trim(),
       whatsapp: savedWaNumber,
@@ -1081,8 +898,8 @@
       university: finalUni,
       noUniReg: document.getElementById('noUniReg').checked,
       uniRegNo: document.getElementById('uniRegNo').value.trim(),
-      occupationType: occTypeVal,
-      occupationDetail1: occ1Val,
+      occupationType: document.getElementById('occupationType').value,
+      occupationDetail1: document.getElementById('occ1') ? document.getElementById('occ1').value.trim() : '',
       occupationDetail2: document.getElementById('occ2') ? document.getElementById('occ2').value.trim() : '',
       expertise: allSkills,
       achievements: document.getElementById('achievements').value.trim(),
@@ -1099,8 +916,7 @@
       if (result.status === 'success') {
         resetFullForm();
         loadPublicStats();
-        document.getElementById('registerSection').classList.add('hidden');
-        await showPassAndPoster({
+        showPassAndPoster({
           regId: result.regId,
           fullName: result.fullName,
           taluka: result.taluka,
@@ -1108,6 +924,7 @@
           whatsapp: savedWaNumber,
           photoBase64: savedPhotoForPass
         }, true);
+        document.getElementById('registerSection').classList.add('hidden');
       } else if (result.status === 'duplicate') {
         alert(result.message);
         switchTab('find');
@@ -1135,7 +952,7 @@
       });
       const result = await res.json();
       if (result.status === 'success') {
-        await showPassAndPoster(result.record, false);
+        showPassAndPoster(result.record, false);
       } else {
         alert(result.message);
       }
@@ -1146,36 +963,44 @@
     }
   }
 
-  async function showPassAndPoster(info, autoTrigger) {
-    currentRegId = String(info.regId || '');
+  function showPassAndPoster(info, autoTrigger) {
+    currentRegId = info.regId;
     currentMember = info;
     const fallbackImg = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100'><rect width='100%' height='100%' fill='%23d1fae5'/><text x='50%' y='54%' dominant-baseline='middle' text-anchor='middle' font-size='14' fill='%23065f46'>Agricos</text></svg>";
-    const rawPhoto = info.photoBase64 || fallbackImg;
-    const photo = await cropTopSquare(rawPhoto);
+    const photo = info.photoBase64 || fallbackImg;
 
     document.getElementById('passPhoto').src = photo;
     document.getElementById('passName').textContent = info.fullName;
     document.getElementById('passMeta').textContent = `${info.occupationType} • ता. ${info.taluka}`;
-    document.getElementById('passIdBadge').textContent = `ID: ${currentRegId}`;
+    document.getElementById('passIdBadge').textContent = `ID: ${info.regId}`;
 
     document.getElementById('posterPhoto').src = photo;
     document.getElementById('posterName').textContent = info.fullName;
     document.getElementById('posterTaluka').textContent = `${info.occupationType} | ता. ${info.taluka}, जि. वाशिम`;
 
+    const qrBox = document.getElementById('qrcode');
+    qrBox.innerHTML = '';
+    new QRCode(qrBox, {
+      text: info.regId,
+      width: 130,
+      height: 130,
+      colorDark: "#064e3b",
+      colorLight: "#ffffff",
+      correctLevel: QRCode.CorrectLevel.H
+    });
+
     document.getElementById('resultSection').classList.remove('hidden');
-    await renderCleanQR(currentRegId);
 
     if (autoTrigger) {
       setTimeout(() => {
-        downloadImage('entryPassCard', `Agricos_Pass_${currentRegId}.png`).catch(() => {});
+        downloadImage('entryPassCard', `Agricos_Pass_${info.regId}.png`);
       }, 600);
       setTimeout(() => {
-        downloadImage('statusPosterCard', `Agricos_Status_${currentRegId}.png`).catch(() => {});
+        downloadImage('statusPosterCard', `Agricos_Status_${info.regId}.png`);
       }, 1500);
       setTimeout(() => {
-        downloadPdfPass(currentRegId).catch(() => {}).finally(() => {
-          document.getElementById('welcomeModal').classList.remove('hidden');
-        });
+        downloadPdfPass(info.regId);
+        document.getElementById('welcomeModal').classList.remove('hidden');
       }, 2400);
     } else {
       document.getElementById('resultSection').scrollIntoView({ behavior: 'smooth' });
@@ -1193,8 +1018,8 @@
                 `📍 *कार्यक्रमस्थळ (Google Maps):*\n${MAP_URL}\n\n` +
                 `_वत्सगुल्म ॲग्रीकॉस युनियन, वाशिम_`;
 
-    const waStr = String(currentMember.whatsapp || '').trim();
-    const waPhone = waStr.length === 10 ? `91${waStr}` : '';
+    const waPhone = (currentMember.whatsapp && currentMember.whatsapp.length === 10)
+      ? `91${currentMember.whatsapp}` : '';
     const waUrl = waPhone
       ? `https://wa.me/${waPhone}?text=${encodeURIComponent(msg)}`
       : `https://wa.me/?text=${encodeURIComponent(msg)}`;
@@ -1226,7 +1051,8 @@
   // पर्याय २ (ब): Web Share API द्वारे थेट स्टेटस पोस्टर व्हॉट्सॲपवर शेअर करणे
   async function shareStatusPoster() {
     try {
-      const canvas = await captureElementCanvas('statusPosterCard');
+      const el = document.getElementById('statusPosterCard');
+      const canvas = await html2canvas(el, { scale: 2.5, useCORS: true, backgroundColor: null });
       const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
       const file = new File([blob], `Agricos_Status_${currentRegId || '2026'}.png`, { type: 'image/png' });
 
@@ -1245,20 +1071,22 @@
     }
   }
 
-  async function downloadImage(elementId, filename) {
-    const canvas = await captureElementCanvas(elementId);
-    const link = document.createElement('a');
-    link.download = filename;
-    link.href = canvas.toDataURL('image/png');
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
+  function downloadImage(elementId, filename) {
+    const el = document.getElementById(elementId);
+    html2canvas(el, { scale: 2.5, useCORS: true, backgroundColor: null }).then(canvas => {
+      const link = document.createElement('a');
+      link.download = filename;
+      link.href = canvas.toDataURL('image/png');
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    });
   }
 
   async function buildPdfPassDoc() {
     const el = document.getElementById('entryPassCard');
     const stripEl = document.getElementById('pdfMapStrip');
-    const canvas = await captureElementCanvas('entryPassCard');
+    const canvas = await html2canvas(el, { scale: 2.5, useCORS: true, backgroundColor: null });
 
     const { jsPDF } = window.jspdf;
     const pdfWidth = 105;
@@ -1270,9 +1098,6 @@
       format: [pdfWidth, pdfHeight]
     });
 
-    // कोपरे काळे दिसू नयेत म्हणून पांढरा बॅकग्राउंड
-    doc.setFillColor(255, 255, 255);
-    doc.rect(0, 0, pdfWidth, pdfHeight, 'F');
     doc.addImage(canvas.toDataURL('image/png'), 'PNG', 0, 0, pdfWidth, pdfHeight);
 
     if (stripEl) {
