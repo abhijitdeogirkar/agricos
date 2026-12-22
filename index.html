@@ -35,6 +35,23 @@
 
     .container { max-width: 660px; margin: 16px auto; padding: 0 12px; }
 
+    /* ===== 3 LIVE STATS TABS IN ONE ROW ===== */
+    .stats-bar {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 8px; margin-bottom: 14px;
+    }
+    .stat-card {
+      background: #fff; border-radius: 10px; padding: 10px 6px;
+      text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      border-top: 3px solid var(--primary);
+    }
+    .stat-card.gold { border-top-color: #d97706; }
+    .stat-card.blue { border-top-color: #1d4ed8; }
+    .stat-num { font-size: 1.35rem; font-weight: 800; color: var(--primary); line-height: 1.2; }
+    .stat-card.gold .stat-num { color: #b45309; }
+    .stat-card.blue .stat-num { color: #1d4ed8; }
+    .stat-label { font-size: 0.72rem; font-weight: 700; color: #374151; margin-top: 3px; line-height: 1.25; }
+
     .tabs { display: flex; gap: 8px; margin-bottom: 16px; }
     .tab-btn {
       flex: 1; padding: 12px 8px; border: 2px solid var(--primary);
@@ -280,6 +297,22 @@
 </header>
 
 <div class="container">
+  <!-- ================= लाईव्ह आकडेवारी (३ टॅब एका ओळीत) ================= -->
+  <div class="stats-bar">
+    <div class="stat-card">
+      <div class="stat-num" id="statTotal">...</div>
+      <div class="stat-label">रजिस्ट्रेशन संख्या</div>
+    </div>
+    <div class="stat-card gold">
+      <div class="stat-num" id="statAttending">...</div>
+      <div class="stat-label">२७ रोजी उपस्थित राहणारे</div>
+    </div>
+    <div class="stat-card blue">
+      <div class="stat-num" id="statPresent">...</div>
+      <div class="stat-label">प्रत्यक्ष उपस्थित झालेले</div>
+    </div>
+  </div>
+
   <div class="tabs">
     <button class="tab-btn active" id="tabReg" onclick="switchTab('register')">📝 नवीन नोंदणी</button>
     <button class="tab-btn" id="tabFind" onclick="switchTab('find')">🔍 माझे रजिस्ट्रेशन शोधा</button>
@@ -506,6 +539,20 @@
         <textarea id="achievements" rows="3" placeholder="संक्षिप्त माहिती लिहा..."></textarea>
       </div>
 
+      <div class="form-group">
+        <label>दिनांक २७ डिसेंबर २०२६ रोजीच्या कार्यक्रमास आपण प्रत्यक्ष उपस्थित राहू शकणार आहात का? <span class="req">*</span></label>
+        <div class="privacy-box">
+          <label class="radio-option">
+            <input type="radio" name="attending27Dec" value="होय" checked required>
+            <span><b>होय</b>, मी २७ डिसेंबर २०२६ रोजी प्रत्यक्ष उपस्थित राहणार आहे.</span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="attending27Dec" value="नाही" required>
+            <span><b>नाही</b>, प्रत्यक्ष येणे शक्य नाही (फक्त जिल्हा ॲग्रीकॉस डिरेक्टरीसाठी नोंदणी).</span>
+          </label>
+        </div>
+      </div>
+
       <button type="submit" class="btn-submit" id="submitBtn">नोंदणी पूर्ण करा 🎟️</button>
     </form>
   </div>
@@ -629,7 +676,7 @@
 </footer>
 
 <script>
-  // === येथे तुमची Apps Script Web App URL पेस्ट करा ===
+  // === Apps Script Web App URL ===
   const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzlNl-ICLehYiz-Stb9FsFBdm4QEEljJJeEnxQuIxe36cjQm1VcsTQcakiyOLVju6iK/exec";
   const MAP_URL = "https://maps.app.goo.gl/S8RCKMzZsgPN84T26";
 
@@ -649,8 +696,9 @@
     }
   })();
 
-  // मॅजिक पास लिंक (?id=...) असल्यास थेट पास उघडणे
+  // अ‍ॅप उघडताच लाईव्ह आकडेवारी लोड करणे व मॅजिक पास लिंक (?id=...) असल्यास थेट पास उघडणे
   window.addEventListener('DOMContentLoaded', () => {
+    loadPublicStats();
     const params = new URLSearchParams(window.location.search);
     const idParam = params.get('id');
     if (idParam) {
@@ -659,6 +707,24 @@
       findMyPass();
     }
   });
+
+  async function loadPublicStats() {
+    try {
+      const res = await fetch(SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: 'publicStats' })
+      });
+      const data = await res.json();
+      if (data.status === 'success') {
+        document.getElementById('statTotal').textContent = data.total;
+        document.getElementById('statAttending').textContent = data.attendingCount;
+        document.getElementById('statPresent').textContent = data.presentCount;
+      }
+    } catch (e) {
+      console.log('Stats load error');
+    }
+  }
 
   function switchTab(tab) {
     document.getElementById('registerSection').classList.toggle('hidden', tab !== 'register');
@@ -809,6 +875,7 @@
     const selectedUni = document.getElementById('university').value;
     const finalUni = selectedUni === 'इतर' ? document.getElementById('otherUniversityName').value.trim() : selectedUni;
     const privacyVal = document.querySelector('input[name="privacyConsent"]:checked').value;
+    const attendingVal = document.querySelector('input[name="attending27Dec"]:checked').value;
     const savedPhotoForPass = compressedPhotoBase64;
     const savedWaNumber = document.getElementById('whatsapp').value.trim();
 
@@ -835,7 +902,8 @@
       occupationDetail1: document.getElementById('occ1') ? document.getElementById('occ1').value.trim() : '',
       occupationDetail2: document.getElementById('occ2') ? document.getElementById('occ2').value.trim() : '',
       expertise: allSkills,
-      achievements: document.getElementById('achievements').value.trim()
+      achievements: document.getElementById('achievements').value.trim(),
+      attending27Dec: attendingVal
     };
 
     try {
@@ -847,6 +915,7 @@
       const result = await res.json();
       if (result.status === 'success') {
         resetFullForm();
+        loadPublicStats();
         showPassAndPoster({
           regId: result.regId,
           fullName: result.fullName,
