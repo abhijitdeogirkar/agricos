@@ -4,10 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ॲग्रीकॉस दिन 2026 वाशिम - वत्सगुल्म ॲग्रीकॉस युनियन</title>
+  <meta name="description" content="रविवार, २७ डिसेंबर २०२६ | वत्सगुल्म ॲग्रीकॉस युनियन, वाशिम आयोजित ॲग्रीकॉस दिन 2026 ऑनलाइन नोंदणी व डिजिटल QR एंट्री पास.">
+  <meta property="og:title" content="🌾 ॲग्रीकॉस दिन 2026 वाशिम - ऑनलाइन नोंदणी">
+  <meta property="og:description" content="२७ डिसेंबर २०२६ • वत्सगुल्म ॲग्रीकॉस युनियन, वाशिम. नोंदणी करा आणि तुमचा डिजिटल QR एंट्री पास व स्टेटस पोस्टर लगेच मिळवा!">
+  <meta property="og:type" content="website">
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
   <style>
     :root {
       --primary: #14532d;
@@ -33,7 +37,7 @@
       opacity: 0.9; letter-spacing: 0.3px;
     }
 
-    .container { max-width: 660px; margin: 16px auto; padding: 0 12px; }
+    main.container { max-width: 660px; margin: 16px auto; padding: 0 12px; }
 
     /* ===== 3 LIVE STATS TABS IN ONE ROW ===== */
     .stats-bar {
@@ -147,7 +151,7 @@
       color: #fff; border: none; border-radius: 10px; font-size: 1.02rem;
       font-weight: 700; cursor: pointer; margin-top: 10px;
     }
-    .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-submit:disabled, .btn-wa:disabled, .btn-wa-share:disabled { opacity: 0.6; cursor: not-allowed; }
     .btn-wa {
       display: block; width: 100%; padding: 12px; background: #16a34a; color: #fff;
       border: none; text-decoration: none; border-radius: 10px; font-size: 0.95rem;
@@ -261,6 +265,12 @@
       font-size: 0.78rem; color: #fde68a; font-weight: 700;
     }
 
+    @media (max-width: 360px) {
+      .side-graphic, .poster-side-img { width: 62px; height: 82px; }
+      .pass-photo { width: 84px; height: 84px; }
+      .poster-photo { width: 96px; height: 96px; }
+    }
+
     /* ===== EMOTIONAL WELCOME MODAL ===== */
     .modal-overlay {
       position: fixed; inset: 0; background: rgba(0,0,0,0.65);
@@ -296,7 +306,7 @@
   <div class="header-credit">© Web App Developed By Abhijit Deogirkar</div>
 </header>
 
-<div class="container">
+<main class="container">
   <!-- ================= लाईव्ह आकडेवारी (३ टॅब एका ओळीत) ================= -->
   <div class="stats-bar">
     <div class="stat-card">
@@ -314,8 +324,8 @@
   </div>
 
   <div class="tabs">
-    <button class="tab-btn active" id="tabReg" onclick="switchTab('register')">📝 नवीन नोंदणी</button>
-    <button class="tab-btn" id="tabFind" onclick="switchTab('find')">🔍 माझे रजिस्ट्रेशन शोधा</button>
+    <button type="button" class="tab-btn active" id="tabReg" onclick="switchTab('register')">📝 नवीन नोंदणी</button>
+    <button type="button" class="tab-btn" id="tabFind" onclick="switchTab('find')">🔍 माझे रजिस्ट्रेशन शोधा</button>
   </div>
 
   <!-- ================= नोंदणी फॉर्म ================= -->
@@ -341,18 +351,18 @@
       </div>
 
       <div class="form-group">
-        <label>संपूर्ण नाव <span class="req">*</span></label>
+        <label for="fullName">संपूर्ण नाव <span class="req">*</span></label>
         <input type="text" id="fullName" placeholder="उदा. श्री. अभिजीत देवगिरकर" required>
       </div>
 
       <div class="row">
         <div class="form-group">
-          <label>मोबाईल क्रमांक (१० अंकी) <span class="req">*</span></label>
-          <input type="tel" id="mobile" maxlength="10" pattern="[0-9]{10}" placeholder="98XXXXXXXX" required>
+          <label for="mobile">मोबाईल क्रमांक (१० अंकी) <span class="req">*</span></label>
+          <input type="tel" id="mobile" inputmode="numeric" maxlength="15" pattern="[6-9][0-9]{9}" placeholder="98XXXXXXXX" required>
         </div>
         <div class="form-group">
-          <label>व्हॉट्सॲप क्रमांक <span class="req">*</span></label>
-          <input type="tel" id="whatsapp" maxlength="10" pattern="[0-9]{10}" placeholder="98XXXXXXXX" required>
+          <label for="whatsapp">व्हॉट्सॲप क्रमांक <span class="req">*</span></label>
+          <input type="tel" id="whatsapp" inputmode="numeric" maxlength="15" pattern="[6-9][0-9]{9}" placeholder="98XXXXXXXX" required>
           <label class="checkbox-inline">
             <input type="checkbox" id="sameAsMobile" onchange="syncWhatsApp()"> मोबाईल क्रमांकच व्हॉट्सॲप आहे
           </label>
@@ -361,11 +371,11 @@
 
       <div class="row">
         <div class="form-group">
-          <label>ईमेल आयडी (Email ID)</label>
+          <label for="email">ईमेल आयडी (Email ID)</label>
           <input type="email" id="email" placeholder="example@gmail.com">
         </div>
         <div class="form-group">
-          <label>रक्तगट (Blood Group) <span class="req">*</span></label>
+          <label for="bloodGroup">रक्तगट (Blood Group) <span class="req">*</span></label>
           <select id="bloodGroup" required>
             <option value="">निवडा...</option>
             <option>A+</option><option>A-</option>
@@ -379,11 +389,11 @@
 
       <div class="row">
         <div class="form-group">
-          <label>मूळ गाव <span class="req">*</span></label>
+          <label for="village">मूळ गाव <span class="req">*</span></label>
           <input type="text" id="village" placeholder="गावाचे नाव" required>
         </div>
         <div class="form-group">
-          <label>तालुका <span class="req">*</span></label>
+          <label for="taluka">तालुका <span class="req">*</span></label>
           <select id="taluka" required>
             <option value="">निवडा...</option>
             <option>वाशिम</option>
@@ -398,7 +408,7 @@
       </div>
 
       <div class="form-group">
-        <label>जिल्हा <span class="req">*</span></label>
+        <label for="district">जिल्हा <span class="req">*</span></label>
         <input type="text" id="district" value="वाशिम" required>
       </div>
 
@@ -420,7 +430,7 @@
 
       <div class="row">
         <div class="form-group">
-          <label>शिक्षण <span class="req">*</span></label>
+          <label for="education">शिक्षण <span class="req">*</span></label>
           <select id="education" required>
             <option value="">निवडा...</option>
             <option value="पदविका (Diploma)">पदविका (Diploma)</option>
@@ -431,7 +441,7 @@
           </select>
         </div>
         <div class="form-group">
-          <label>शाखा <span class="req">*</span></label>
+          <label for="branch">शाखा <span class="req">*</span></label>
           <select id="branch" required>
             <option value="">निवडा...</option>
             <option>ॲग्रीकल्चर (Agri)</option>
@@ -446,17 +456,17 @@
 
       <div class="row">
         <div class="form-group">
-          <label>महाविद्यालयाचे नाव <span style="font-weight:400; font-size:0.8rem;">(शक्यतो UG च्या कॉलेजचे नाव टाकावे)</span> <span class="req">*</span></label>
+          <label for="college">महाविद्यालयाचे नाव <span style="font-weight:400; font-size:0.8rem;">(शक्यतो UG च्या कॉलेजचे नाव टाकावे)</span> <span class="req">*</span></label>
           <input type="text" id="college" placeholder="महाविद्यालयाचे नाव" required>
         </div>
         <div class="form-group">
-          <label>प्रवेश वर्ष (Admission Year) <span class="req">*</span></label>
+          <label for="admissionYear">प्रवेश वर्ष (Admission Year) <span class="req">*</span></label>
           <select id="admissionYear" required></select>
         </div>
       </div>
 
       <div class="form-group">
-        <label>विद्यापीठाचे नाव <span class="req">*</span></label>
+        <label for="university">विद्यापीठाचे नाव <span class="req">*</span></label>
         <select id="university" onchange="toggleOtherUni()" required>
           <option value="">निवडा...</option>
           <option>डॉ. पंजाबराव देशमुख कृषी विद्यापीठ, अकोला</option>
@@ -468,12 +478,12 @@
       </div>
 
       <div class="form-group hidden" id="otherUniGroup">
-        <label>इतर विद्यापीठाचे नाव लिहा <span class="req">*</span></label>
+        <label for="otherUniversityName">इतर विद्यापीठाचे नाव लिहा <span class="req">*</span></label>
         <input type="text" id="otherUniversityName" placeholder="विद्यापीठाचे पूर्ण नाव टाका">
       </div>
 
       <div class="form-group">
-        <label>विद्यापीठ रजिस्ट्रेशन नंबर (हाच तुमचा युनिक आयडी असेल) <span class="req" id="uniReqStar">*</span></label>
+        <label for="uniRegNo">विद्यापीठ रजिस्ट्रेशन नंबर (हाच तुमचा युनिक आयडी असेल) <span class="req" id="uniReqStar">*</span></label>
         <input type="text" id="uniRegNo" placeholder="उदा. PDKV/2001/1234 किंवा तुमचा Reg. No." required>
         <label class="checkbox-inline">
           <input type="checkbox" id="noUniReg" onchange="toggleUniReg()"> माझ्याकडे विद्यापीठ रजिस्ट्रेशन नंबर नाही (पदविका धारक / उपलब्ध नाही)
@@ -486,7 +496,7 @@
       <div class="section-title">३. सध्याचा व्यवसाय व कार्यक्षेत्र</div>
 
       <div class="form-group">
-        <label>सध्याचा व्यवसाय <span class="req">*</span></label>
+        <label for="occupationType">सध्याचा व्यवसाय <span class="req">*</span></label>
         <select id="occupationType" onchange="renderOccupationFields()" required>
           <option value="">निवडा...</option>
           <option value="शेती">शेती</option>
@@ -535,7 +545,7 @@
 
       <div class="section-title">५. उल्लेखनीय कार्य</div>
       <div class="form-group">
-        <label>आजपर्यंत केलेले उल्लेखनीय कार्य (भूषविलेली पदे, मिळालेले पुरस्कार, विशेष उपक्रम)</label>
+        <label for="achievements">आजपर्यंत केलेले उल्लेखनीय कार्य (भूषविलेली पदे, मिळालेले पुरस्कार, विशेष उपक्रम)</label>
         <textarea id="achievements" rows="3" placeholder="संक्षिप्त माहिती लिहा..."></textarea>
       </div>
 
@@ -561,10 +571,10 @@
   <div id="findSection" class="card hidden">
     <div class="section-title">माझे रजिस्ट्रेशन व पास शोधा</div>
     <div class="form-group">
-      <label>नोंदणीकृत रजिस्ट्रेशन नंबर किंवा मोबाईल क्रमांक टाका</label>
+      <label for="searchQuery">नोंदणीकृत रजिस्ट्रेशन नंबर किंवा मोबाईल क्रमांक टाका</label>
       <input type="text" id="searchQuery" placeholder="उदा. PDKV/... किंवा WSMAGRI-001 किंवा 98XXXXXXXX">
     </div>
-    <button class="btn-submit" id="findBtn" onclick="findMyPass()">माहिती व पास शोधा 🔍</button>
+    <button type="button" class="btn-submit" id="findBtn" onclick="findMyPass()">माहिती व पास शोधा 🔍</button>
   </div>
 
   <!-- ================= आउटपुट: QR पास व स्टेटस पोस्टर ================= -->
@@ -598,23 +608,23 @@
       </div>
 
       <!-- स्वतःच्या व्हॉट्सॲपवर मॅजिक लिंक सेव्ह करण्याचे बटण -->
-      <button class="btn-wa" onclick="saveMagicLinkToWhatsApp()">
+      <button type="button" class="btn-wa" onclick="saveMagicLinkToWhatsApp()">
         📲 माझ्या व्हॉट्सॲपवर पास लिंक व लोकेशन सेव्ह करा
       </button>
 
       <!-- थेट PDF पास व्हॉट्सॲपवर शेअर करण्याचे बटण (Web Share API) -->
-      <button class="btn-wa-share" onclick="sharePdfPass()">
+      <button type="button" class="btn-wa-share" onclick="sharePdfPass(this)">
         📤 PDF पास थेट व्हॉट्सॲपवर पाठवा (Share PDF)
       </button>
 
-      <a class="btn-map" target="_blank" rel="noopener" href="https://maps.app.goo.gl/S8RCKMzZsgPN84T26">
+      <a class="btn-map js-map-link" target="_blank" rel="noopener noreferrer" href="https://maps.app.goo.gl/S8RCKMzZsgPN84T26">
         📍 कार्यक्रमस्थळी पोहोचण्यासाठी कृपया येथे क्लिक करा (Google Maps)
       </a>
 
-      <button class="btn-backup-dl" onclick="downloadImage('entryPassCard', `Agricos_Pass_${currentRegId || '2026'}.png`)">
+      <button type="button" class="btn-backup-dl" onclick="downloadImage('entryPassCard', `Agricos_Pass_${safeFileId(currentRegId)}.png`)">
         ⬇️ पास पुन्हा डाउनलोड करा (PNG)
       </button>
-      <button class="btn-backup-dl" style="background:#dbeafe; color:#1e40af; border-color:#93c5fd;" onclick="downloadPdfPass(currentRegId)">
+      <button type="button" class="btn-backup-dl" style="background:#dbeafe; color:#1e40af; border-color:#93c5fd;" onclick="downloadPdfPass(currentRegId)">
         📄 क्लिकेबल PDF पास डाउनलोड करा
       </button>
     </div>
@@ -637,17 +647,17 @@
         <div class="poster-bottom">सस्नेह निमंत्रक: वत्सगुल्म ॲग्रीकॉस युनियन, वाशिम</div>
       </div>
 
-      <button class="btn-wa" style="background:#b45309;" onclick="shareStatusPoster()">
+      <button type="button" class="btn-wa" style="background:#b45309;" onclick="shareStatusPoster(this)">
         📢 स्टेटस पोस्टर थेट व्हॉट्सॲपवर ठेवा (Share Poster)
       </button>
 
-      <button class="btn-backup-dl" onclick="downloadImage('statusPosterCard', `Agricos_Status_${currentRegId || '2026'}.png`)">
+      <button type="button" class="btn-backup-dl" onclick="downloadImage('statusPosterCard', `Agricos_Status_${safeFileId(currentRegId)}.png`)">
         ⬇️ स्टेटस पोस्टर पुन्हा डाउनलोड करा
       </button>
-      <button class="btn-submit" style="background:#374151; margin-top:12px;" onclick="switchTab('register')">➕ नवीन रजिस्ट्रेशन करा</button>
+      <button type="button" class="btn-submit" style="background:#374151; margin-top:12px;" onclick="switchTab('register')">➕ नवीन रजिस्ट्रेशन करा</button>
     </div>
   </div>
-</div>
+</main>
 
 <!-- ================= अभिनंदन व स्वागत पॉप-अप ================= -->
 <div id="welcomeModal" class="modal-overlay hidden">
@@ -661,13 +671,13 @@
     <div class="modal-notice">
       📲 <b>सूचना:</b> आपला डिजिटल एंट्री पास (फोटो व क्लिकेबल PDF) तसेच स्टेटस पोस्टर आपल्या मोबाईलमध्ये सेव्ह झाले आहे. पास कधीही सहज उघडण्यासाठी खालील हिरवे बटण दाबून <b>स्वतःच्या व्हॉट्सॲपवर सेव्ह करा</b>.
     </div>
-    <button class="btn-wa" style="margin-top:0; margin-bottom:8px;" onclick="saveMagicLinkToWhatsApp()">
+    <button type="button" class="btn-wa" style="margin-top:0; margin-bottom:8px;" onclick="saveMagicLinkToWhatsApp()">
       📲 माझ्या व्हॉट्सॲपवर पास व लोकेशन सेव्ह करा
     </button>
-    <a class="btn-map" style="margin-top:0; margin-bottom:8px;" target="_blank" rel="noopener" href="https://maps.app.goo.gl/S8RCKMzZsgPN84T26">
+    <a class="btn-map js-map-link" style="margin-top:0; margin-bottom:8px;" target="_blank" rel="noopener noreferrer" href="https://maps.app.goo.gl/S8RCKMzZsgPN84T26">
       📍 कार्यक्रमस्थळाचे लोकेशन पहा (Google Maps)
     </a>
-    <button class="btn-submit" style="margin-top:0;" onclick="closeModal()">ठीक आहे, पास पहा ✅</button>
+    <button type="button" class="btn-submit" style="margin-top:0;" onclick="closeModal()">ठीक आहे, पास पहा ✅</button>
   </div>
 </div>
 
@@ -676,7 +686,7 @@
 </footer>
 
 <script>
-  // === Apps Script Web App URL ===
+  // === Apps Script Web App URL व लोकेशन लिंक ===
   const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzlNl-ICLehYiz-Stb9FsFBdm4QEEljJJeEnxQuIxe36cjQm1VcsTQcakiyOLVju6iK/exec";
   const MAP_URL = "https://maps.app.goo.gl/S8RCKMzZsgPN84T26";
 
@@ -685,6 +695,41 @@
   let customSkills = [];
   let currentRegId = "";
   let currentMember = {};
+
+  function delay(ms) {
+    return new Promise(resolve => setTimeout(resolve, ms));
+  }
+
+  // डाउनलोड फाईल नावातून / आणि अवैध चिन्हे काढणे
+  function safeFileId(id) {
+    return String(id || '2026').replace(/[^a-zA-Z0-9_-]/g, '_');
+  }
+
+  // मोबाईल नंबर स्वच्छ करणे (+91, 0, स्पेस काढून १० अंकी करणे)
+  function cleanMobileNumber(val) {
+    let digits = String(val || '').replace(/\D/g, '');
+    if (digits.length === 12 && digits.startsWith('91')) digits = digits.slice(2);
+    if (digits.length === 11 && digits.startsWith('0')) digits = digits.slice(1);
+    return digits.slice(0, 10);
+  }
+
+  // टाईमआउट आणि res.ok तपासणीसह सुरक्षित API कॉल
+  async function postApi(payload, timeoutMs = 25000) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    try {
+      const res = await fetch(SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload),
+        signal: controller.signal
+      });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return await res.json();
+    } finally {
+      clearTimeout(timer);
+    }
+  }
 
   (function populateYears() {
     const sel = document.getElementById('admissionYear');
@@ -696,9 +741,11 @@
     }
   })();
 
-  // अ‍ॅप उघडताच लाईव्ह आकडेवारी लोड करणे व मॅजिक पास लिंक (?id=...) असल्यास थेट पास उघडणे
+  // अ‍ॅप उघडताच लाईव्ह आकडेवारी लोड करणे, MAP_URL सिंक करणे व मॅजिक पास लिंक (?id=...) उघडणे
   window.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('.js-map-link').forEach(a => { a.href = MAP_URL; });
     loadPublicStats();
+
     const params = new URLSearchParams(window.location.search);
     const idParam = params.get('id');
     if (idParam) {
@@ -710,19 +757,19 @@
 
   async function loadPublicStats() {
     try {
-      const res = await fetch(SCRIPT_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ action: 'publicStats' })
-      });
-      const data = await res.json();
+      const data = await postApi({ action: 'publicStats' }, 15000);
       if (data.status === 'success') {
         document.getElementById('statTotal').textContent = data.total;
         document.getElementById('statAttending').textContent = data.attendingCount;
         document.getElementById('statPresent').textContent = data.presentCount;
+      } else {
+        throw new Error('Stats failed');
       }
     } catch (e) {
-      console.log('Stats load error');
+      ['statTotal', 'statAttending', 'statPresent'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el.textContent === '...') el.textContent = '—';
+      });
     }
   }
 
@@ -744,8 +791,18 @@
     const wa = document.getElementById('whatsapp');
     if (chk) { wa.value = mob; wa.readOnly = true; } else { wa.readOnly = false; }
   }
-  document.getElementById('mobile').addEventListener('input', () => {
+
+  document.getElementById('mobile').addEventListener('input', (e) => {
+    e.target.value = cleanMobileNumber(e.target.value);
     if (document.getElementById('sameAsMobile').checked) syncWhatsApp();
+  });
+  document.getElementById('whatsapp').addEventListener('input', (e) => {
+    e.target.value = cleanMobileNumber(e.target.value);
+  });
+
+  // शोध बॉक्समध्ये Enter दाबल्यास थेट शोध सुरू करणे
+  document.getElementById('searchQuery').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') { e.preventDefault(); findMyPass(); }
   });
 
   function toggleOtherUni() {
@@ -773,26 +830,26 @@
     if (!type) return;
 
     if (type === 'शेती') {
-      box.innerHTML = `<div class="form-group"><label>शेती तपशील (मुख्य पिके / आधुनिक प्रयोग)</label>
+      box.innerHTML = `<div class="form-group"><label for="occ1">शेती तपशील (मुख्य पिके / आधुनिक प्रयोग)</label>
         <input type="text" id="occ1" placeholder="उदा. फळबाग, सोयाबीन, सेंद्रिय शेती"></div>`;
     } else if (type === 'शासकीय नोकरी') {
       box.innerHTML = `<div class="row">
-        <div class="form-group"><label>पदनाम <span class="req">*</span></label><input type="text" id="occ1" required placeholder="उदा. कृषी अधिकारी"></div>
-        <div class="form-group"><label>विभागाचे नाव <span class="req">*</span></label><input type="text" id="occ2" required placeholder="उदा. कृषी विभाग / जिल्हा परिषद"></div>
+        <div class="form-group"><label for="occ1">पदनाम <span class="req">*</span></label><input type="text" id="occ1" required placeholder="उदा. कृषी अधिकारी"></div>
+        <div class="form-group"><label for="occ2">विभागाचे नाव <span class="req">*</span></label><input type="text" id="occ2" required placeholder="उदा. कृषी विभाग / जिल्हा परिषद"></div>
       </div>`;
     } else if (type === 'खाजगी नोकरी') {
       box.innerHTML = `<div class="row">
-        <div class="form-group"><label>पदनाम <span class="req">*</span></label><input type="text" id="occ1" required placeholder="उदा. एरिया मॅनेजर"></div>
-        <div class="form-group"><label>संस्थेचे / कंपनीचे नाव <span class="req">*</span></label><input type="text" id="occ2" required placeholder="कंपनीचे नाव"></div>
+        <div class="form-group"><label for="occ1">पदनाम <span class="req">*</span></label><input type="text" id="occ1" required placeholder="उदा. एरिया मॅनेजर"></div>
+        <div class="form-group"><label for="occ2">संस्थेचे / कंपनीचे नाव <span class="req">*</span></label><input type="text" id="occ2" required placeholder="कंपनीचे नाव"></div>
       </div>`;
     } else if (type === 'कृषी व्यवसाय' || type === 'इतर व्यवसाय') {
-      box.innerHTML = `<div class="form-group"><label>व्यवसायाचे नाव <span class="req">*</span></label>
+      box.innerHTML = `<div class="form-group"><label for="occ1">व्यवसायाचे नाव <span class="req">*</span></label>
         <input type="text" id="occ1" required placeholder="उदा. कृषी सेवा केंद्र / प्रक्रिया उद्योग"></div>`;
     } else if (type === 'सामाजिक क्षेत्र') {
-      box.innerHTML = `<div class="form-group"><label>क्षेत्राचे / संस्थेचे नाव <span class="req">*</span></label>
+      box.innerHTML = `<div class="form-group"><label for="occ1">क्षेत्राचे / संस्थेचे नाव <span class="req">*</span></label>
         <input type="text" id="occ1" required placeholder="संस्था किंवा कार्याचे क्षेत्र"></div>`;
     } else if (type === 'राजकीय क्षेत्र') {
-      box.innerHTML = `<div class="form-group"><label>पदनाम / जबाबदारी <span class="req">*</span></label>
+      box.innerHTML = `<div class="form-group"><label for="occ1">पदनाम / जबाबदारी <span class="req">*</span></label>
         <input type="text" id="occ1" required placeholder="पदनाम किंवा जबाबदारी"></div>`;
     }
   }
@@ -817,19 +874,46 @@
     customSkills.splice(idx, 1);
     renderCustomSkillTags();
   }
+  // XSS-मुक्त टॅग रेंडरिंग
   function renderCustomSkillTags() {
     const container = document.getElementById('customSkillTags');
-    container.innerHTML = customSkills.map((s, i) =>
-      `<span class="tag-chip">${s} <button type="button" onclick="removeCustomSkill(${i})">×</button></span>`
-    ).join('');
+    container.innerHTML = '';
+    customSkills.forEach((s, i) => {
+      const span = document.createElement('span');
+      span.className = 'tag-chip';
+      span.appendChild(document.createTextNode(s + ' '));
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = '×';
+      btn.setAttribute('aria-label', 'काढा');
+      btn.onclick = () => removeCustomSkill(i);
+      span.appendChild(btn);
+      container.appendChild(span);
+    });
   }
+  document.getElementById('customSkillInput').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') { e.preventDefault(); addCustomSkill(); }
+  });
 
   function handlePhotoFile(e) {
     const file = e.target.files[0];
     if (!file) return;
+    if (!file.type.startsWith('image/')) {
+      alert('कृपया वैध फोटो फाईल (JPG/PNG) निवडा.');
+      e.target.value = '';
+      return;
+    }
     const reader = new FileReader();
+    reader.onerror = function() {
+      alert('फोटो वाचण्यात अडचण आली. कृपया दुसरा फोटो निवडा.');
+      e.target.value = '';
+    };
     reader.onload = function(event) {
       const img = new Image();
+      img.onerror = function() {
+        alert('हा फोटो फॉरमॅट सपोर्टेड नाही. कृपया JPG किंवा PNG फोटो निवडा.');
+        e.target.value = '';
+      };
       img.onload = function() {
         const size = 400;
         const canvas = document.createElement('canvas');
@@ -837,10 +921,12 @@
         const ctx = canvas.getContext('2d');
         const minSide = Math.min(img.width, img.height);
         const sx = (img.width - minSide) / 2;
-        const sy = (img.height - minSide) / 2;
+        // उभ्या सेल्फीत डोके कापले जाऊ नये म्हणून वरून २०% वर क्रॉप
+        const sy = img.height > img.width ? (img.height - minSide) * 0.2 : 0;
         ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
         compressedPhotoBase64 = canvas.toDataURL('image/jpeg', 0.75);
         document.getElementById('photoPreview').src = compressedPhotoBase64;
+        e.target.value = '';
       };
       img.src = event.target.result;
     };
@@ -865,39 +951,81 @@
 
   document.getElementById('regForm').addEventListener('submit', async function(e) {
     e.preventDefault();
-    if (!compressedPhotoBase64) { alert('कृपया कॅमेऱ्यातून किंवा गॅलरीतून तुमचा फोटो निवडा.'); return; }
+    if (!compressedPhotoBase64) {
+      alert('कृपया कॅमेऱ्यातून किंवा गॅलरीतून तुमचा फोटो निवडा.');
+      return;
+    }
+
+    const fullName = document.getElementById('fullName').value.trim();
+    const mobile = cleanMobileNumber(document.getElementById('mobile').value);
+    const savedWaNumber = cleanMobileNumber(document.getElementById('whatsapp').value);
+    const village = document.getElementById('village').value.trim();
+    const district = document.getElementById('district').value.trim();
+    const college = document.getElementById('college').value.trim();
+    const noUniReg = document.getElementById('noUniReg').checked;
+    const uniRegNo = document.getElementById('uniRegNo').value.trim();
+    const selectedUni = document.getElementById('university').value;
+    const finalUni = selectedUni === 'इतर'
+      ? document.getElementById('otherUniversityName').value.trim()
+      : selectedUni;
+
+    if (!fullName || !village || !district || !college) {
+      alert('कृपया सर्व आवश्यक माहिती (नाव, गाव, जिल्हा, महाविद्यालय) योग्यरीत्या भरा.');
+      return;
+    }
+    if (!/^[6-9][0-9]{9}$/.test(mobile)) {
+      alert('कृपया १० अंकी वैध मोबाईल क्रमांक टाका.');
+      document.getElementById('mobile').focus();
+      return;
+    }
+    if (!/^[6-9][0-9]{9}$/.test(savedWaNumber)) {
+      alert('कृपया १० अंकी वैध व्हॉट्सॲप क्रमांक टाका.');
+      document.getElementById('whatsapp').focus();
+      return;
+    }
+    if (!finalUni) {
+      alert('कृपया विद्यापीठाचे नाव लिहा.');
+      return;
+    }
+    if (!noUniReg && !uniRegNo) {
+      alert('कृपया विद्यापीठ रजिस्ट्रेशन नंबर टाका किंवा "रजिस्ट्रेशन नंबर नाही" हा पर्याय निवडा.');
+      return;
+    }
+
+    // युजरने इतर कौशल्य लिहून '+ जोडा' दाबायचे विसरल्यास ते आपोआप जोडणे
+    const pendingSkill = document.getElementById('customSkillInput').value.trim();
+    if (document.getElementById('otherSkillChk').checked && pendingSkill && !customSkills.includes(pendingSkill)) {
+      customSkills.push(pendingSkill);
+    }
 
     const btn = document.getElementById('submitBtn');
     btn.disabled = true; btn.textContent = 'नोंदणी सुरू आहे... कृपया थांबा ⏳';
 
     const checkedSkills = Array.from(document.querySelectorAll('input[name="skills"]:checked')).map(c => c.value);
     const allSkills = [...checkedSkills, ...customSkills].join(', ');
-    const selectedUni = document.getElementById('university').value;
-    const finalUni = selectedUni === 'इतर' ? document.getElementById('otherUniversityName').value.trim() : selectedUni;
     const privacyVal = document.querySelector('input[name="privacyConsent"]:checked').value;
     const attendingVal = document.querySelector('input[name="attending27Dec"]:checked').value;
     const savedPhotoForPass = compressedPhotoBase64;
-    const savedWaNumber = document.getElementById('whatsapp').value.trim();
 
     const payload = {
       action: 'register',
       photoBase64: savedPhotoForPass,
-      fullName: document.getElementById('fullName').value.trim(),
-      mobile: document.getElementById('mobile').value.trim(),
+      fullName: fullName,
+      mobile: mobile,
       whatsapp: savedWaNumber,
       email: document.getElementById('email').value.trim(),
       privacyConsent: privacyVal,
       bloodGroup: document.getElementById('bloodGroup').value,
-      village: document.getElementById('village').value.trim(),
+      village: village,
       taluka: document.getElementById('taluka').value,
-      district: document.getElementById('district').value.trim(),
+      district: district,
       education: document.getElementById('education').value,
       branch: document.getElementById('branch').value,
-      college: document.getElementById('college').value.trim(),
+      college: college,
       admissionYear: document.getElementById('admissionYear').value,
       university: finalUni,
-      noUniReg: document.getElementById('noUniReg').checked,
-      uniRegNo: document.getElementById('uniRegNo').value.trim(),
+      noUniReg: noUniReg,
+      uniRegNo: uniRegNo,
       occupationType: document.getElementById('occupationType').value,
       occupationDetail1: document.getElementById('occ1') ? document.getElementById('occ1').value.trim() : '',
       occupationDetail2: document.getElementById('occ2') ? document.getElementById('occ2').value.trim() : '',
@@ -907,12 +1035,7 @@
     };
 
     try {
-      const res = await fetch(SCRIPT_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(payload)
-      });
-      const result = await res.json();
+      const result = await postApi(payload, 30000);
       if (result.status === 'success') {
         resetFullForm();
         loadPublicStats();
@@ -928,11 +1051,16 @@
       } else if (result.status === 'duplicate') {
         alert(result.message);
         switchTab('find');
+        document.getElementById('searchQuery').value = mobile;
       } else {
-        alert(result.message);
+        alert(result.message || 'नोंदणी करताना त्रुटी आली.');
       }
     } catch (err) {
-      alert('नेटवर्क त्रुटी! कृपया पुन्हा प्रयत्न करा.');
+      if (err.name === 'AbortError') {
+        alert('सर्व्हरला प्रतिसाद देण्यास जास्त वेळ लागला. कृपया इंटरनेट तपासून पुन्हा प्रयत्न करा.');
+      } else {
+        alert('नेटवर्क त्रुटी! कृपया पुन्हा प्रयत्न करा.');
+      }
     } finally {
       btn.disabled = false; btn.textContent = 'नोंदणी पूर्ण करा 🎟️';
     }
@@ -945,26 +1073,21 @@
     btn.disabled = true; btn.textContent = 'शोध सुरू आहे... ⏳';
 
     try {
-      const res = await fetch(SCRIPT_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ action: 'findPass', query: q })
-      });
-      const result = await res.json();
+      const result = await postApi({ action: 'findPass', query: q }, 25000);
       if (result.status === 'success') {
         showPassAndPoster(result.record, false);
       } else {
-        alert(result.message);
+        alert(result.message || 'नोंद आढळली नाही.');
       }
     } catch (err) {
-      alert('सर्व्हरशी संपर्क होऊ शकला नाही.');
+      alert('सर्व्हरशी संपर्क होऊ शकला नाही. कृपया थोड्या वेळाने पुन्हा प्रयत्न करा.');
     } finally {
       btn.disabled = false; btn.textContent = 'माहिती व पास शोधा 🔍';
     }
   }
 
   function showPassAndPoster(info, autoTrigger) {
-    currentRegId = info.regId;
+    currentRegId = String(info.regId || '');
     currentMember = info;
     const fallbackImg = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100'><rect width='100%' height='100%' fill='%23d1fae5'/><text x='50%' y='54%' dominant-baseline='middle' text-anchor='middle' font-size='14' fill='%23065f46'>Agricos</text></svg>";
     const photo = info.photoBase64 || fallbackImg;
@@ -972,7 +1095,7 @@
     document.getElementById('passPhoto').src = photo;
     document.getElementById('passName').textContent = info.fullName;
     document.getElementById('passMeta').textContent = `${info.occupationType} • ता. ${info.taluka}`;
-    document.getElementById('passIdBadge').textContent = `ID: ${info.regId}`;
+    document.getElementById('passIdBadge').textContent = `ID: ${currentRegId}`;
 
     document.getElementById('posterPhoto').src = photo;
     document.getElementById('posterName').textContent = info.fullName;
@@ -980,28 +1103,30 @@
 
     const qrBox = document.getElementById('qrcode');
     qrBox.innerHTML = '';
-    new QRCode(qrBox, {
-      text: info.regId,
-      width: 130,
-      height: 130,
-      colorDark: "#064e3b",
-      colorLight: "#ffffff",
-      correctLevel: QRCode.CorrectLevel.H
-    });
+    if (typeof QRCode !== 'undefined') {
+      new QRCode(qrBox, {
+        text: currentRegId,
+        width: 130,
+        height: 130,
+        colorDark: "#064e3b",
+        colorLight: "#ffffff",
+        correctLevel: QRCode.CorrectLevel.H
+      });
+    }
 
     document.getElementById('resultSection').classList.remove('hidden');
 
     if (autoTrigger) {
-      setTimeout(() => {
-        downloadImage('entryPassCard', `Agricos_Pass_${info.regId}.png`);
-      }, 600);
-      setTimeout(() => {
-        downloadImage('statusPosterCard', `Agricos_Status_${info.regId}.png`);
-      }, 1500);
-      setTimeout(() => {
-        downloadPdfPass(info.regId);
+      (async () => {
+        const fId = safeFileId(currentRegId);
+        await delay(700);
+        await downloadImage('entryPassCard', `Agricos_Pass_${fId}.png`).catch(() => {});
+        await delay(800);
+        await downloadImage('statusPosterCard', `Agricos_Status_${fId}.png`).catch(() => {});
+        await delay(800);
+        await downloadPdfPass(currentRegId).catch(() => {});
         document.getElementById('welcomeModal').classList.remove('hidden');
-      }, 2400);
+      })();
     } else {
       document.getElementById('resultSection').scrollIntoView({ behavior: 'smooth' });
     }
@@ -1018,20 +1143,23 @@
                 `📍 *कार्यक्रमस्थळ (Google Maps):*\n${MAP_URL}\n\n` +
                 `_वत्सगुल्म ॲग्रीकॉस युनियन, वाशिम_`;
 
-    const waPhone = (currentMember.whatsapp && currentMember.whatsapp.length === 10)
-      ? `91${currentMember.whatsapp}` : '';
+    const waStr = cleanMobileNumber(currentMember.whatsapp);
+    const waPhone = waStr.length === 10 ? `91${waStr}` : '';
     const waUrl = waPhone
       ? `https://wa.me/${waPhone}?text=${encodeURIComponent(msg)}`
       : `https://wa.me/?text=${encodeURIComponent(msg)}`;
-    window.open(waUrl, '_blank');
+    window.open(waUrl, '_blank', 'noopener,noreferrer');
   }
 
   // पर्याय २ (अ): Web Share API द्वारे थेट PDF पास व्हॉट्सॲपवर शेअर करणे
-  async function sharePdfPass() {
+  async function sharePdfPass(btn) {
+    const origText = btn ? btn.textContent : '';
+    if (btn) { btn.disabled = true; btn.textContent = 'PDF पास तयार होत आहे... ⏳'; }
     try {
+      const fId = safeFileId(currentRegId);
       const doc = await buildPdfPassDoc();
       const pdfBlob = doc.output('blob');
-      const file = new File([pdfBlob], `Agricos_Pass_${currentRegId || '2026'}.pdf`, { type: 'application/pdf' });
+      const file = new File([pdfBlob], `Agricos_Pass_${fId}.pdf`, { type: 'application/pdf' });
 
       if (navigator.canShare && navigator.canShare({ files: [file] })) {
         await navigator.share({
@@ -1040,21 +1168,26 @@
           text: `माझा ॲग्रीकॉस दिन 2026 वाशिम एंट्री पास (ID: ${currentRegId})\n📍 लोकेशन: ${MAP_URL}`
         });
       } else {
-        doc.save(`Agricos_Pass_${currentRegId || '2026'}.pdf`);
+        doc.save(`Agricos_Pass_${fId}.pdf`);
         alert('तुमच्या ब्राउझरमध्ये डायरेक्ट शेअर सपोर्ट नाही, त्यामुळे PDF पास डाउनलोड केला आहे.');
       }
     } catch (err) {
-      if (err.name !== 'AbortError') downloadPdfPass(currentRegId);
+      if (err.name !== 'AbortError') await downloadPdfPass(currentRegId).catch(() => {});
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = origText; }
     }
   }
 
   // पर्याय २ (ब): Web Share API द्वारे थेट स्टेटस पोस्टर व्हॉट्सॲपवर शेअर करणे
-  async function shareStatusPoster() {
+  async function shareStatusPoster(btn) {
+    const origText = btn ? btn.textContent : '';
+    if (btn) { btn.disabled = true; btn.textContent = 'पोस्टर तयार होत आहे... ⏳'; }
     try {
+      const fId = safeFileId(currentRegId);
       const el = document.getElementById('statusPosterCard');
       const canvas = await html2canvas(el, { scale: 2.5, useCORS: true, backgroundColor: null });
       const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
-      const file = new File([blob], `Agricos_Status_${currentRegId || '2026'}.png`, { type: 'image/png' });
+      const file = new File([blob], `Agricos_Status_${fId}.png`, { type: 'image/png' });
 
       if (navigator.canShare && navigator.canShare({ files: [file] })) {
         await navigator.share({
@@ -1063,27 +1196,35 @@
           text: 'मी २७ डिसेंबरला वाशिम जिल्हा ॲग्रीकॉस दिनात सहभागी होत आहे! 🌾'
         });
       } else {
-        downloadImage('statusPosterCard', `Agricos_Status_${currentRegId || '2026'}.png`);
+        await downloadImage('statusPosterCard', `Agricos_Status_${fId}.png`);
         alert('तुमच्या ब्राउझरमध्ये डायरेक्ट शेअर सपोर्ट नाही, त्यामुळे पोस्टर गॅलरीत डाउनलोड केले आहे.');
       }
     } catch (err) {
-      if (err.name !== 'AbortError') downloadImage('statusPosterCard', `Agricos_Status_${currentRegId || '2026'}.png`);
+      if (err.name !== 'AbortError') await downloadImage('statusPosterCard', `Agricos_Status_${safeFileId(currentRegId)}.png`).catch(() => {});
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = origText; }
     }
   }
 
-  function downloadImage(elementId, filename) {
+  async function downloadImage(elementId, filename) {
+    if (typeof html2canvas === 'undefined') {
+      alert('इमेज लायब्ररी लोड झाली नाही. कृपया पान Refresh करा.');
+      return;
+    }
     const el = document.getElementById(elementId);
-    html2canvas(el, { scale: 2.5, useCORS: true, backgroundColor: null }).then(canvas => {
-      const link = document.createElement('a');
-      link.download = filename;
-      link.href = canvas.toDataURL('image/png');
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-    });
+    const canvas = await html2canvas(el, { scale: 2.5, useCORS: true, backgroundColor: null });
+    const link = document.createElement('a');
+    link.download = filename;
+    link.href = canvas.toDataURL('image/png');
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
   }
 
   async function buildPdfPassDoc() {
+    if (typeof html2canvas === 'undefined' || !window.jspdf) {
+      throw new Error('PDF लायब्ररी लोड झाली नाही.');
+    }
     const el = document.getElementById('entryPassCard');
     const stripEl = document.getElementById('pdfMapStrip');
     const canvas = await html2canvas(el, { scale: 2.5, useCORS: true, backgroundColor: null });
@@ -1098,6 +1239,9 @@
       format: [pdfWidth, pdfHeight]
     });
 
+    // कोपरे काळे दिसू नयेत म्हणून पांढरा बॅकग्राउंड
+    doc.setFillColor(255, 255, 255);
+    doc.rect(0, 0, pdfWidth, pdfHeight, 'F');
     doc.addImage(canvas.toDataURL('image/png'), 'PNG', 0, 0, pdfWidth, pdfHeight);
 
     if (stripEl) {
@@ -1112,7 +1256,7 @@
 
   async function downloadPdfPass(regId) {
     const doc = await buildPdfPassDoc();
-    doc.save(`Agricos_Pass_${regId || '2026'}.pdf`);
+    doc.save(`Agricos_Pass_${safeFileId(regId)}.pdf`);
   }
 </script>
 </body>
