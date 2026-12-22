@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>राज्य ॲग्रीकॉस दिन २०२६ - वत्सगुल्म ॲग्रीकॉस युनियन, वाशिम</title>
+  <title>ॲग्रीकॉस दिन 2026 वाशिम - वत्सगुल्म ॲग्रीकॉस युनियन</title>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
@@ -18,14 +18,14 @@
       --border: #d1d5db;
     }
     * { box-sizing: border-box; font-family: 'Noto Sans Devanagari', sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 40px; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 30px; }
 
     header {
       background: linear-gradient(135deg, #064e3b, #166534);
       color: #fff; text-align: center; padding: 18px 14px;
       border-bottom: 4px solid #f59e0b;
     }
-    header h1 { margin: 0; font-size: 1.3rem; color: #fde68a; }
+    header h1 { margin: 0; font-size: 1.32rem; color: #fde68a; }
     header p { margin: 5px 0 0; font-size: 0.88rem; opacity: 0.95; }
 
     .container { max-width: 660px; margin: 16px auto; padding: 0 12px; }
@@ -69,7 +69,6 @@
     }
     .checkbox-inline input { width: 17px; height: 17px; accent-color: var(--primary); }
 
-    /* Photo Camera & Gallery Buttons */
     .photo-box {
       display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
       background: #f9fafb; padding: 12px; border-radius: 10px; border: 1.5px dashed #9ca3af;
@@ -86,7 +85,6 @@
     }
     .btn-photo.cam { background: #fef3c7; border-color: #d97706; color: #92400e; }
 
-    /* Privacy Radio Cards */
     .privacy-box { background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 10px; margin-bottom: 14px; }
     .radio-option {
       display: flex; align-items: flex-start; gap: 9px; padding: 8px;
@@ -95,7 +93,6 @@
     .radio-option:hover { background: #ecfdf5; }
     .radio-option input { margin-top: 3px; width: 17px; height: 17px; accent-color: var(--primary); flex-shrink: 0; }
 
-    /* Skills & Custom Tag Adder */
     .skills-grid {
       display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px;
       background: #f9fafb; padding: 10px; border-radius: 8px; border: 1px solid #e5e7eb;
@@ -129,10 +126,15 @@
       font-weight: 700; cursor: pointer; margin-top: 10px;
     }
     .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; }
-    .btn-download {
-      width: 100%; padding: 12px; background: #d97706; color: #fff;
-      border: none; border-radius: 10px; font-size: 0.96rem; font-weight: 700;
-      cursor: pointer; margin-top: 10px;
+    .btn-map {
+      display: block; width: 100%; padding: 12px; background: #1d4ed8; color: #fff;
+      text-decoration: none; border-radius: 10px; font-size: 0.94rem; font-weight: 700;
+      text-align: center; margin-top: 12px; box-shadow: 0 3px 8px rgba(29,78,216,0.25);
+    }
+    .btn-backup-dl {
+      display: inline-block; padding: 8px 12px; background: #f3f4f6; color: #374151;
+      border: 1px solid #d1d5db; border-radius: 8px; font-size: 0.8rem; font-weight: 600;
+      cursor: pointer; margin-top: 8px;
     }
     .hidden { display: none !important; }
 
@@ -151,7 +153,7 @@
       display: inline-block; background: #f59e0b; color: #064e3b;
       font-weight: 800; font-size: 0.7rem; padding: 3px 10px; border-radius: 20px; margin-bottom: 4px;
     }
-    .pass-header h2 { margin: 2px 0; font-size: 1.08rem; color: #fde68a; }
+    .pass-header h2 { margin: 2px 0; font-size: 1.15rem; color: #fde68a; }
     .pass-header p { margin: 0; font-size: 0.78rem; opacity: 0.95; }
 
     .pass-visual-row {
@@ -167,18 +169,22 @@
       border: 4px solid #fbbf24; background: #fff; flex-shrink: 0;
     }
 
-    .pass-body { padding: 4px 14px 16px; text-align: center; }
+    .pass-body { padding: 4px 14px 14px; text-align: center; }
     .pass-name { font-size: 1.2rem; font-weight: 800; margin: 4px 0 0; color: #fff; }
     .pass-meta { font-size: 0.84rem; color: #d1fae5; margin: 4px 0 8px; }
     .pass-id-badge {
       display: inline-block; background: #fef3c7; color: #78350f;
       font-weight: 800; padding: 4px 14px; border-radius: 8px;
-      font-size: 0.92rem; letter-spacing: 0.5px; margin-bottom: 12px;
+      font-size: 0.92rem; letter-spacing: 0.5px; margin-bottom: 10px;
     }
     .pass-qr-box { background: #fff; padding: 10px; border-radius: 12px; display: inline-block; }
     .pass-footer {
       background: #f59e0b; color: #064e3b; text-align: center;
-      padding: 8px; font-weight: 800; font-size: 0.82rem;
+      padding: 7px 6px 4px; font-weight: 800; font-size: 0.82rem;
+    }
+    .pass-credit {
+      background: #052e16; color: #a7f3d0; text-align: center;
+      padding: 4px; font-size: 0.65rem; letter-spacing: 0.3px;
     }
 
     /* ===== I AM ATTENDING POSTER DESIGN ===== */
@@ -216,12 +222,38 @@
       border-top: 1px solid rgba(255,255,255,0.25); padding-top: 8px;
       font-size: 0.78rem; color: #fde68a; font-weight: 700;
     }
+
+    /* ===== EMOTIONAL WELCOME MODAL ===== */
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.65);
+      display: flex; align-items: center; justify-content: center;
+      padding: 16px; z-index: 9999;
+    }
+    .modal-box {
+      background: #fff; border-radius: 18px; max-width: 420px; width: 100%;
+      padding: 22px 18px; text-align: center; border-top: 6px solid #15803d;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.3); animation: popIn 0.25s ease;
+    }
+    @keyframes popIn { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    .modal-icon { font-size: 2.6rem; margin-bottom: 6px; }
+    .modal-title { color: #14532d; font-size: 1.25rem; font-weight: 800; margin: 0 0 10px; }
+    .modal-msg { font-size: 0.92rem; line-height: 1.55; color: #1f2937; margin: 0 0 12px; }
+    .modal-notice {
+      background: #fef3c7; border: 1px solid #f59e0b; color: #92400e;
+      padding: 10px; border-radius: 10px; font-size: 0.83rem; font-weight: 600;
+      margin-bottom: 14px; line-height: 1.45;
+    }
+
+    footer.main-footer {
+      text-align: center; font-size: 0.76rem; color: #4b5563;
+      margin-top: 22px; padding: 10px;
+    }
   </style>
 </head>
 <body>
 
 <header>
-  <h1>🌾 राज्य ॲग्रीकॉस – कृषी विद्यार्थी दिन २०२६</h1>
+  <h1>🌾 ॲग्रीकॉस दिन 2026 वाशिम</h1>
   <p>२७ डिसेंबर २०२६ | वत्सगुल्म ॲग्रीकॉस युनियन, वाशिम</p>
 </header>
 
@@ -452,7 +484,7 @@
         <textarea id="achievements" rows="3" placeholder="संक्षिप्त माहिती लिहा..."></textarea>
       </div>
 
-      <button type="submit" class="btn-submit" id="submitBtn">नोंदणी पूर्ण करा व QR पास मिळवा 🎟️</button>
+      <button type="submit" class="btn-submit" id="submitBtn">नोंदणी पूर्ण करा 🎟️</button>
     </form>
   </div>
 
@@ -469,14 +501,13 @@
   <!-- ================= आउटपुट: QR पास व स्टेटस पोस्टर ================= -->
   <div id="resultSection" class="hidden">
     <div class="card" style="text-align:center;">
-      <h3 style="color:#15803d; margin-top:0;">🎉 तुमचा डिजिटल एंट्री पास तयार आहे!</h3>
-      <p style="font-size:0.84rem; color:#4b5563; margin-bottom:12px;">२७ डिसेंबरला कार्यक्रमस्थळी हा QR कोड दाखवून उपस्थिती नोंदवा.</p>
+      <h3 style="color:#15803d; margin-top:0;">🎟️ तुमचा डिजिटल एंट्री पास</h3>
 
       <div id="entryPassCard" class="pass-wrapper">
         <div class="pass-header">
           <span class="tag">OFFICIAL ENTRY PASS</span>
-          <h2>राज्य ॲग्रीकॉस – कृषी विद्यार्थी दिन</h2>
-          <p>२७ डिसेंबर २०२६ • वाशिम जिल्हा वार्षिक संमेलन</p>
+          <h2>ॲग्रीकॉस दिन 2026 वाशिम</h2>
+          <p>२७ डिसेंबर २०२६ • डॉ. पंजाबराव देशमुख जयंती</p>
         </div>
         <div class="pass-visual-row">
           <img src="bhausaheb1.png" class="side-graphic" alt="डॉ. पंजाबराव देशमुख" onerror="this.style.visibility='hidden'">
@@ -491,18 +522,24 @@
           <div class="pass-qr-box"><div id="qrcode"></div></div>
         </div>
         <div class="pass-footer">वत्सगुल्म ॲग्रीकॉस युनियन, वाशिम</div>
+        <div class="pass-credit">© Web App Developed By Abhijit Deogirkar</div>
       </div>
 
-      <button class="btn-download" onclick="downloadImage('entryPassCard', 'Agricos_Entry_Pass.png')">⬇️ एंट्री पास डाउनलोड करा (PNG)</button>
+      <a class="btn-map" target="_blank" rel="noopener" href="https://www.google.com/maps/@20.322299,77.341154,616m/data=!3m1!1e3?hl=en&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D">
+        📍 कार्यक्रमस्थळी पोहोचण्यासाठी कृपया येथे क्लिक करा (Google Maps)
+      </a>
+
+      <button class="btn-backup-dl" onclick="downloadImage('entryPassCard', 'Agricos_Day_2026_Pass.png')">
+        ⬇️ पास पुन्हा डाउनलोड करा (ऑटो-सेव्ह न झाल्यास)
+      </button>
     </div>
 
     <div class="card" style="text-align:center;">
-      <h3 style="color:#b45309; margin-top:0;">📢 व्हॉट्सॲप स्टेटससाठी 'I am Attending' पोस्टर</h3>
-      <p style="font-size:0.84rem; color:#4b5563; margin-bottom:12px;">हे पोस्टर डाउनलोड करून तुमच्या व्हॉट्सॲप स्टेटसवर नक्की ठेवा!</p>
+      <h3 style="color:#b45309; margin-top:0;">📢 व्हॉट्सॲप स्टेटस पोस्टर</h3>
 
       <div id="statusPosterCard" class="poster-wrapper">
         <span class="poster-top-badge">🌾 २७ डिसेंबर २०२६ • वाशिम 🌾</span>
-        <div class="poster-title">राज्य ॲग्रीकॉस – कृषी विद्यार्थी दिन</div>
+        <div class="poster-title">ॲग्रीकॉस दिन 2026 वाशिम</div>
         <div class="poster-sub">डॉ. पंजाबराव देशमुख जयंती व वाशिम जिल्हा ॲग्रीकॉस संमेलन</div>
         <div class="poster-visual-row">
           <img src="bhausaheb1.png" class="poster-side-img" alt="डॉ. पंजाबराव देशमुख" onerror="this.style.visibility='hidden'">
@@ -515,11 +552,36 @@
         <div class="poster-bottom">सस्नेह निमंत्रक: वत्सगुल्म ॲग्रीकॉस युनियन, वाशिम</div>
       </div>
 
-      <button class="btn-download" style="background:#15803d;" onclick="downloadImage('statusPosterCard', 'I_Am_Attending_Agricos_Day.png')">⬇️ स्टेटस पोस्टर डाउनलोड करा (PNG)</button>
+      <button class="btn-backup-dl" onclick="downloadImage('statusPosterCard', 'Agricos_Day_2026_Status.png')">
+        ⬇️ स्टेटस पोस्टर पुन्हा डाउनलोड करा
+      </button>
       <button class="btn-submit" style="background:#374151; margin-top:12px;" onclick="switchTab('register')">➕ नवीन रजिस्ट्रेशन करा</button>
     </div>
   </div>
 </div>
+
+<!-- ================= अभिनंदन व स्वागत पॉप-अप ================= -->
+<div id="welcomeModal" class="modal-overlay hidden">
+  <div class="modal-box">
+    <div class="modal-icon">🎉🌾</div>
+    <h2 class="modal-title">हार्दिक अभिनंदन!</h2>
+    <p class="modal-msg">
+      आपले पहिल्या <b>'ॲग्रीकॉस दिन 2026 वाशिम'</b> करिताचे रजिस्ट्रेशन यशस्वीरित्या पूर्ण झाले आहे.<br><br>
+      <b>वत्सगुल्म ॲग्रीकॉस युनियन, वाशिम</b> द्वारा आयोजित या ऐतिहासिक स्नेहसंमेलनात आपली प्रत्यक्ष भेट घेण्यासाठी आम्ही आतुरतेने वाट पाहत आहोत. <b>आपले सहर्ष स्वागत आहे!</b> 🙏
+    </p>
+    <div class="modal-notice">
+      📲 <b>सूचना:</b> आपला डिजिटल एंट्री पास व व्हॉट्सॲप स्टेटससाठीचे पोस्टर आपल्या मोबाईलच्या गॅलरीमध्ये ऑटोमॅटिक सेव्ह झाले आहे. कृपया त्याचा नक्की उपयोग करावा.
+    </div>
+    <a class="btn-map" style="margin-top:0; margin-bottom:10px;" target="_blank" rel="noopener" href="https://www.google.com/maps/@20.322299,77.341154,616m/data=!3m1!1e3?hl=en&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D">
+      📍 कार्यक्रमस्थळाचे लोकेशन पहा (Google Maps)
+    </a>
+    <button class="btn-submit" style="margin-top:0;" onclick="closeModal()">ठीक आहे, पास पहा ✅</button>
+  </div>
+</div>
+
+<footer class="main-footer">
+  © Web App Developed By Abhijit Deogirkar
+</footer>
 
 <script>
   // === येथे तुमची Apps Script Web App URL पेस्ट करा ===
@@ -529,7 +591,6 @@
   let compressedPhotoBase64 = "";
   let customSkills = [];
 
-  // प्रवेश वर्षे (1980 ते 2026) ड्रॉपडाऊन भरणे
   (function populateYears() {
     const sel = document.getElementById('admissionYear');
     sel.innerHTML = '<option value="">निवडा...</option>';
@@ -546,6 +607,10 @@
     document.getElementById('tabReg').classList.toggle('active', tab === 'register');
     document.getElementById('tabFind').classList.toggle('active', tab === 'find');
     document.getElementById('resultSection').classList.add('hidden');
+  }
+
+  function closeModal() {
+    document.getElementById('welcomeModal').classList.add('hidden');
   }
 
   function syncWhatsApp() {
@@ -607,7 +672,6 @@
     }
   }
 
-  // इतर कौशल्य (Multiple Custom Skills)
   function toggleOtherSkills() {
     const show = document.getElementById('otherSkillChk').checked;
     document.getElementById('otherSkillsBox').classList.toggle('hidden', !show);
@@ -635,7 +699,6 @@
     ).join('');
   }
 
-  // कॅमेरा व गॅलरी दोन्हीसाठी फोटो कॉम्प्रेशन
   function handlePhotoFile(e) {
     const file = e.target.files[0];
     if (!file) return;
@@ -661,7 +724,6 @@
   document.getElementById('cameraInput').addEventListener('change', handlePhotoFile);
   document.getElementById('galleryInput').addEventListener('change', handlePhotoFile);
 
-  // फॉर्म पूर्णपणे रिकामा (Reset) करणे
   function resetFullForm() {
     document.getElementById('regForm').reset();
     document.getElementById('district').value = 'वाशिम';
@@ -688,7 +750,6 @@
     const selectedUni = document.getElementById('university').value;
     const finalUni = selectedUni === 'इतर' ? document.getElementById('otherUniversityName').value.trim() : selectedUni;
     const privacyVal = document.querySelector('input[name="privacyConsent"]:checked').value;
-
     const savedPhotoForPass = compressedPhotoBase64;
 
     const payload = {
@@ -725,14 +786,14 @@
       });
       const result = await res.json();
       if (result.status === 'success') {
-        resetFullForm(); // नोंदणी होताच मूळ फॉर्म पूर्ण ब्लँक करणे
+        resetFullForm();
         showPassAndPoster({
           regId: result.regId,
           fullName: result.fullName,
           taluka: result.taluka,
           occupationType: result.occupationType,
           photoBase64: savedPhotoForPass
-        });
+        }, true); // true = ऑटोमॅटिक डाउनलोड + पॉप-अप दाखवा
         document.getElementById('registerSection').classList.add('hidden');
       } else if (result.status === 'duplicate') {
         alert(result.message);
@@ -743,7 +804,7 @@
     } catch (err) {
       alert('नेटवर्क त्रुटी! कृपया पुन्हा प्रयत्न करा.');
     } finally {
-      btn.disabled = false; btn.textContent = 'नोंदणी पूर्ण करा व QR पास मिळवा 🎟️';
+      btn.disabled = false; btn.textContent = 'नोंदणी पूर्ण करा 🎟️';
     }
   });
 
@@ -761,7 +822,7 @@
       });
       const result = await res.json();
       if (result.status === 'success') {
-        showPassAndPoster(result.record);
+        showPassAndPoster(result.record, false);
       } else {
         alert(result.message);
       }
@@ -772,7 +833,7 @@
     }
   }
 
-  function showPassAndPoster(info) {
+  function showPassAndPoster(info, autoTrigger) {
     const fallbackImg = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100'><rect width='100%' height='100%' fill='%23d1fae5'/><text x='50%' y='54%' dominant-baseline='middle' text-anchor='middle' font-size='14' fill='%23065f46'>Agricos</text></svg>";
     const photo = info.photoBase64 || fallbackImg;
 
@@ -797,7 +858,19 @@
     });
 
     document.getElementById('resultSection').classList.remove('hidden');
-    document.getElementById('resultSection').scrollIntoView({ behavior: 'smooth' });
+
+    if (autoTrigger) {
+      // QR व इमेज लोड झाल्यावर दोन्ही फोटोज ऑटोमॅटिक डाउनलोड करणे
+      setTimeout(() => {
+        downloadImage('entryPassCard', `Agricos_Pass_${info.regId}.png`);
+      }, 600);
+      setTimeout(() => {
+        downloadImage('statusPosterCard', `Agricos_Status_${info.regId}.png`);
+        document.getElementById('welcomeModal').classList.remove('hidden');
+      }, 1600);
+    } else {
+      document.getElementById('resultSection').scrollIntoView({ behavior: 'smooth' });
+    }
   }
 
   function downloadImage(elementId, filename) {
@@ -806,7 +879,9 @@
       const link = document.createElement('a');
       link.download = filename;
       link.href = canvas.toDataURL('image/png');
+      document.body.appendChild(link);
       link.click();
+      document.body.removeChild(link);
     });
   }
 </script>
