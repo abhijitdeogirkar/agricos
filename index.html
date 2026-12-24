@@ -566,7 +566,7 @@
         <label>दिनांक २७ डिसेंबर २०२६ रोजीच्या कार्यक्रमास आपण प्रत्यक्ष उपस्थित राहू शकणार आहात का? <span class="req">*</span></label>
         <div class="privacy-box">
           <label class="radio-option">
-            <input type="radio" name="attending27Dec" value="होय" checked required>
+            <input type="radio" name="attending27Dec" value="होय" required>
             <span><b>होय</b>, मी २७ डिसेंबर २०२६ रोजी प्रत्यक्ष उपस्थित राहणार आहे.</span>
           </label>
           <label class="radio-option">
@@ -1082,6 +1082,12 @@
       return;
     }
 
+    const attendingEl = document.querySelector('input[name="attending27Dec"]:checked');
+    if (!attendingEl) {
+      alert('कृपया २७ डिसेंबर २०२६ च्या कार्यक्रमास उपस्थित राहणार आहात का (होय / नाही) ते निवडा.');
+      return;
+    }
+
     // युजरने इतर कौशल्य लिहून '+ जोडा' दाबायचे विसरल्यास ते आपोआप जोडणे
     const pendingSkill = document.getElementById('customSkillInput').value.trim();
     if (document.getElementById('otherSkillChk').checked && pendingSkill && !customSkills.includes(pendingSkill)) {
@@ -1094,7 +1100,7 @@
     const checkedSkills = Array.from(document.querySelectorAll('input[name="skills"]:checked')).map(c => c.value);
     const allSkills = [...checkedSkills, ...customSkills].join(', ');
     const privacyVal = document.querySelector('input[name="privacyConsent"]:checked').value;
-    const attendingVal = document.querySelector('input[name="attending27Dec"]:checked').value;
+    const attendingVal = attendingEl.value;
     const savedPhotoForPass = compressedPhotoBase64;
 
     const payload = {
