@@ -352,7 +352,20 @@
 
       <div class="form-group">
         <label for="fullName">संपूर्ण नाव <span class="req">*</span></label>
-        <input type="text" id="fullName" placeholder="उदा. श्री. अभिजीत देवगिरकर" required>
+        <div style="display:flex; gap:8px;">
+          <select id="salutation" aria-label="संबोधन" required style="width:132px; flex-shrink:0;">
+            <option value="">निवडा...</option>
+            <option value="श्री.">श्री.</option>
+            <option value="सौ.">सौ.</option>
+            <option value="कु.">कु.</option>
+            <option value="श्रीमती.">श्रीमती.</option>
+            <option value="श्री. डॉ.">श्री. डॉ.</option>
+            <option value="सौ. डॉ.">सौ. डॉ.</option>
+            <option value="कु. डॉ.">कु. डॉ.</option>
+            <option value="श्रीमती. डॉ.">श्रीमती. डॉ.</option>
+          </select>
+          <input type="text" id="fullName" placeholder="उदा. अभिजीत देवगिरकर" required style="flex:1; min-width:0;">
+        </div>
       </div>
 
       <div class="row">
@@ -1021,7 +1034,19 @@
       return;
     }
 
-    const fullName = document.getElementById('fullName').value.trim();
+    const salutation = document.getElementById('salutation').value.trim();
+    let rawName = document.getElementById('fullName').value.trim();
+    // दुहेरी संबोधन टाळणे (श्रीकांत, सौरभ, कुणाल सारखी नावे सुरक्षित राहतील)
+    rawName = rawName.replace(/^(श्रीमती|सौ|कु|श्री|mrs|ms|miss|mr|smt|shri|ku)(\.\s*|\s+)/i, '').trim();
+    if (salutation.includes('डॉ.')) {
+      rawName = rawName.replace(/^(डॉ|dr)(\.\s*|\s+)/i, '').trim();
+    }
+    if (!salutation || !rawName) {
+      alert('कृपया संबोधन (श्री./सौ./कु. इ.) निवडा आणि तुमचे संपूर्ण नाव लिहा.');
+      return;
+    }
+    const fullName = `${salutation} ${rawName}`;
+
     const mobile = cleanMobileNumber(document.getElementById('mobile').value);
     const savedWaNumber = cleanMobileNumber(document.getElementById('whatsapp').value);
     const village = document.getElementById('village').value.trim();
@@ -1034,8 +1059,8 @@
       ? document.getElementById('otherUniversityName').value.trim()
       : selectedUni;
 
-    if (!fullName || !village || !district || !college) {
-      alert('कृपया सर्व आवश्यक माहिती (नाव, गाव, जिल्हा, महाविद्यालय) योग्यरीत्या भरा.');
+    if (!village || !district || !college) {
+      alert('कृपया सर्व आवश्यक माहिती (गाव, जिल्हा, महाविद्यालय) योग्यरीत्या भरा.');
       return;
     }
     if (!/^[6-9][0-9]{9}$/.test(mobile)) {
