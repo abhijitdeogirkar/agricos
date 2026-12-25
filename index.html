@@ -308,35 +308,40 @@
       display: inline-block; font-weight: 700; color: #064e3b;
     }
 
-    /* ===== CONTACT STRIP (CALL / SMS / WHATSAPP OR XXX) ===== */
+    /* ===== CONTACT STRIP (CALL / SMS / WHATSAPP STANDARD ICONS OR XXX) ===== */
     .mc-contact-box {
-      margin: 0 0 10px; padding: 8px 10px; border-radius: 10px;
-      background: rgba(255, 255, 255, 0.82);
+      margin: 0 0 10px; padding: 7px 10px; border-radius: 10px;
+      background: rgba(255, 255, 255, 0.85);
       border: 1px solid rgba(0, 0, 0, 0.08);
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; flex-wrap: wrap;
     }
     .mc-phone-line {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 6px; font-size: 0.83rem; font-weight: 800; color: #111827;
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.84rem; font-weight: 800; color: #111827;
     }
     .mc-phone-num { letter-spacing: 0.4px; }
     .mc-phone-hidden { color: #6b7280; letter-spacing: 1.2px; font-weight: 700; }
     .mc-hide-badge {
-      font-size: 0.68rem; font-weight: 700; padding: 2px 7px; border-radius: 12px;
+      font-size: 0.68rem; font-weight: 700; padding: 2px 8px; border-radius: 12px;
       background: #f3f4f6; color: #4b5563; border: 1px solid #d1d5db;
     }
     .mc-contact-actions {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 7px;
+      display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0;
     }
-    .mc-act-btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 3px;
-      padding: 6px 4px; border-radius: 7px; font-size: 0.74rem; font-weight: 700;
-      text-decoration: none; color: #fff; text-align: center;
-      transition: opacity 0.15s ease, transform 0.1s ease;
+    .mc-icon-btn {
+      width: 34px; height: 34px; border-radius: 50%;
+      display: inline-flex; align-items: center; justify-content: center;
+      text-decoration: none; color: #ffffff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
     }
-    .mc-act-btn:hover { opacity: 0.92; transform: translateY(-1px); }
-    .mc-act-btn.call { background: #0f766e; }
-    .mc-act-btn.sms { background: #1d4ed8; }
-    .mc-act-btn.wa { background: #16a34a; }
+    .mc-icon-btn svg { width: 17px; height: 17px; display: block; fill: currentColor; }
+    .mc-icon-btn:hover { transform: translateY(-2px) scale(1.05); box-shadow: 0 4px 10px rgba(0, 0, 0, 0.22); }
+    .mc-icon-btn:active { transform: scale(0.95); }
+    .mc-icon-btn.call { background: #0f766e; }
+    .mc-icon-btn.sms { background: #2563eb; }
+    .mc-icon-btn.wa { background: #25D366; }
 
     /* Two Interactive Tabs Inside Each Card */
     .mc-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: auto; }
@@ -1295,7 +1300,7 @@
     const hasAch = Boolean((m.achievements || '').trim());
     const eduText = [m.education, m.branch].filter(Boolean).join(' - ');
 
-    // संपर्क विभाग: Publish संमती असल्यास नंबर + कॉल/मेसेज/व्हॉट्सॲप बटणे; Hide असल्यास XXXXXXXXXX
+    // संपर्क विभाग: Publish संमती असल्यास नंबर + कॉल/मेसेज/व्हॉट्सॲप स्टँडर्ड आयकॉन; Hide असल्यास XXXXXXXXXX
     let contactHtml = '';
     const pubMob = cleanMobileNumber(m.mobile);
     const pubWa = cleanMobileNumber(m.whatsapp || m.mobile);
@@ -1303,22 +1308,22 @@
     if (m.privacyHide) {
       contactHtml = `
         <div class="mc-contact-box">
-          <div class="mc-phone-line">
-            <span class="mc-phone-hidden">📞 XXXXXXXXXX</span>
-            <span class="mc-hide-badge">🔒 गोपनीय (Hide)</span>
-          </div>
+          <span class="mc-phone-line mc-phone-hidden">XXXXXXXXXX</span>
+          <span class="mc-hide-badge">🔒 गोपनीय (Hide)</span>
         </div>`;
     } else if (pubMob.length === 10) {
       const waTarget = pubWa.length === 10 ? pubWa : pubMob;
+      const callSvg = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"/></svg>`;
+      const smsSvg = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zM7 9h10v2H7V9zm6 5H7v-2h6v2zm4-6H7V6h10v2z"/></svg>`;
+      const waSvg = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm5.82 14.01c-.24.69-1.43 1.32-1.97 1.4-.5.08-1.15.11-1.86-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.6-.37.8-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.84 2.05.91 2.2.07.15.12.33.02.53-.1.2-.15.32-.3.49-.15.18-.31.39-.45.53-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.06 1.14 1.01 2.09 1.33 2.39 1.48.3.15.47.12.65-.07.17-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.34.08.13.08.73-.17 1.42z"/></svg>`;
+
       contactHtml = `
         <div class="mc-contact-box">
-          <div class="mc-phone-line">
-            <span class="mc-phone-num">📞 ${escapeHtml(pubMob)}</span>
-          </div>
+          <span class="mc-phone-line mc-phone-num">${escapeHtml(pubMob)}</span>
           <div class="mc-contact-actions">
-            <a class="mc-act-btn call" href="tel:+91${pubMob}">📞 कॉल</a>
-            <a class="mc-act-btn sms" href="sms:+91${pubMob}">💬 मेसेज</a>
-            <a class="mc-act-btn wa" href="https://wa.me/91${waTarget}" target="_blank" rel="noopener noreferrer">📲 व्हॉट्सॲप</a>
+            <a class="mc-icon-btn call" href="tel:+91${pubMob}" title="कॉल करा" aria-label="कॉल करा">${callSvg}</a>
+            <a class="mc-icon-btn sms" href="sms:+91${pubMob}" title="मेसेज पाठवा" aria-label="मेसेज पाठवा">${smsSvg}</a>
+            <a class="mc-icon-btn wa" href="https://wa.me/91${waTarget}" target="_blank" rel="noopener noreferrer" title="व्हॉट्सॲप करा" aria-label="व्हॉट्सॲप करा">${waSvg}</a>
           </div>
         </div>`;
     }
