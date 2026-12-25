@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ॲग्रीकॉस दिन 2026 वाशिम - वत्सगुल्म ॲग्रीकॉस युनियन</title>
-  <meta name="description" content="रविवार, २७ डिसेंबर २०२६ | वत्सगुल्म ॲग्रीकॉस युनियन, वाशिम आयोजित ॲग्रीकॉस दिन 2026 ऑनलाइन नोंदणी व डिजिटल QR एंट्री पास.">
-  <meta property="og:title" content="🌾 ॲग्रीकॉस दिन 2026 वाशिम - ऑनलाइन नोंदणी">
-  <meta property="og:description" content="२७ डिसेंबर २०२६ • वत्सगुल्म ॲग्रीकॉस युनियन, वाशिम. नोंदणी करा आणि तुमचा डिजिटल QR एंट्री पास व स्टेटस पोस्टर लगेच मिळवा!">
+  <meta name="description" content="रविवार, २७ डिसेंबर २०२६ | वत्सगुल्म ॲग्रीकॉस युनियन, वाशिम आयोजित ॲग्रीकॉस दिन 2026 ऑनलाइन नोंदणी, सदस्य डिरेक्टरी व डिजिटल QR एंट्री पास.">
+  <meta property="og:title" content="🌾 ॲग्रीकॉस दिन 2026 वाशिम - ऑनलाइन नोंदणी व सदस्य डिरेक्टरी">
+  <meta property="og:description" content="२७ डिसेंबर २०२६ • वत्सगुल्म ॲग्रीकॉस युनियन, वाशिम. सदस्य डिरेक्टरी पहा, नोंदणी करा आणि डिजिटल QR एंट्री पास मिळवा!">
   <meta property="og:type" content="website">
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
@@ -23,7 +23,7 @@
       --border: #d1d5db;
     }
     * { box-sizing: border-box; font-family: 'Noto Sans Devanagari', sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 30px; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 36px; }
 
     header {
       background: linear-gradient(135deg, #064e3b, #166534);
@@ -37,7 +37,7 @@
       opacity: 0.9; letter-spacing: 0.3px;
     }
 
-    main.container { max-width: 660px; margin: 16px auto; padding: 0 12px; }
+    main.container { max-width: 780px; margin: 16px auto; padding: 0 12px; }
 
     /* ===== 3 LIVE STATS TABS IN ONE ROW ===== */
     .stats-bar {
@@ -56,13 +56,33 @@
     .stat-card.blue .stat-num { color: #1d4ed8; }
     .stat-label { font-size: 0.72rem; font-weight: 700; color: #374151; margin-top: 3px; line-height: 1.25; }
 
-    .tabs { display: flex; gap: 8px; margin-bottom: 16px; }
-    .tab-btn {
-      flex: 1; padding: 12px 8px; border: 2px solid var(--primary);
-      background: #fff; color: var(--primary); font-weight: 700;
-      border-radius: 10px; cursor: pointer; font-size: 0.92rem;
+    /* ===== COLLAPSIBLE REGISTRATION BANNER ===== */
+    .reg-accordion-btn {
+      width: 100%; display: flex; align-items: center; justify-content: space-between;
+      padding: 13px 16px; margin-bottom: 12px;
+      background: linear-gradient(135deg, #15803d, #14532d);
+      color: #fff; border: 2px solid #f59e0b; border-radius: 12px;
+      font-size: 0.96rem; font-weight: 700; cursor: pointer;
+      box-shadow: 0 4px 12px rgba(20, 83, 45, 0.18);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
-    .tab-btn.active { background: var(--primary); color: #fff; }
+    .reg-accordion-btn:hover { box-shadow: 0 6px 16px rgba(20, 83, 45, 0.25); }
+    .reg-accordion-btn .acc-left { display: flex; align-items: center; gap: 8px; text-align: left; }
+    .reg-accordion-btn .acc-badge {
+      background: #fef3c7; color: #78350f; font-size: 0.72rem; font-weight: 800;
+      padding: 3px 9px; border-radius: 20px; white-space: nowrap;
+    }
+
+    /* ===== MAIN NAVIGATION TABS ===== */
+    .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px; }
+    @media (max-width: 480px) { .tabs { gap: 6px; } }
+    .tab-btn {
+      padding: 11px 6px; border: 2px solid var(--primary);
+      background: #fff; color: var(--primary); font-weight: 700;
+      border-radius: 10px; cursor: pointer; font-size: 0.84rem;
+      line-height: 1.25; transition: all 0.15s ease;
+    }
+    .tab-btn.active { background: var(--primary); color: #fff; box-shadow: 0 3px 10px rgba(20,83,45,0.22); }
 
     .card {
       background: var(--card); border-radius: 14px; padding: 18px;
@@ -174,6 +194,196 @@
       cursor: pointer; margin-top: 8px;
     }
     .hidden { display: none !important; }
+
+    /* ===== MEMBER DIRECTORY SECTION ===== */
+    .dir-toolbar {
+      background: #fff; border-radius: 14px; padding: 14px;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.06); margin-bottom: 14px;
+      border-top: 3px solid var(--gold);
+    }
+    .dir-search-row { display: flex; gap: 8px; margin-bottom: 10px; }
+    .dir-search-input {
+      flex: 1; padding: 10px 12px; border: 1.5px solid #cbd5e1;
+      border-radius: 9px; font-size: 0.9rem; background: #f8fafc;
+    }
+    .dir-search-input:focus { outline: none; border-color: var(--primary); background: #fff; }
+    .btn-refresh-dir {
+      padding: 0 12px; border-radius: 9px; border: 1.5px solid var(--primary);
+      background: #ecfdf5; color: var(--primary); font-weight: 700;
+      font-size: 0.84rem; cursor: pointer; white-space: nowrap;
+    }
+    .sector-pills {
+      display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px;
+      scrollbar-width: thin;
+    }
+    .sector-pill {
+      padding: 6px 12px; border-radius: 20px; border: 1.5px solid #cbd5e1;
+      background: #f8fafc; color: #334155; font-size: 0.78rem; font-weight: 700;
+      cursor: pointer; white-space: nowrap; transition: all 0.15s ease;
+    }
+    .sector-pill.active {
+      background: var(--primary); color: #fff; border-color: var(--primary);
+    }
+    .dir-status-box {
+      text-align: center; padding: 30px 16px; background: #fff;
+      border-radius: 14px; color: #4b5563; font-weight: 600;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+
+    .sector-group { margin-bottom: 22px; }
+    .sector-header {
+      display: flex; align-items: center; justify-content: space-between;
+      background: linear-gradient(135deg, #064e3b, #14532d);
+      color: #fde68a; padding: 10px 14px; border-radius: 11px;
+      margin-bottom: 12px; border-left: 5px solid #f59e0b;
+      box-shadow: 0 3px 8px rgba(6,78,59,0.16);
+    }
+    .sector-header h3 { margin: 0; font-size: 0.98rem; font-weight: 800; }
+    .sector-count {
+      background: #f59e0b; color: #052e16; font-size: 0.76rem; font-weight: 800;
+      padding: 3px 10px; border-radius: 20px;
+    }
+
+    .members-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;
+    }
+    @media (max-width: 620px) { .members-grid { grid-template-columns: 1fr; } }
+
+    /* ===== PROFESSIONAL ALTERNATING MEMBER CARDS ===== */
+    .member-card {
+      border-radius: 14px; padding: 14px; display: flex; flex-direction: column;
+      justify-content: space-between; transition: transform 0.15s ease, box-shadow 0.15s ease;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06); position: relative; overflow: hidden;
+    }
+    .member-card:hover { transform: translateY(-2px); box-shadow: 0 7px 18px rgba(0,0,0,0.1); }
+
+    /* Alternate Theme 1: Fresh Royal Emerald */
+    .member-card.card-alt-green {
+      background: linear-gradient(160deg, #ffffff 0%, #ecfdf5 100%);
+      border: 1.5px solid #86efac; border-top: 4px solid #15803d;
+    }
+    /* Alternate Theme 2: Warm Heritage Amber / Ivory */
+    .member-card.card-alt-gold {
+      background: linear-gradient(160deg, #ffffff 0%, #fffbeb 100%);
+      border: 1.5px solid #fcd34d; border-top: 4px solid #d97706;
+    }
+
+    .mc-top { display: flex; gap: 12px; align-items: flex-start; }
+    .mc-photo {
+      width: 68px; height: 68px; border-radius: 50%; object-fit: cover;
+      flex-shrink: 0; background: #e2e8f0; box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+    }
+    .card-alt-green .mc-photo { border: 3px solid #15803d; }
+    .card-alt-gold .mc-photo { border: 3px solid #d97706; }
+
+    .mc-head-info { flex: 1; min-width: 0; }
+    .mc-name {
+      margin: 0 0 4px; font-size: 0.98rem; font-weight: 800;
+      color: #111827; line-height: 1.3; word-break: break-word;
+    }
+    .mc-badges { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 4px; }
+    .mc-badge-id {
+      font-size: 0.7rem; font-weight: 800; padding: 2px 8px; border-radius: 6px;
+      letter-spacing: 0.3px;
+    }
+    .card-alt-green .mc-badge-id { background: #dcfce7; color: #14532d; border: 1px solid #86efac; }
+    .card-alt-gold .mc-badge-id { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+
+    .mc-badge-year {
+      font-size: 0.7rem; font-weight: 700; padding: 2px 8px; border-radius: 6px;
+      background: #e0f2fe; color: #075985; border: 1px solid #bae6fd;
+    }
+
+    .mc-details {
+      margin: 10px 0 12px; padding-top: 8px;
+      border-top: 1px dashed rgba(0,0,0,0.12);
+      font-size: 0.81rem; line-height: 1.48; color: #374151;
+    }
+    .mc-detail-row { display: flex; gap: 6px; margin-bottom: 4px; align-items: flex-start; }
+    .mc-detail-row:last-child { margin-bottom: 0; }
+    .mc-icon { flex-shrink: 0; font-size: 0.85rem; }
+    .mc-detail-text { flex: 1; min-width: 0; word-break: break-word; }
+    .mc-occ-pill {
+      display: inline-block; font-weight: 700; color: #064e3b;
+    }
+
+    /* Two Interactive Tabs Inside Each Card */
+    .mc-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: auto; }
+    .mc-tab-btn {
+      padding: 8px 6px; border-radius: 8px; font-size: 0.78rem; font-weight: 700;
+      cursor: pointer; border: 1.5px solid transparent; text-align: center;
+      display: flex; align-items: center; justify-content: center; gap: 4px;
+      transition: all 0.15s ease;
+    }
+    .mc-tab-btn.skill-btn {
+      background: #14532d; color: #fff; border-color: #14532d;
+    }
+    .mc-tab-btn.skill-btn:hover { background: #166534; }
+    .mc-tab-btn.ach-btn {
+      background: #b45309; color: #fff; border-color: #b45309;
+    }
+    .mc-tab-btn.ach-btn:hover { background: #92400e; }
+    .mc-tab-btn.is-empty {
+      background: #f3f4f6; color: #6b7280; border-color: #d1d5db;
+    }
+
+    /* ===== MEMBER DETAIL POPUP MODAL (कौशल्य / उल्लेखनीय कार्य + मागे जा) ===== */
+    .detail-modal-box {
+      background: #fff; border-radius: 18px; max-width: 460px; width: 100%;
+      overflow: hidden; border-top: 6px solid #14532d;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.32); animation: popIn 0.22s ease;
+      text-align: left; max-height: 88vh; display: flex; flex-direction: column;
+    }
+    .dm-header {
+      background: linear-gradient(135deg, #064e3b, #166534);
+      color: #fff; padding: 14px 16px; display: flex; align-items: center; gap: 12px;
+    }
+    .dm-photo {
+      width: 54px; height: 54px; border-radius: 50%; object-fit: cover;
+      border: 3px solid #fbbf24; background: #fff; flex-shrink: 0;
+    }
+    .dm-title-wrap { flex: 1; min-width: 0; }
+    .dm-name { margin: 0; font-size: 1rem; font-weight: 800; color: #fde68a; }
+    .dm-sub { margin: 2px 0 0; font-size: 0.78rem; color: #d1fae5; }
+
+    .dm-switch-tabs {
+      display: grid; grid-template-columns: 1fr 1fr; background: #f1f5f9;
+      padding: 6px; gap: 6px; border-bottom: 1px solid #e2e8f0;
+    }
+    .dm-switch-btn {
+      padding: 8px; border: none; border-radius: 8px; font-size: 0.84rem;
+      font-weight: 700; cursor: pointer; background: transparent; color: #475569;
+    }
+    .dm-switch-btn.active { background: #14532d; color: #fff; }
+    .dm-switch-btn.active.ach { background: #b45309; color: #fff; }
+
+    .dm-body {
+      padding: 16px; overflow-y: auto; flex: 1; min-height: 120px;
+      font-size: 0.9rem; line-height: 1.6; color: #1f2937;
+    }
+    .dm-skill-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+    .dm-skill-chip {
+      background: #dcfce7; color: #14532d; border: 1px solid #86efac;
+      padding: 5px 11px; border-radius: 20px; font-size: 0.82rem; font-weight: 700;
+    }
+    .dm-ach-text {
+      background: #fffbeb; border: 1px solid #fde68a; border-left: 4px solid #d97706;
+      padding: 12px; border-radius: 10px; white-space: pre-wrap; word-break: break-word;
+    }
+    .dm-empty {
+      text-align: center; color: #6b7280; padding: 22px 10px;
+      background: #f9fafb; border-radius: 10px; border: 1px dashed #cbd5e1;
+      font-size: 0.86rem;
+    }
+    .dm-footer {
+      padding: 12px 16px; background: #f8fafc; border-top: 1px solid #e2e8f0;
+    }
+    .btn-back-modal {
+      width: 100%; padding: 11px; background: #1f2937; color: #fff;
+      border: none; border-radius: 10px; font-size: 0.94rem; font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-back-modal:hover { background: #111827; }
 
     /* ===== MULTIPLEX ENTRY PASS DESIGN ===== */
     .pass-wrapper {
@@ -323,261 +533,284 @@
     </div>
   </div>
 
+  <!-- ================= मुख्य नेव्हिगेशन टॅब्स ================= -->
   <div class="tabs">
-    <button type="button" class="tab-btn active" id="tabReg" onclick="switchTab('register')">📝 नवीन नोंदणी</button>
-    <button type="button" class="tab-btn" id="tabFind" onclick="switchTab('find')">🔍 माझे रजिस्ट्रेशन शोधा</button>
+    <button type="button" class="tab-btn active" id="tabDir" onclick="switchTab('directory')">👥 सदस्य डिरेक्टरी</button>
+    <button type="button" class="tab-btn" id="tabReg" onclick="switchTab('register')">📝 नवीन नोंदणी</button>
+    <button type="button" class="tab-btn" id="tabFind" onclick="switchTab('find')">🔍 माझा पास शोधा</button>
   </div>
 
-  <!-- ================= नोंदणी फॉर्म ================= -->
-  <div id="registerSection" class="card">
-    <form id="regForm">
-      <div class="section-title">१. वैयक्तिक व संपर्क माहिती</div>
+  <!-- ================= नवीन टॅब: क्षेत्रानुसार सदस्य डिरेक्टरी (डीफॉल्ट ओपन) ================= -->
+  <div id="directorySection">
+    <div class="dir-toolbar">
+      <div class="dir-search-row">
+        <input type="text" id="dirSearchInput" class="dir-search-input" placeholder="🔍 नाव, कॉलेज, गाव, पद किंवा Reg. ID ने शोधा..." oninput="renderDirectory()">
+        <button type="button" class="btn-refresh-dir" onclick="loadDirectory(true)" title="यादी ताजी करा">🔄 ताजे करा</button>
+      </div>
+      <div id="sectorPills" class="sector-pills"></div>
+    </div>
+    <div id="directoryContainer">
+      <div class="dir-status-box">⏳ सदस्य डिरेक्टरी लोड होत आहे... कृपया थांबा</div>
+    </div>
+  </div>
 
-      <div class="form-group">
-        <label>तुमचा फोटो (पास व पोस्टरसाठी) <span class="req">*</span></label>
-        <div class="photo-box">
-          <img id="photoPreview" class="photo-preview" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='80'><rect width='100%' height='100%' fill='%23d1d5db'/><text x='50%' y='54%' dominant-baseline='middle' text-anchor='middle' font-size='12' fill='%234b5563'>फोटो</text></svg>" alt="Preview">
-          <div class="photo-actions">
-            <label class="btn-photo cam">
-              📷 कॅमेऱ्याने काढा
-              <input type="file" id="cameraInput" accept="image/*" capture="user" style="display:none;">
-            </label>
-            <label class="btn-photo">
-              🖼️ गॅलरीतून निवडा
-              <input type="file" id="galleryInput" accept="image/*" style="display:none;">
+  <!-- ================= नोंदणी फॉर्म (डीफॉल्ट कोलॅप्स / बंद) ================= -->
+  <div id="registerWrapper" class="hidden">
+    <button type="button" class="reg-accordion-btn" id="regAccordionBtn" onclick="toggleRegFormBody()">
+      <span class="acc-left"><span>📝</span> <span>ऑनलाइन नोंदणी फॉर्म (ॲग्रीकॉस दिन 2026)</span></span>
+      <span class="acc-badge" id="regAccBadge">▼ उघडा</span>
+    </button>
+
+    <div id="registerSection" class="card hidden">
+      <form id="regForm">
+        <div class="section-title">१. वैयक्तिक व संपर्क माहिती</div>
+
+        <div class="form-group">
+          <label>तुमचा फोटो (पास व पोस्टरसाठी) <span class="req">*</span></label>
+          <div class="photo-box">
+            <img id="photoPreview" class="photo-preview" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='80'><rect width='100%' height='100%' fill='%23d1d5db'/><text x='50%' y='54%' dominant-baseline='middle' text-anchor='middle' font-size='12' fill='%234b5563'>फोटो</text></svg>" alt="Preview">
+            <div class="photo-actions">
+              <label class="btn-photo cam">
+                📷 कॅमेऱ्याने काढा
+                <input type="file" id="cameraInput" accept="image/*" capture="user" style="display:none;">
+              </label>
+              <label class="btn-photo">
+                🖼️ गॅलरीतून निवडा
+                <input type="file" id="galleryInput" accept="image/*" style="display:none;">
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="fullName">संपूर्ण नाव <span class="req">*</span></label>
+          <div style="display:flex; gap:8px;">
+            <select id="salutation" aria-label="संबोधन" required style="width:132px; flex-shrink:0;">
+              <option value="">निवडा...</option>
+              <option value="श्री.">श्री.</option>
+              <option value="सौ.">सौ.</option>
+              <option value="कु.">कु.</option>
+              <option value="श्रीमती.">श्रीमती.</option>
+              <option value="श्री. डॉ.">श्री. डॉ.</option>
+              <option value="सौ. डॉ.">सौ. डॉ.</option>
+              <option value="कु. डॉ.">कु. डॉ.</option>
+              <option value="श्रीमती. डॉ.">श्रीमती. डॉ.</option>
+            </select>
+            <input type="text" id="fullName" placeholder="उदा. अभिजीत देवगिरकर" required style="flex:1; min-width:0;">
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="form-group">
+            <label for="mobile">मोबाईल क्रमांक (१० अंकी) <span class="req">*</span></label>
+            <input type="tel" id="mobile" inputmode="numeric" maxlength="15" pattern="[6-9][0-9]{9}" placeholder="98XXXXXXXX" required>
+          </div>
+          <div class="form-group">
+            <label for="whatsapp">व्हॉट्सॲप क्रमांक <span class="req">*</span></label>
+            <input type="tel" id="whatsapp" inputmode="numeric" maxlength="15" pattern="[6-9][0-9]{9}" placeholder="98XXXXXXXX" required>
+            <label class="checkbox-inline">
+              <input type="checkbox" id="sameAsMobile" onchange="syncWhatsApp()"> मोबाईल क्रमांकच व्हॉट्सॲप आहे
             </label>
           </div>
         </div>
-      </div>
 
-      <div class="form-group">
-        <label for="fullName">संपूर्ण नाव <span class="req">*</span></label>
-        <div style="display:flex; gap:8px;">
-          <select id="salutation" aria-label="संबोधन" required style="width:132px; flex-shrink:0;">
+        <div class="row">
+          <div class="form-group">
+            <label for="email">ईमेल आयडी (Email ID)</label>
+            <input type="email" id="email" placeholder="example@gmail.com">
+          </div>
+          <div class="form-group">
+            <label for="bloodGroup">रक्तगट (Blood Group) <span class="req">*</span></label>
+            <select id="bloodGroup" required>
+              <option value="">निवडा...</option>
+              <option>A+</option><option>A-</option>
+              <option>B+</option><option>B-</option>
+              <option>O+</option><option>O-</option>
+              <option>AB+</option><option>AB-</option>
+              <option>माहित नाही</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="form-group">
+            <label for="village">मूळ गाव <span class="req">*</span></label>
+            <input type="text" id="village" placeholder="गावाचे नाव" required>
+          </div>
+          <div class="form-group">
+            <label for="taluka">तालुका <span class="req">*</span></label>
+            <select id="taluka" required>
+              <option value="">निवडा...</option>
+              <option>वाशिम</option>
+              <option>मालेगाव</option>
+              <option>रिसोड</option>
+              <option>मंगरूळपीर</option>
+              <option>कारंजा</option>
+              <option>मानोरा</option>
+              <option>इतर</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="district">जिल्हा <span class="req">*</span></label>
+          <input type="text" id="district" value="वाशिम" required>
+        </div>
+
+        <div class="form-group">
+          <label>प्रायव्हसी पर्याय (डिरेक्टरी संमती) <span class="req">*</span></label>
+          <div class="privacy-box">
+            <label class="radio-option">
+              <input type="radio" name="privacyConsent" value="Publish" checked required>
+              <span>भविष्यात तयार होणाऱ्या <b>वत्सगुल्म ॲग्रीकॉस डिरेक्टरी</b> मध्ये माझा फोटो, संपर्क क्रमांक व ईमेल आयडी पब्लिश करण्यास माझी हरकत नाही.</span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="privacyConsent" value="Hide" required>
+              <span>डिरेक्टरी मध्ये माझा फोटो, मोबाईल क्रमांक व ईमेल आयडी <b>Hide (लपविण्यात)</b> करण्यात यावा.</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="section-title">२. शैक्षणिक माहिती व युनिक आयडी</div>
+
+        <div class="row">
+          <div class="form-group">
+            <label for="education">शिक्षण <span class="req">*</span></label>
+            <select id="education" required>
+              <option value="">निवडा...</option>
+              <option value="पदविका (Diploma)">पदविका (Diploma)</option>
+              <option value="पदवी (B.Sc./B.Tech)">पदवी (B.Sc./B.Tech)</option>
+              <option value="पदव्युत्तर (M.Sc./M.Tech)">पदव्युत्तर (M.Sc./M.Tech)</option>
+              <option value="डॉक्टरेट (Ph.D.)">डॉक्टरेट (Ph.D.)</option>
+              <option value="इतर">इतर</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="branch">शाखा <span class="req">*</span></label>
+            <select id="branch" required>
+              <option value="">निवडा...</option>
+              <option>ॲग्रीकल्चर (Agri)</option>
+              <option>फॉरेस्ट्री (Forestry)</option>
+              <option>हॉर्टिकल्चर (Horticulture)</option>
+              <option>ॲग्री इंजिनिअरिंग (Agri Engg)</option>
+              <option>बायोटेक्नॉलॉजी / फूड टेक</option>
+              <option>इतर</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="form-group">
+            <label for="college">महाविद्यालयाचे नाव <span style="font-weight:400; font-size:0.8rem;">(शक्यतो UG च्या कॉलेजचे नाव टाकावे)</span> <span class="req">*</span></label>
+            <input type="text" id="college" placeholder="महाविद्यालयाचे नाव" required>
+          </div>
+          <div class="form-group">
+            <label for="admissionYear">प्रवेश वर्ष (Admission Year) <span class="req">*</span></label>
+            <select id="admissionYear" required></select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="university">विद्यापीठाचे नाव <span class="req">*</span></label>
+          <select id="university" onchange="toggleOtherUni()" required>
             <option value="">निवडा...</option>
-            <option value="श्री.">श्री.</option>
-            <option value="सौ.">सौ.</option>
-            <option value="कु.">कु.</option>
-            <option value="श्रीमती.">श्रीमती.</option>
-            <option value="श्री. डॉ.">श्री. डॉ.</option>
-            <option value="सौ. डॉ.">सौ. डॉ.</option>
-            <option value="कु. डॉ.">कु. डॉ.</option>
-            <option value="श्रीमती. डॉ.">श्रीमती. डॉ.</option>
+            <option>डॉ. पंजाबराव देशमुख कृषी विद्यापीठ, अकोला</option>
+            <option>महात्मा फुले कृषी विद्यापीठ, राहुरी</option>
+            <option>वसंतराव नाईक मराठवाडा कृषी विद्यापीठ, परभणी</option>
+            <option>डॉ. बाळासाहेब सावंत कोकण कृषी विद्यापीठ, दापोली</option>
+            <option value="इतर">इतर विद्यापीठ</option>
           </select>
-          <input type="text" id="fullName" placeholder="उदा. अभिजीत देवगिरकर" required style="flex:1; min-width:0;">
         </div>
-      </div>
 
-      <div class="row">
-        <div class="form-group">
-          <label for="mobile">मोबाईल क्रमांक (१० अंकी) <span class="req">*</span></label>
-          <input type="tel" id="mobile" inputmode="numeric" maxlength="15" pattern="[6-9][0-9]{9}" placeholder="98XXXXXXXX" required>
+        <div class="form-group hidden" id="otherUniGroup">
+          <label for="otherUniversityName">इतर विद्यापीठाचे नाव लिहा <span class="req">*</span></label>
+          <input type="text" id="otherUniversityName" placeholder="विद्यापीठाचे पूर्ण नाव टाका">
         </div>
+
         <div class="form-group">
-          <label for="whatsapp">व्हॉट्सॲप क्रमांक <span class="req">*</span></label>
-          <input type="tel" id="whatsapp" inputmode="numeric" maxlength="15" pattern="[6-9][0-9]{9}" placeholder="98XXXXXXXX" required>
+          <label for="uniRegNo">विद्यापीठ रजिस्ट्रेशन नंबर (हाच तुमचा युनिक आयडी असेल) <span class="req" id="uniReqStar">*</span></label>
+          <input type="text" id="uniRegNo" placeholder="उदा. PDKV/2001/1234 किंवा तुमचा Reg. No." required>
           <label class="checkbox-inline">
-            <input type="checkbox" id="sameAsMobile" onchange="syncWhatsApp()"> मोबाईल क्रमांकच व्हॉट्सॲप आहे
+            <input type="checkbox" id="noUniReg" onchange="toggleUniReg()"> माझ्याकडे विद्यापीठ रजिस्ट्रेशन नंबर नाही (पदविका धारक / उपलब्ध नाही)
           </label>
-        </div>
-      </div>
-
-      <div class="row">
-        <div class="form-group">
-          <label for="email">ईमेल आयडी (Email ID)</label>
-          <input type="email" id="email" placeholder="example@gmail.com">
-        </div>
-        <div class="form-group">
-          <label for="bloodGroup">रक्तगट (Blood Group) <span class="req">*</span></label>
-          <select id="bloodGroup" required>
-            <option value="">निवडा...</option>
-            <option>A+</option><option>A-</option>
-            <option>B+</option><option>B-</option>
-            <option>O+</option><option>O-</option>
-            <option>AB+</option><option>AB-</option>
-            <option>माहित नाही</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="row">
-        <div class="form-group">
-          <label for="village">मूळ गाव <span class="req">*</span></label>
-          <input type="text" id="village" placeholder="गावाचे नाव" required>
-        </div>
-        <div class="form-group">
-          <label for="taluka">तालुका <span class="req">*</span></label>
-          <select id="taluka" required>
-            <option value="">निवडा...</option>
-            <option>वाशिम</option>
-            <option>मालेगाव</option>
-            <option>रिसोड</option>
-            <option>मंगरूळपीर</option>
-            <option>कारंजा</option>
-            <option>मानोरा</option>
-            <option>इतर</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="form-group">
-        <label for="district">जिल्हा <span class="req">*</span></label>
-        <input type="text" id="district" value="वाशिम" required>
-      </div>
-
-      <div class="form-group">
-        <label>प्रायव्हसी पर्याय (डिरेक्टरी संमती) <span class="req">*</span></label>
-        <div class="privacy-box">
-          <label class="radio-option">
-            <input type="radio" name="privacyConsent" value="Publish" checked required>
-            <span>भविष्यात तयार होणाऱ्या <b>वत्सगुल्म ॲग्रीकॉस डिरेक्टरी</b> मध्ये माझा फोटो, संपर्क क्रमांक व ईमेल आयडी पब्लिश करण्यास माझी हरकत नाही.</span>
-          </label>
-          <label class="radio-option">
-            <input type="radio" name="privacyConsent" value="Hide" required>
-            <span>डिरेक्टरी मध्ये माझा फोटो, मोबाईल क्रमांक व ईमेल आयडी <b>Hide (लपविण्यात)</b> करण्यात यावा.</span>
-          </label>
-        </div>
-      </div>
-
-      <div class="section-title">२. शैक्षणिक माहिती व युनिक आयडी</div>
-
-      <div class="row">
-        <div class="form-group">
-          <label for="education">शिक्षण <span class="req">*</span></label>
-          <select id="education" required>
-            <option value="">निवडा...</option>
-            <option value="पदविका (Diploma)">पदविका (Diploma)</option>
-            <option value="पदवी (B.Sc./B.Tech)">पदवी (B.Sc./B.Tech)</option>
-            <option value="पदव्युत्तर (M.Sc./M.Tech)">पदव्युत्तर (M.Sc./M.Tech)</option>
-            <option value="डॉक्टरेट (Ph.D.)">डॉक्टरेट (Ph.D.)</option>
-            <option value="इतर">इतर</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label for="branch">शाखा <span class="req">*</span></label>
-          <select id="branch" required>
-            <option value="">निवडा...</option>
-            <option>ॲग्रीकल्चर (Agri)</option>
-            <option>फॉरेस्ट्री (Forestry)</option>
-            <option>हॉर्टिकल्चर (Horticulture)</option>
-            <option>ॲग्री इंजिनिअरिंग (Agri Engg)</option>
-            <option>बायोटेक्नॉलॉजी / फूड टेक</option>
-            <option>इतर</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="row">
-        <div class="form-group">
-          <label for="college">महाविद्यालयाचे नाव <span style="font-weight:400; font-size:0.8rem;">(शक्यतो UG च्या कॉलेजचे नाव टाकावे)</span> <span class="req">*</span></label>
-          <input type="text" id="college" placeholder="महाविद्यालयाचे नाव" required>
-        </div>
-        <div class="form-group">
-          <label for="admissionYear">प्रवेश वर्ष (Admission Year) <span class="req">*</span></label>
-          <select id="admissionYear" required></select>
-        </div>
-      </div>
-
-      <div class="form-group">
-        <label for="university">विद्यापीठाचे नाव <span class="req">*</span></label>
-        <select id="university" onchange="toggleOtherUni()" required>
-          <option value="">निवडा...</option>
-          <option>डॉ. पंजाबराव देशमुख कृषी विद्यापीठ, अकोला</option>
-          <option>महात्मा फुले कृषी विद्यापीठ, राहुरी</option>
-          <option>वसंतराव नाईक मराठवाडा कृषी विद्यापीठ, परभणी</option>
-          <option>डॉ. बाळासाहेब सावंत कोकण कृषी विद्यापीठ, दापोली</option>
-          <option value="इतर">इतर विद्यापीठ</option>
-        </select>
-      </div>
-
-      <div class="form-group hidden" id="otherUniGroup">
-        <label for="otherUniversityName">इतर विद्यापीठाचे नाव लिहा <span class="req">*</span></label>
-        <input type="text" id="otherUniversityName" placeholder="विद्यापीठाचे पूर्ण नाव टाका">
-      </div>
-
-      <div class="form-group">
-        <label for="uniRegNo">विद्यापीठ रजिस्ट्रेशन नंबर (हाच तुमचा युनिक आयडी असेल) <span class="req" id="uniReqStar">*</span></label>
-        <input type="text" id="uniRegNo" placeholder="उदा. PDKV/2001/1234 किंवा तुमचा Reg. No." required>
-        <label class="checkbox-inline">
-          <input type="checkbox" id="noUniReg" onchange="toggleUniReg()"> माझ्याकडे विद्यापीठ रजिस्ट्रेशन नंबर नाही (पदविका धारक / उपलब्ध नाही)
-        </label>
-        <div id="autoIdNote" class="note-box hidden">
-          ✅ हरकत नाही! नोंदणीनंतर सिस्टीम तुम्हाला आपोआप <b>WSMAGRI-XXX</b> असा युनिक आयडी देईल.
-        </div>
-      </div>
-
-      <div class="section-title">३. सध्याचा व्यवसाय व कार्यक्षेत्र</div>
-
-      <div class="form-group">
-        <label for="occupationType">सध्याचा व्यवसाय <span class="req">*</span></label>
-        <select id="occupationType" onchange="renderOccupationFields()" required>
-          <option value="">निवडा...</option>
-          <option value="शेती">शेती</option>
-          <option value="शासकीय नोकरी">शासकीय नोकरी</option>
-          <option value="खाजगी नोकरी">खाजगी नोकरी</option>
-          <option value="कृषी व्यवसाय">कृषी व्यवसाय</option>
-          <option value="इतर व्यवसाय">इतर व्यवसाय</option>
-          <option value="सामाजिक क्षेत्र">सामाजिक क्षेत्र</option>
-          <option value="राजकीय क्षेत्र">राजकीय क्षेत्र</option>
-        </select>
-      </div>
-      <div id="dynamicOccFields"></div>
-
-      <div class="section-title">४. विशेष कौशल्य</div>
-      <div class="section-sub">(ज्या विषयात आपण रिसोर्स पर्सन म्हणून इतरांना मार्गदर्शन करू शकता त्याबाबत माहिती द्यावी)</div>
-
-      <div class="form-group">
-        <div class="skills-grid">
-          <label class="skill-item"><input type="checkbox" name="skills" value="मृद परीक्षण व आरोग्य"> मृद परीक्षण व आरोग्य</label>
-          <label class="skill-item"><input type="checkbox" name="skills" value="ठिबक व सूक्ष्म सिंचन"> ठिबक व सूक्ष्म सिंचन</label>
-          <label class="skill-item"><input type="checkbox" name="skills" value="ड्रोन व डिजिटल शेती"> ड्रोन व डिजिटल शेती</label>
-          <label class="skill-item"><input type="checkbox" name="skills" value="फळबाग व्यवस्थापन"> फळबाग व्यवस्थापन</label>
-          <label class="skill-item"><input type="checkbox" name="skills" value="एकात्मिक पीक संरक्षण"> एकात्मिक पीक संरक्षण</label>
-          <label class="skill-item"><input type="checkbox" name="skills" value="कृषी प्रक्रिया व स्टार्टअप"> कृषी प्रक्रिया व स्टार्टअप</label>
-          <label class="skill-item"><input type="checkbox" name="skills" value="शासकीय कृषी योजना"> शासकीय कृषी योजना</label>
-          <label class="skill-item"><input type="checkbox" name="skills" value="सेंद्रिय व नैसर्गिक शेती"> सेंद्रिय व नैसर्गिक शेती</label>
-          <label class="skill-item"><input type="checkbox" name="skills" value="हवामान अनुकूल शेती"> हवामान अनुकूल शेती</label>
-          <label class="skill-item"><input type="checkbox" name="skills" value="शेतकरी उत्पादक कंपनी (FPO)"> शेतकरी उत्पादक कंपनी (FPO)</label>
-          <label class="skill-item"><input type="checkbox" name="skills" value="पशुपालन व दुग्धव्यवसाय"> पशुपालन व दुग्धव्यवसाय</label>
-          <label class="skill-item"><input type="checkbox" name="skills" value="कृषी यांत्रिकीकरण"> कृषी यांत्रिकीकरण</label>
-          <label class="skill-item"><input type="checkbox" name="skills" value="कृषी माल बाजारपेठ व निर्यात"> बाजारपेठ व निर्यात</label>
-          <label class="skill-item"><input type="checkbox" name="skills" value="स्पर्धा परीक्षा व करिअर मार्गदर्शन"> स्पर्धा परीक्षा व करिअर मार्गदर्शन</label>
-          <label class="skill-item" style="grid-column: 1 / -1; font-weight:700; color:#14532d;">
-            <input type="checkbox" id="otherSkillChk" onchange="toggleOtherSkills()"> इतर विषय (अनेक विषय ॲड करण्यासाठी येथे टिक करा)
-          </label>
-        </div>
-
-        <div id="otherSkillsBox" class="hidden">
-          <div class="custom-skill-row">
-            <input type="text" id="customSkillInput" placeholder="विषयाचे नाव लिहा (उदा. रेशीम उद्योग)">
-            <button type="button" class="btn-add-tag" onclick="addCustomSkill()">+ जोडा</button>
+          <div id="autoIdNote" class="note-box hidden">
+            ✅ हरकत नाही! नोंदणीनंतर सिस्टीम तुम्हाला आपोआप <b>WSMAGRI-XXX</b> असा युनिक आयडी देईल.
           </div>
-          <div id="customSkillTags" class="tag-list"></div>
         </div>
-      </div>
 
-      <div class="section-title">५. उल्लेखनीय कार्य</div>
-      <div class="form-group">
-        <label for="achievements">आजपर्यंत केलेले उल्लेखनीय कार्य (भूषविलेली पदे, मिळालेले पुरस्कार, विशेष उपक्रम)</label>
-        <textarea id="achievements" rows="3" placeholder="संक्षिप्त माहिती लिहा..."></textarea>
-      </div>
+        <div class="section-title">३. सध्याचा व्यवसाय व कार्यक्षेत्र</div>
 
-      <div class="form-group">
-        <label>दिनांक २७ डिसेंबर २०२६ रोजीच्या कार्यक्रमास आपण प्रत्यक्ष उपस्थित राहू शकणार आहात का? <span class="req">*</span></label>
-        <div class="privacy-box">
-          <label class="radio-option">
-            <input type="radio" name="attending27Dec" value="होय" required>
-            <span><b>होय</b>, मी २७ डिसेंबर २०२६ रोजी प्रत्यक्ष उपस्थित राहणार आहे.</span>
-          </label>
-          <label class="radio-option">
-            <input type="radio" name="attending27Dec" value="नाही" required>
-            <span><b>नाही</b>, प्रत्यक्ष येणे शक्य नाही (फक्त जिल्हा ॲग्रीकॉस डिरेक्टरीसाठी नोंदणी).</span>
-          </label>
+        <div class="form-group">
+          <label for="occupationType">सध्याचा व्यवसाय <span class="req">*</span></label>
+          <select id="occupationType" onchange="renderOccupationFields()" required>
+            <option value="">निवडा...</option>
+            <option value="शेती">शेती</option>
+            <option value="शासकीय नोकरी">शासकीय नोकरी</option>
+            <option value="खाजगी नोकरी">खाजगी नोकरी</option>
+            <option value="कृषी व्यवसाय">कृषी व्यवसाय</option>
+            <option value="इतर व्यवसाय">इतर व्यवसाय</option>
+            <option value="सामाजिक क्षेत्र">सामाजिक क्षेत्र</option>
+            <option value="राजकीय क्षेत्र">राजकीय क्षेत्र</option>
+          </select>
         </div>
-      </div>
+        <div id="dynamicOccFields"></div>
 
-      <button type="submit" class="btn-submit" id="submitBtn">नोंदणी पूर्ण करा 🎟️</button>
-    </form>
+        <div class="section-title">४. विशेष कौशल्य</div>
+        <div class="section-sub">(ज्या विषयात आपण रिसोर्स पर्सन म्हणून इतरांना मार्गदर्शन करू शकता त्याबाबत माहिती द्यावी)</div>
+
+        <div class="form-group">
+          <div class="skills-grid">
+            <label class="skill-item"><input type="checkbox" name="skills" value="मृद परीक्षण व आरोग्य"> मृद परीक्षण व आरोग्य</label>
+            <label class="skill-item"><input type="checkbox" name="skills" value="ठिबक व सूक्ष्म सिंचन"> ठिबक व सूक्ष्म सिंचन</label>
+            <label class="skill-item"><input type="checkbox" name="skills" value="ड्रोन व डिजिटल शेती"> ड्रोन व डिजिटल शेती</label>
+            <label class="skill-item"><input type="checkbox" name="skills" value="फळबाग व्यवस्थापन"> फळबाग व्यवस्थापन</label>
+            <label class="skill-item"><input type="checkbox" name="skills" value="एकात्मिक पीक संरक्षण"> एकात्मिक पीक संरक्षण</label>
+            <label class="skill-item"><input type="checkbox" name="skills" value="कृषी प्रक्रिया व स्टार्टअप"> कृषी प्रक्रिया व स्टार्टअप</label>
+            <label class="skill-item"><input type="checkbox" name="skills" value="शासकीय कृषी योजना"> शासकीय कृषी योजना</label>
+            <label class="skill-item"><input type="checkbox" name="skills" value="सेंद्रिय व नैसर्गिक शेती"> सेंद्रिय व नैसर्गिक शेती</label>
+            <label class="skill-item"><input type="checkbox" name="skills" value="हवामान अनुकूल शेती"> हवामान अनुकूल शेती</label>
+            <label class="skill-item"><input type="checkbox" name="skills" value="शेतकरी उत्पादक कंपनी (FPO)"> शेतकरी उत्पादक कंपनी (FPO)</label>
+            <label class="skill-item"><input type="checkbox" name="skills" value="पशुपालन व दुग्धव्यवसाय"> पशुपालन व दुग्धव्यवसाय</label>
+            <label class="skill-item"><input type="checkbox" name="skills" value="कृषी यांत्रिकीकरण"> कृषी यांत्रिकीकरण</label>
+            <label class="skill-item"><input type="checkbox" name="skills" value="कृषी माल बाजारपेठ व निर्यात"> बाजारपेठ व निर्यात</label>
+            <label class="skill-item"><input type="checkbox" name="skills" value="स्पर्धा परीक्षा व करिअर मार्गदर्शन"> स्पर्धा परीक्षा व करिअर मार्गदर्शन</label>
+            <label class="skill-item" style="grid-column: 1 / -1; font-weight:700; color:#14532d;">
+              <input type="checkbox" id="otherSkillChk" onchange="toggleOtherSkills()"> इतर विषय (अनेक विषय ॲड करण्यासाठी येथे टिक करा)
+            </label>
+          </div>
+
+          <div id="otherSkillsBox" class="hidden">
+            <div class="custom-skill-row">
+              <input type="text" id="customSkillInput" placeholder="विषयाचे नाव लिहा (उदा. रेशीम उद्योग)">
+              <button type="button" class="btn-add-tag" onclick="addCustomSkill()">+ जोडा</button>
+            </div>
+            <div id="customSkillTags" class="tag-list"></div>
+          </div>
+        </div>
+
+        <div class="section-title">५. उल्लेखनीय कार्य</div>
+        <div class="form-group">
+          <label for="achievements">आजपर्यंत केलेले उल्लेखनीय कार्य (भूषविलेली पदे, मिळालेले पुरस्कार, विशेष उपक्रम)</label>
+          <textarea id="achievements" rows="3" placeholder="संक्षिप्त माहिती लिहा..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>दिनांक २७ डिसेंबर २०२६ रोजीच्या कार्यक्रमास आपण प्रत्यक्ष उपस्थित राहू शकणार आहात का? <span class="req">*</span></label>
+          <div class="privacy-box">
+            <label class="radio-option">
+              <input type="radio" name="attending27Dec" value="होय" required>
+              <span><b>होय</b>, मी २७ डिसेंबर २०२६ रोजी प्रत्यक्ष उपस्थित राहणार आहे.</span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="attending27Dec" value="नाही" required>
+              <span><b>नाही</b>, प्रत्यक्ष येणे शक्य नाही (फक्त जिल्हा ॲग्रीकॉस डिरेक्टरीसाठी नोंदणी).</span>
+            </label>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-submit" id="submitBtn">नोंदणी पूर्ण करा 🎟️</button>
+      </form>
+    </div>
   </div>
 
   <!-- ================= माझे रजिस्ट्रेशन शोधा ================= -->
@@ -620,12 +853,10 @@
         <div class="pass-credit">© Web App Developed By Abhijit Deogirkar</div>
       </div>
 
-      <!-- स्वतःच्या व्हॉट्सॲपवर मॅजिक लिंक सेव्ह करण्याचे बटण -->
       <button type="button" class="btn-wa" onclick="saveMagicLinkToWhatsApp()">
         📲 माझ्या व्हॉट्सॲपवर पास लिंक व लोकेशन सेव्ह करा
       </button>
 
-      <!-- थेट PDF पास व्हॉट्सॲपवर शेअर करण्याचे बटण (Web Share API) -->
       <button type="button" class="btn-wa-share" onclick="sharePdfPass(this)">
         📤 PDF पास थेट व्हॉट्सॲपवर पाठवा (Share PDF)
       </button>
@@ -667,7 +898,7 @@
       <button type="button" class="btn-backup-dl" onclick="downloadImage('statusPosterCard', `Agricos_Status_${safeFileId(currentRegId)}.png`)">
         ⬇️ स्टेटस पोस्टर पुन्हा डाउनलोड करा
       </button>
-      <button type="button" class="btn-submit" style="background:#374151; margin-top:12px;" onclick="switchTab('register')">➕ नवीन रजिस्ट्रेशन करा</button>
+      <button type="button" class="btn-submit" style="background:#374151; margin-top:12px;" onclick="switchTab('directory')">👥 सदस्य डिरेक्टरी पहा</button>
     </div>
   </div>
 </main>
@@ -694,6 +925,27 @@
   </div>
 </div>
 
+<!-- ================= सदस्य कौशल्य व उल्लेखनीय कार्य पॉप-अप (मागे जा बटनासह) ================= -->
+<div id="memberDetailModal" class="modal-overlay hidden" onclick="if(event.target === this) closeMemberDetail()">
+  <div class="detail-modal-box">
+    <div class="dm-header">
+      <img id="dmPhoto" class="dm-photo" src="" alt="Member">
+      <div class="dm-title-wrap">
+        <h3 id="dmName" class="dm-name"></h3>
+        <div id="dmSub" class="dm-sub"></div>
+      </div>
+    </div>
+    <div class="dm-switch-tabs">
+      <button type="button" class="dm-switch-btn" id="dmBtnSkills" onclick="switchMemberDetailTab('skills')">💡 विशेष कौशल्य</button>
+      <button type="button" class="dm-switch-btn" id="dmBtnAch" onclick="switchMemberDetailTab('achievements')">🏆 उल्लेखनीय कार्य</button>
+    </div>
+    <div id="dmBody" class="dm-body"></div>
+    <div class="dm-footer">
+      <button type="button" class="btn-back-modal" onclick="closeMemberDetail()">← मागे जा</button>
+    </div>
+  </div>
+</div>
+
 <footer class="main-footer">
   © Web App Developed By Abhijit Deogirkar
 </footer>
@@ -704,21 +956,54 @@
   const MAP_URL = "https://maps.app.goo.gl/S8RCKMzZsgPN84T26";
 
   const DEFAULT_PREVIEW = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='80'><rect width='100%' height='100%' fill='%23d1d5db'/><text x='50%' y='54%' dominant-baseline='middle' text-anchor='middle' font-size='12' fill='%234b5563'>फोटो</text></svg>";
+  const DEFAULT_AVATAR = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23dcfce7'/><circle cx='50' cy='38' r='18' fill='%2315803d'/><path d='M20 88 C20 65, 80 65, 80 88 Z' fill='%2315803d'/></svg>";
+
+  const SECTOR_ORDER = [
+    'शासकीय नोकरी',
+    'खाजगी नोकरी',
+    'कृषी व्यवसाय',
+    'शेती',
+    'इतर व्यवसाय',
+    'सामाजिक क्षेत्र',
+    'राजकीय क्षेत्र'
+  ];
+  const SECTOR_ICONS = {
+    'शासकीय नोकरी': '🏛️',
+    'खाजगी नोकरी': '🏢',
+    'कृषी व्यवसाय': '🌱',
+    'शेती': '🚜',
+    'इतर व्यवसाय': '💼',
+    'सामाजिक क्षेत्र': '🤝',
+    'राजकीय क्षेत्र': '🇮🇳'
+  };
+
   let compressedPhotoBase64 = "";
   let customSkills = [];
   let currentRegId = "";
   let currentMember = {};
 
+  let directoryMembers = [];
+  let directoryLoaded = false;
+  let selectedSector = 'ALL';
+  let activeDetailMemberIdx = -1;
+
   function delay(ms) {
     return new Promise(resolve => setTimeout(resolve, ms));
   }
 
-  // डाउनलोड फाईल नावातून / आणि अवैध चिन्हे काढणे
+  function escapeHtml(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
   function safeFileId(id) {
     return String(id || '2026').replace(/[^a-zA-Z0-9_-]/g, '_');
   }
 
-  // मोबाईल नंबर स्वच्छ करणे (+91, 0, स्पेस काढून १० अंकी करणे)
   function cleanMobileNumber(val) {
     let digits = String(val || '').replace(/\D/g, '');
     if (digits.length === 12 && digits.startsWith('91')) digits = digits.slice(2);
@@ -726,7 +1011,22 @@
     return digits.slice(0, 10);
   }
 
-  // टाईमआउट आणि res.ok तपासणीसह सुरक्षित API कॉल
+  // अ, आ, इ... नुसार अचूक क्रमवारीसाठी नावातील संबोधन काढणे
+  function stripSalutationForSort(name) {
+    let s = String(name || '').trim();
+    const rx = /^(श्रीमती|सौ|कु|श्री|डॉ|प्रा|अॅड|ॲड|mrs|ms|miss|mr|dr|smt|shri|ku)\.?\s+/i;
+    while (rx.test(s)) {
+      s = s.replace(rx, '').trim();
+    }
+    return s;
+  }
+
+  // प्रवेश वर्षातून संख्यात्मक वर्ष काढणे (उदा. "1968" -> 1968)
+  function extractYearNum(yr) {
+    const m = String(yr || '').match(/\d{4}/);
+    return m ? parseInt(m[0], 10) : 9999;
+  }
+
   async function postApi(payload, timeoutMs = 25000) {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), timeoutMs);
@@ -809,17 +1109,19 @@
     }
   }
 
+  // प्रवेश वर्ष ड्रॉपडाऊन: 2026 ते 1968 (शुद्ध 4-अंकी टेक्स्ट स्वरूपात)
   (function populateYears() {
     const sel = document.getElementById('admissionYear');
     sel.innerHTML = '<option value="">निवडा...</option>';
-    for (let y = 2026; y >= 1980; y--) {
+    for (let y = 2026; y >= 1968; y--) {
+      const yrText = String(y);
       const opt = document.createElement('option');
-      opt.value = y; opt.textContent = y;
+      opt.value = yrText;
+      opt.textContent = yrText;
       sel.appendChild(opt);
     }
   })();
 
-  // अ‍ॅप उघडताच लाईव्ह आकडेवारी लोड करणे, MAP_URL सिंक करणे व मॅजिक पास लिंक (?id=...) उघडणे
   window.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('.js-map-link').forEach(a => { a.href = MAP_URL; });
     loadPublicStats();
@@ -830,6 +1132,9 @@
       switchTab('find');
       document.getElementById('searchQuery').value = idParam;
       findMyPass();
+    } else {
+      // डीफॉल्ट: नोंदणी फॉर्म कोलॅप्स राहील व सदस्य डिरेक्टरी उघडेल
+      switchTab('directory');
     }
   });
 
@@ -851,13 +1156,258 @@
     }
   }
 
+  function setRegFormExpanded(expanded) {
+    const sec = document.getElementById('registerSection');
+    const badge = document.getElementById('regAccBadge');
+    sec.classList.toggle('hidden', !expanded);
+    badge.textContent = expanded ? '▲ बंद करा' : '▼ उघडा';
+  }
+
+  function toggleRegFormBody() {
+    const sec = document.getElementById('registerSection');
+    setRegFormExpanded(sec.classList.contains('hidden'));
+  }
+
   function switchTab(tab) {
-    document.getElementById('registerSection').classList.toggle('hidden', tab !== 'register');
+    document.getElementById('directorySection').classList.toggle('hidden', tab !== 'directory');
+    document.getElementById('registerWrapper').classList.toggle('hidden', tab !== 'register');
     document.getElementById('findSection').classList.toggle('hidden', tab !== 'find');
+
+    document.getElementById('tabDir').classList.toggle('active', tab === 'directory');
     document.getElementById('tabReg').classList.toggle('active', tab === 'register');
     document.getElementById('tabFind').classList.toggle('active', tab === 'find');
     document.getElementById('resultSection').classList.add('hidden');
+
+    if (tab === 'register') {
+      // नोंदणी टॅबवर गेल्यावर फॉर्म सुरुवातीला कोलॅप्स राहील (क्लिक केल्यावर उघडेल)
+      setRegFormExpanded(false);
+    }
+    if (tab === 'directory' && !directoryLoaded) {
+      loadDirectory(false);
+    }
   }
+
+  // ================= सदस्य डिरेक्टरी लोड व रेंडर =================
+  async function loadDirectory(forceReload = false) {
+    if (directoryLoaded && !forceReload) {
+      renderDirectory();
+      return;
+    }
+    const box = document.getElementById('directoryContainer');
+    box.innerHTML = '<div class="dir-status-box">⏳ सदस्य डिरेक्टरी लोड होत आहे... कृपया थांबा</div>';
+
+    try {
+      const data = await postApi({ action: 'getDirectory' }, 25000);
+      if (data.status === 'success' && Array.isArray(data.members)) {
+        directoryMembers = data.members;
+        directoryLoaded = true;
+        buildSectorPills();
+        renderDirectory();
+      } else {
+        throw new Error(data.message || 'Load failed');
+      }
+    } catch (err) {
+      box.innerHTML = `<div class="dir-status-box">⚠️ डिरेक्टरी लोड करताना अडचण आली.<br><br>
+        <button type="button" class="btn-refresh-dir" style="padding:8px 16px;" onclick="loadDirectory(true)">🔄 पुन्हा प्रयत्न करा</button>
+      </div>`;
+    }
+  }
+
+  function getOrderedSectors(members) {
+    const found = new Set(members.map(m => m.occupationType || 'इतर'));
+    const ordered = [];
+    SECTOR_ORDER.forEach(s => { if (found.has(s)) ordered.push(s); });
+    found.forEach(s => { if (!ordered.includes(s)) ordered.push(s); });
+    return ordered;
+  }
+
+  function buildSectorPills() {
+    const pillsEl = document.getElementById('sectorPills');
+    const counts = {};
+    directoryMembers.forEach(m => {
+      const sec = m.occupationType || 'इतर';
+      counts[sec] = (counts[sec] || 0) + 1;
+    });
+    const sectors = getOrderedSectors(directoryMembers);
+
+    let html = `<button type="button" class="sector-pill ${selectedSector === 'ALL' ? 'active' : ''}" data-sector="ALL" onclick="selectSector(this.dataset.sector)">सर्व क्षेत्रे (${directoryMembers.length})</button>`;
+    sectors.forEach(sec => {
+      const icon = SECTOR_ICONS[sec] || '📌';
+      const active = selectedSector === sec ? 'active' : '';
+      html += `<button type="button" class="sector-pill ${active}" data-sector="${escapeHtml(sec)}" onclick="selectSector(this.dataset.sector)">${icon} ${escapeHtml(sec)} (${counts[sec]})</button>`;
+    });
+    pillsEl.innerHTML = html;
+  }
+
+  function selectSector(sector) {
+    selectedSector = sector;
+    buildSectorPills();
+    renderDirectory();
+  }
+
+  function renderDirectory() {
+    const container = document.getElementById('directoryContainer');
+    const q = (document.getElementById('dirSearchInput').value || '').trim().toLowerCase();
+
+    const indexed = directoryMembers.map((m, idx) => ({ ...m, _idx: idx }));
+    const filtered = indexed.filter(m => {
+      if (selectedSector !== 'ALL' && (m.occupationType || 'इतर') !== selectedSector) return false;
+      if (!q) return true;
+      const hay = [
+        m.fullName, m.regId, m.college, m.admissionYear,
+        m.occupationType, m.occupationDetail1, m.occupationDetail2,
+        m.taluka, m.village, m.expertise, m.achievements
+      ].join(' ').toLowerCase();
+      return hay.includes(q);
+    });
+
+    if (filtered.length === 0) {
+      container.innerHTML = '<div class="dir-status-box">🔍 या शोधाशी जुळणारे सदस्य आढळले नाहीत.</div>';
+      return;
+    }
+
+    // क्षेत्रानुसार गट करणे
+    const groups = {};
+    filtered.forEach(m => {
+      const sec = m.occupationType || 'इतर';
+      if (!groups[sec]) groups[sec] = [];
+      groups[sec].push(m);
+    });
+
+    const sectors = getOrderedSectors(filtered);
+    let html = '';
+
+    sectors.forEach(sec => {
+      const list = groups[sec];
+      // प्रत्येक क्षेत्रात: १) Admission Year नुसार (चढत्या क्रमाने), २) अ, आ, इ... (मराठी वर्णानुक्रमे)
+      list.sort((a, b) => {
+        const yDiff = extractYearNum(a.admissionYear) - extractYearNum(b.admissionYear);
+        if (yDiff !== 0) return yDiff;
+        const nA = stripSalutationForSort(a.fullName);
+        const nB = stripSalutationForSort(b.fullName);
+        return nA.localeCompare(nB, 'mr', { sensitivity: 'base' });
+      });
+
+      const icon = SECTOR_ICONS[sec] || '📌';
+      html += `<section class="sector-group">
+        <div class="sector-header">
+          <h3>${icon} ${escapeHtml(sec)}</h3>
+          <span class="sector-count">${list.length} सदस्य</span>
+        </div>
+        <div class="members-grid">`;
+
+      list.forEach((m, cardPos) => {
+        const altClass = (cardPos % 2 === 0) ? 'card-alt-green' : 'card-alt-gold';
+        const photoSrc = m.photoUrl ? escapeHtml(m.photoUrl) : DEFAULT_AVATAR;
+
+        // व्यवसाय व पद / तपशील एकत्रित तयार करणे
+        const occDetails = [m.occupationDetail1, m.occupationDetail2].filter(Boolean).join(' • ');
+        const hasSkills = Boolean((m.expertise || '').trim());
+        const hasAch = Boolean((m.achievements || '').trim());
+        const eduText = [m.education, m.branch].filter(Boolean).join(' - ');
+
+        html += `
+          <article class="member-card ${altClass}">
+            <div>
+              <div class="mc-top">
+                <img class="mc-photo" src="${photoSrc}" alt="${escapeHtml(m.fullName)}" loading="lazy" onerror="this.onerror=null;this.src=DEFAULT_AVATAR;">
+                <div class="mc-head-info">
+                  <h4 class="mc-name">${escapeHtml(m.fullName)}</h4>
+                  <div class="mc-badges">
+                    <span class="mc-badge-id">🆔 ${escapeHtml(m.regId)}</span>
+                    ${m.admissionYear ? `<span class="mc-badge-year">📅 प्रवेश: ${escapeHtml(m.admissionYear)}</span>` : ''}
+                  </div>
+                </div>
+              </div>
+
+              <div class="mc-details">
+                ${m.college ? `<div class="mc-detail-row"><span class="mc-icon">🎓</span><span class="mc-detail-text"><b>महाविद्यालय:</b> ${escapeHtml(m.college)}${eduText ? ` <span style="color:#4b5563;">(${escapeHtml(eduText)})</span>` : ''}</span></div>` : ''}
+                <div class="mc-detail-row">
+                  <span class="mc-icon">💼</span>
+                  <span class="mc-detail-text">
+                    <span class="mc-occ-pill">${escapeHtml(m.occupationType)}</span>${occDetails ? ` — ${escapeHtml(occDetails)}` : ''}
+                  </span>
+                </div>
+                ${m.taluka ? `<div class="mc-detail-row"><span class="mc-icon">📍</span><span class="mc-detail-text">${m.village ? escapeHtml(m.village) + ', ' : ''}ता. ${escapeHtml(m.taluka)}</span></div>` : ''}
+              </div>
+            </div>
+
+            <div class="mc-tabs">
+              <button type="button" class="mc-tab-btn skill-btn ${hasSkills ? '' : 'is-empty'}" onclick="openMemberDetail(${m._idx}, 'skills')">
+                💡 कौशल्य
+              </button>
+              <button type="button" class="mc-tab-btn ach-btn ${hasAch ? '' : 'is-empty'}" onclick="openMemberDetail(${m._idx}, 'achievements')">
+                🏆 उल्लेखनीय कार्य
+              </button>
+            </div>
+          </article>`;
+      });
+
+      html += `</div></section>`;
+    });
+
+    container.innerHTML = html;
+  }
+
+  function openMemberDetail(memberIdx, tabType) {
+    const m = directoryMembers[memberIdx];
+    if (!m) return;
+    activeDetailMemberIdx = memberIdx;
+
+    const photoEl = document.getElementById('dmPhoto');
+    photoEl.onerror = function() { this.onerror = null; this.src = DEFAULT_AVATAR; };
+    photoEl.src = m.photoUrl || DEFAULT_AVATAR;
+
+    document.getElementById('dmName').textContent = m.fullName;
+    const subParts = [m.regId, m.occupationType, m.admissionYear ? ('प्रवेश: ' + m.admissionYear) : ''].filter(Boolean);
+    document.getElementById('dmSub').textContent = subParts.join(' • ');
+
+    switchMemberDetailTab(tabType);
+    document.getElementById('memberDetailModal').classList.remove('hidden');
+  }
+
+  function switchMemberDetailTab(tabType) {
+    const m = directoryMembers[activeDetailMemberIdx];
+    if (!m) return;
+
+    const btnSkills = document.getElementById('dmBtnSkills');
+    const btnAch = document.getElementById('dmBtnAch');
+    btnSkills.classList.toggle('active', tabType === 'skills');
+    btnAch.classList.toggle('active', tabType === 'achievements');
+    btnAch.classList.toggle('ach', tabType === 'achievements');
+
+    const body = document.getElementById('dmBody');
+    if (tabType === 'skills') {
+      const skills = String(m.expertise || '').split(',').map(s => s.trim()).filter(Boolean);
+      if (skills.length > 0) {
+        body.innerHTML = '<div style="font-size:0.82rem; font-weight:700; color:#14532d; margin-bottom:10px;">रिसोर्स पर्सन म्हणून मार्गदर्शनाचे विषय:</div>' +
+          '<div class="dm-skill-chips">' +
+          skills.map(s => `<span class="dm-skill-chip">✓ ${escapeHtml(s)}</span>`).join('') +
+          '</div>';
+      } else {
+        body.innerHTML = '<div class="dm-empty">या सदस्याने अद्याप विशेष कौशल्याची माहिती नोंदवलेली नाही.</div>';
+      }
+    } else {
+      const ach = String(m.achievements || '').trim();
+      if (ach) {
+        body.innerHTML = '<div style="font-size:0.82rem; font-weight:700; color:#b45309; margin-bottom:8px;">उल्लेखनीय कार्य व सन्मान:</div>' +
+          `<div class="dm-ach-text">${escapeHtml(ach)}</div>`;
+      } else {
+        body.innerHTML = '<div class="dm-empty">या सदस्याने अद्याप उल्लेखनीय कार्याची माहिती नोंदवलेली नाही.</div>';
+      }
+    }
+  }
+
+  function closeMemberDetail() {
+    document.getElementById('memberDetailModal').classList.add('hidden');
+    activeDetailMemberIdx = -1;
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !document.getElementById('memberDetailModal').classList.contains('hidden')) {
+      closeMemberDetail();
+    }
+  });
 
   function closeModal() {
     document.getElementById('welcomeModal').classList.add('hidden');
@@ -878,7 +1428,6 @@
     e.target.value = cleanMobileNumber(e.target.value);
   });
 
-  // शोध बॉक्समध्ये Enter दाबल्यास थेट शोध सुरू करणे
   document.getElementById('searchQuery').addEventListener('keydown', (e) => {
     if (e.key === 'Enter') { e.preventDefault(); findMyPass(); }
   });
@@ -952,7 +1501,6 @@
     customSkills.splice(idx, 1);
     renderCustomSkillTags();
   }
-  // XSS-मुक्त टॅग रेंडरिंग
   function renderCustomSkillTags() {
     const container = document.getElementById('customSkillTags');
     container.innerHTML = '';
@@ -999,7 +1547,6 @@
         const ctx = canvas.getContext('2d');
         const minSide = Math.min(img.width, img.height);
         const sx = (img.width - minSide) / 2;
-        // उभ्या सेल्फीत डोके कापले जाऊ नये म्हणून वरून २०% वर क्रॉप
         const sy = img.height > img.width ? (img.height - minSide) * 0.2 : 0;
         ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
         compressedPhotoBase64 = canvas.toDataURL('image/jpeg', 0.75);
@@ -1036,7 +1583,6 @@
 
     const salutation = document.getElementById('salutation').value.trim();
     let rawName = document.getElementById('fullName').value.trim();
-    // दुहेरी संबोधन टाळणे (श्रीकांत, सौरभ, कुणाल सारखी नावे सुरक्षित राहतील)
     rawName = rawName.replace(/^(श्रीमती|सौ|कु|श्री|mrs|ms|miss|mr|smt|shri|ku)(\.\s*|\s+)/i, '').trim();
     if (salutation.includes('डॉ.')) {
       rawName = rawName.replace(/^(डॉ|dr)(\.\s*|\s+)/i, '').trim();
@@ -1088,7 +1634,6 @@
       return;
     }
 
-    // युजरने इतर कौशल्य लिहून '+ जोडा' दाबायचे विसरल्यास ते आपोआप जोडणे
     const pendingSkill = document.getElementById('customSkillInput').value.trim();
     if (document.getElementById('otherSkillChk').checked && pendingSkill && !customSkills.includes(pendingSkill)) {
       customSkills.push(pendingSkill);
@@ -1118,7 +1663,7 @@
       education: document.getElementById('education').value,
       branch: document.getElementById('branch').value,
       college: college,
-      admissionYear: document.getElementById('admissionYear').value,
+      admissionYear: String(document.getElementById('admissionYear').value).trim(),
       university: finalUni,
       noUniReg: noUniReg,
       uniRegNo: uniRegNo,
@@ -1134,6 +1679,7 @@
       const result = await postApi(payload, 30000);
       if (result.status === 'success') {
         resetFullForm();
+        directoryLoaded = false; // नवीन सदस्य डिरेक्टरीत लगेच दिसावा
         loadPublicStats();
         showPassAndPoster({
           regId: result.regId,
@@ -1143,7 +1689,7 @@
           whatsapp: savedWaNumber,
           photoBase64: savedPhotoForPass
         }, true);
-        document.getElementById('registerSection').classList.add('hidden');
+        document.getElementById('registerWrapper').classList.add('hidden');
       } else if (result.status === 'duplicate') {
         alert(result.message);
         switchTab('find');
@@ -1217,7 +1763,6 @@
     }
   }
 
-  // पर्याय १: स्वतःच्या व्हॉट्सॲपवर मॅजिक पास लिंक व Google Maps सेव्ह करणे
   function saveMagicLinkToWhatsApp() {
     const baseUrl = window.location.origin + window.location.pathname;
     const magicLink = `${baseUrl}?id=${encodeURIComponent(currentRegId)}`;
@@ -1236,7 +1781,6 @@
     window.open(waUrl, '_blank', 'noopener,noreferrer');
   }
 
-  // पर्याय २ (अ): Web Share API द्वारे थेट PDF पास व्हॉट्सॲपवर शेअर करणे
   async function sharePdfPass(btn) {
     const origText = btn ? btn.textContent : '';
     if (btn) { btn.disabled = true; btn.textContent = 'PDF पास तयार होत आहे... ⏳'; }
@@ -1263,7 +1807,6 @@
     }
   }
 
-  // पर्याय २ (ब): Web Share API द्वारे थेट स्टेटस पोस्टर व्हॉट्सॲपवर शेअर करणे
   async function shareStatusPoster(btn) {
     const origText = btn ? btn.textContent : '';
     if (btn) { btn.disabled = true; btn.textContent = 'पोस्टर तयार होत आहे... ⏳'; }
@@ -1324,7 +1867,6 @@
       format: [pdfWidth, pdfHeight]
     });
 
-    // कोपरे काळे दिसू नयेत म्हणून पांढरा बॅकग्राउंड
     doc.setFillColor(255, 255, 255);
     doc.rect(0, 0, pdfWidth, pdfHeight, 'F');
     doc.addImage(canvas.toDataURL('image/png'), 'PNG', 0, 0, pdfWidth, pdfHeight);
