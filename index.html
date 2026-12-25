@@ -308,40 +308,35 @@
       display: inline-block; font-weight: 700; color: #064e3b;
     }
 
-    /* ===== CONTACT STRIP (CALL / SMS / WHATSAPP STANDARD ICONS OR XXX) ===== */
+    /* ===== CONTACT STRIP (CALL / SMS / WHATSAPP OR XXX) ===== */
     .mc-contact-box {
-      margin: 0 0 10px; padding: 7px 10px; border-radius: 10px;
-      background: rgba(255, 255, 255, 0.85);
+      margin: 0 0 10px; padding: 8px 10px; border-radius: 10px;
+      background: rgba(255, 255, 255, 0.82);
       border: 1px solid rgba(0, 0, 0, 0.08);
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 8px; flex-wrap: wrap;
     }
     .mc-phone-line {
-      display: inline-flex; align-items: center; gap: 6px;
-      font-size: 0.84rem; font-weight: 800; color: #111827;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 6px; font-size: 0.83rem; font-weight: 800; color: #111827;
     }
     .mc-phone-num { letter-spacing: 0.4px; }
     .mc-phone-hidden { color: #6b7280; letter-spacing: 1.2px; font-weight: 700; }
     .mc-hide-badge {
-      font-size: 0.68rem; font-weight: 700; padding: 2px 8px; border-radius: 12px;
+      font-size: 0.68rem; font-weight: 700; padding: 2px 7px; border-radius: 12px;
       background: #f3f4f6; color: #4b5563; border: 1px solid #d1d5db;
     }
     .mc-contact-actions {
-      display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 7px;
     }
-    .mc-icon-btn {
-      width: 34px; height: 34px; border-radius: 50%;
-      display: inline-flex; align-items: center; justify-content: center;
-      text-decoration: none; color: #ffffff;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
-      transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+    .mc-act-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 3px;
+      padding: 6px 4px; border-radius: 7px; font-size: 0.74rem; font-weight: 700;
+      text-decoration: none; color: #fff; text-align: center;
+      transition: opacity 0.15s ease, transform 0.1s ease;
     }
-    .mc-icon-btn svg { width: 17px; height: 17px; display: block; fill: currentColor; }
-    .mc-icon-btn:hover { transform: translateY(-2px) scale(1.05); box-shadow: 0 4px 10px rgba(0, 0, 0, 0.22); }
-    .mc-icon-btn:active { transform: scale(0.95); }
-    .mc-icon-btn.call { background: #0f766e; }
-    .mc-icon-btn.sms { background: #2563eb; }
-    .mc-icon-btn.wa { background: #25D366; }
+    .mc-act-btn:hover { opacity: 0.92; transform: translateY(-1px); }
+    .mc-act-btn.call { background: #0f766e; }
+    .mc-act-btn.sms { background: #1d4ed8; }
+    .mc-act-btn.wa { background: #16a34a; }
 
     /* Two Interactive Tabs Inside Each Card */
     .mc-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: auto; }
@@ -538,6 +533,297 @@
       margin-bottom: 12px; line-height: 1.4;
     }
 
+
+    /* ===== DIRECTORY TEASER SCREEN (LOCKED BEFORE LAUNCH) ===== */
+    .teaser-card {
+      background: radial-gradient(circle at top, #166534 0%, #064e3b 65%, #052e16 100%);
+      color: #fff; border-radius: 18px; padding: 24px 16px; text-align: center;
+      border: 3px solid #f59e0b; box-shadow: 0 12px 30px rgba(6, 78, 59, 0.25);
+      position: relative; overflow: hidden; margin-bottom: 18px;
+    }
+    .teaser-ribbon {
+      display: inline-block; background: linear-gradient(135deg, #fbbf24, #f59e0b);
+      color: #052e16; font-weight: 800; font-size: 0.78rem;
+      padding: 5px 15px; border-radius: 24px; letter-spacing: 0.3px;
+      box-shadow: 0 3px 10px rgba(245, 158, 11, 0.35);
+    }
+    .teaser-visual-row {
+      display: flex; align-items: center; justify-content: center;
+      gap: 14px; margin: 16px 0 12px;
+    }
+    .teaser-side-img {
+      width: 74px; height: 92px; object-fit: contain;
+      filter: drop-shadow(0 3px 6px rgba(0,0,0,0.45));
+    }
+    .teaser-crest {
+      width: 96px; height: 96px; border-radius: 50%;
+      background: radial-gradient(circle, #fef3c7, #f59e0b);
+      border: 4px solid #fde68a; display: flex; align-items: center; justify-content: center;
+      font-size: 2.6rem; box-shadow: 0 0 24px rgba(251, 191, 36, 0.45);
+      animation: pulseGlow 2.4s infinite ease-in-out; flex-shrink: 0;
+    }
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 20px rgba(251, 191, 36, 0.4); }
+      50% { transform: scale(1.05); box-shadow: 0 0 34px rgba(251, 191, 36, 0.75); }
+    }
+    .teaser-title {
+      margin: 6px 0 4px; font-size: 1.32rem; font-weight: 800; color: #fde68a;
+    }
+    .teaser-subtitle {
+      margin: 0 0 14px; font-size: 0.92rem; color: #dcfce7; line-height: 1.5;
+    }
+    .teaser-count-pill {
+      display: inline-block; background: rgba(255, 255, 255, 0.14);
+      border: 1.5px solid rgba(253, 230, 138, 0.55); border-radius: 12px;
+      padding: 8px 16px; font-size: 0.9rem; font-weight: 700; color: #fef3c7;
+      margin-bottom: 14px;
+    }
+    .teaser-features {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 7px;
+      margin-bottom: 16px;
+    }
+    .teaser-feat {
+      background: rgba(5, 46, 22, 0.55); border: 1px solid rgba(167, 243, 208, 0.35);
+      color: #d1fae5; font-size: 0.78rem; font-weight: 700;
+      padding: 5px 11px; border-radius: 20px;
+    }
+    .teaser-timer-box {
+      background: rgba(0, 0, 0, 0.28); border: 1px dashed rgba(253, 230, 138, 0.5);
+      border-radius: 12px; padding: 11px 12px; margin-bottom: 16px;
+      font-size: 0.86rem; color: #fde68a; font-weight: 700;
+    }
+    .teaser-actions { display: grid; grid-template-columns: 1fr; gap: 9px; max-width: 380px; margin: 0 auto; }
+    .btn-teaser-refresh {
+      padding: 13px 16px; border-radius: 11px; border: none;
+      background: linear-gradient(135deg, #fbbf24, #d97706);
+      color: #052e16; font-size: 0.96rem; font-weight: 800; cursor: pointer;
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35);
+    }
+    .btn-teaser-refresh:disabled { opacity: 0.65; cursor: not-allowed; }
+    .btn-teaser-reg {
+      padding: 11px 16px; border-radius: 11px;
+      border: 1.5px solid #a7f3d0; background: rgba(255,255,255,0.1);
+      color: #fff; font-size: 0.9rem; font-weight: 700; cursor: pointer;
+    }
+    .teaser-note {
+      margin-top: 12px; font-size: 0.78rem; color: #a7f3d0; min-height: 18px;
+    }
+
+    /* ===== FULLSCREEN STAGE LAUNCH SCREEN (?stage=1) ===== */
+    #confettiCanvas {
+      position: fixed; inset: 0; width: 100vw; height: 100vh;
+      pointer-events: none; z-index: 20050;
+    }
+    .stage-overlay {
+      position: fixed; inset: 0; z-index: 15000; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+      background: transparent;
+    }
+    .stage-curtain {
+      position: absolute; top: 0; bottom: 0; width: 51%;
+      background: repeating-linear-gradient(
+        90deg,
+        #052e16 0px, #064e3b 24px, #14532d 48px, #064e3b 72px
+      );
+      transition: transform 2.2s cubic-bezier(0.77, 0, 0.175, 1);
+      z-index: 1;
+      box-shadow: inset 0 0 80px rgba(0, 0, 0, 0.55);
+    }
+    .stage-curtain.left {
+      left: 0; border-right: 6px solid #f59e0b;
+    }
+    .stage-curtain.right {
+      right: 0; border-left: 6px solid #f59e0b;
+    }
+    .stage-overlay.curtains-open .stage-curtain.left { transform: translateX(-105%); }
+    .stage-overlay.curtains-open .stage-curtain.right { transform: translateX(105%); }
+
+    .stage-topbar {
+      position: absolute; top: 14px; left: 16px; right: 16px; z-index: 5;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      flex-wrap: wrap;
+    }
+    .stage-ctrl-group { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .stage-mini-btn {
+      background: rgba(0, 0, 0, 0.45); color: #fde68a;
+      border: 1.5px solid rgba(251, 191, 36, 0.65); border-radius: 24px;
+      padding: 7px 14px; font-size: 0.8rem; font-weight: 700; cursor: pointer;
+      backdrop-filter: blur(6px);
+    }
+    .stage-mini-btn.sound-on { background: #15803d; color: #fff; border-color: #86efac; }
+    .stage-sync-pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: rgba(0, 0, 0, 0.5); color: #a7f3d0;
+      border: 1px solid rgba(167, 243, 208, 0.5); border-radius: 24px;
+      padding: 6px 14px; font-size: 0.78rem; font-weight: 700;
+    }
+    .sync-dot {
+      width: 10px; height: 10px; border-radius: 50%; background: #22c55e;
+      box-shadow: 0 0 8px #22c55e; animation: blinkDot 1.4s infinite;
+    }
+    @keyframes blinkDot { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+    .stage-center {
+      position: relative; z-index: 3; width: 92%; max-width: 920px;
+      text-align: center; color: #fff; padding: 28px 24px;
+      background: rgba(5, 46, 22, 0.78); border: 3px solid #f59e0b;
+      border-radius: 24px; box-shadow: 0 20px 60px rgba(0,0,0,0.55);
+      backdrop-filter: blur(8px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .stage-overlay.curtains-open .stage-center {
+      opacity: 0; transform: scale(0.92); pointer-events: none;
+    }
+    .stage-union-tag {
+      display: inline-block; background: linear-gradient(135deg, #fbbf24, #d97706);
+      color: #052e16; font-weight: 800; font-size: 1rem;
+      padding: 6px 22px; border-radius: 30px; margin-bottom: 12px;
+      box-shadow: 0 4px 16px rgba(245,158,11,0.4);
+    }
+    .stage-hero-row {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 18px; margin: 10px 0 14px;
+    }
+    .stage-portrait {
+      width: 128px; height: 150px; object-fit: contain;
+      filter: drop-shadow(0 6px 12px rgba(0,0,0,0.55)); flex-shrink: 0;
+    }
+    .stage-titles { flex: 1; min-width: 0; }
+    .stage-main-h1 {
+      margin: 0; font-size: clamp(1.7rem, 4.2vw, 3.1rem);
+      color: #fde68a; font-weight: 800; line-height: 1.2;
+      text-shadow: 0 3px 12px rgba(0,0,0,0.45);
+    }
+    .stage-sub-h2 {
+      margin: 10px 0 0; font-size: clamp(1.05rem, 2.3vw, 1.55rem);
+      color: #ffffff; font-weight: 700;
+    }
+    .stage-date-line {
+      margin: 8px 0 0; font-size: clamp(0.88rem, 1.5vw, 1.08rem);
+      color: #a7f3d0; font-weight: 600;
+    }
+    .stage-stats-chip {
+      display: inline-block; margin: 14px 0 20px;
+      background: rgba(255,255,255,0.12); border: 1.5px solid #fbbf24;
+      padding: 8px 22px; border-radius: 30px; font-size: 1.05rem;
+      font-weight: 800; color: #fef3c7;
+    }
+    .btn-stage-launch {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      padding: 18px 36px; border-radius: 50px; border: 3px solid #fef3c7;
+      background: linear-gradient(135deg, #fde047, #f59e0b, #d97706);
+      color: #052e16; font-size: clamp(1.08rem, 2.2vw, 1.45rem);
+      font-weight: 800; cursor: pointer;
+      box-shadow: 0 0 32px rgba(251, 191, 36, 0.65);
+      animation: pulseGlow 2s infinite ease-in-out;
+    }
+    .btn-stage-launch:hover { transform: scale(1.03); }
+    .stage-already-box {
+      background: rgba(254, 243, 199, 0.14); border: 1.5px solid #fbbf24;
+      border-radius: 14px; padding: 14px; margin-top: 10px;
+    }
+    .stage-already-actions {
+      display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 12px;
+    }
+    .stage-countdown-wrap { padding: 20px 10px; }
+    .stage-countdown-label {
+      font-size: clamp(1.1rem, 2.4vw, 1.6rem); color: #fde68a;
+      font-weight: 800; margin-bottom: 10px;
+    }
+    .stage-countdown-num {
+      font-size: clamp(5.5rem, 16vw, 11rem); font-weight: 800; line-height: 1;
+      color: #fde047; text-shadow: 0 0 40px rgba(251,191,36,0.9), 0 6px 20px rgba(0,0,0,0.6);
+      animation: countPop 0.9s ease;
+    }
+    @keyframes countPop {
+      0% { transform: scale(0.45); opacity: 0; }
+      55% { transform: scale(1.15); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .stage-qr-dock {
+      position: absolute; right: 18px; bottom: 16px; z-index: 5;
+      background: #fff; color: #052e16; padding: 8px 10px; border-radius: 14px;
+      border: 3px solid #f59e0b; text-align: center;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+    }
+    .stage-qr-dock .qr-cap {
+      font-size: 0.7rem; font-weight: 800; margin-top: 5px; color: #14532d;
+    }
+    @media (max-width: 720px) {
+      .stage-portrait { width: 72px; height: 88px; }
+      .stage-qr-dock { display: none; }
+    }
+
+    /* Post-launch floating celebration banner on stage */
+    .stage-celebration-banner {
+      position: fixed; top: 14px; left: 50%; transform: translateX(-50%);
+      z-index: 16000; background: linear-gradient(135deg, #064e3b, #15803d);
+      color: #fde68a; border: 2px solid #f59e0b; border-radius: 40px;
+      padding: 10px 22px; font-weight: 800; font-size: 0.95rem;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+      display: flex; align-items: center; gap: 12px; max-width: 94%;
+    }
+    .stage-celebration-banner button {
+      background: #f59e0b; color: #052e16; border: none; border-radius: 20px;
+      padding: 4px 12px; font-weight: 800; cursor: pointer; font-size: 0.78rem;
+    }
+
+    /* ===== WIRELESS REMOTE CONTROLLER SCREEN (?remote=1) ===== */
+    .remote-overlay {
+      position: fixed; inset: 0; z-index: 17000; overflow-y: auto;
+      background: radial-gradient(circle at top, #166534, #052e16);
+      color: #fff; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; padding: 18px;
+    }
+    .remote-card {
+      width: 100%; max-width: 440px; text-align: center;
+      background: rgba(255, 255, 255, 0.08); border: 2.5px solid #f59e0b;
+      border-radius: 24px; padding: 24px 18px;
+      box-shadow: 0 18px 45px rgba(0,0,0,0.45); backdrop-filter: blur(8px);
+    }
+    .remote-status-badge {
+      display: inline-block; padding: 6px 14px; border-radius: 24px;
+      font-size: 0.82rem; font-weight: 800; margin: 10px 0 18px;
+    }
+    .remote-status-badge.locked { background: #fef3c7; color: #92400e; }
+    .remote-status-badge.live { background: #dcfce7; color: #14532d; }
+    .btn-remote-giant {
+      width: 220px; height: 220px; border-radius: 50%; margin: 10px auto 16px;
+      border: 6px solid #fef3c7;
+      background: radial-gradient(circle at 35% 30%, #fef08a, #f59e0b 55%, #b45309 100%);
+      color: #052e16; font-size: 1.18rem; font-weight: 800; line-height: 1.35;
+      cursor: pointer; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 6px; padding: 16px;
+      box-shadow: 0 0 40px rgba(251, 191, 36, 0.7), inset 0 -6px 14px rgba(0,0,0,0.2);
+      animation: pulseGlow 2s infinite ease-in-out;
+      transition: transform 0.12s ease;
+    }
+    .btn-remote-giant:active { transform: scale(0.95); }
+    .btn-remote-giant:disabled { opacity: 0.65; animation: none; cursor: not-allowed; }
+    .btn-remote-giant .big-ico { font-size: 2.8rem; }
+    .remote-done-box {
+      background: rgba(22, 163, 74, 0.25); border: 2px solid #86efac;
+      border-radius: 16px; padding: 18px 14px; margin: 12px 0;
+    }
+    .remote-admin-details {
+      margin-top: 18px; text-align: left;
+      background: rgba(0, 0, 0, 0.28); border-radius: 12px; padding: 10px 12px;
+      border: 1px solid rgba(255,255,255,0.18);
+    }
+    .remote-admin-details summary {
+      cursor: pointer; font-size: 0.8rem; color: #a7f3d0; font-weight: 700;
+      list-style: none; text-align: center;
+    }
+    .remote-admin-btns {
+      display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 12px;
+    }
+    .btn-remote-sub {
+      padding: 10px 12px; border-radius: 9px; border: 1.5px solid rgba(255,255,255,0.3);
+      background: rgba(255,255,255,0.12); color: #fff; font-weight: 700;
+      font-size: 0.84rem; cursor: pointer;
+    }
+    .btn-remote-sub.danger { background: #991b1b; border-color: #fca5a5; }
+
     footer.main-footer {
       text-align: center; font-size: 0.76rem; color: #4b5563;
       margin-top: 22px; padding: 10px;
@@ -576,17 +862,53 @@
     <button type="button" class="tab-btn" id="tabFind" onclick="switchTab('find')">🔍 माझा पास शोधा</button>
   </div>
 
-  <!-- ================= सदस्य डिरेक्टरी (डीफॉल्ट ओपन: सर्व क्षेत्रे सिनियर ते ज्युनियर) ================= -->
+  <!-- ================= सदस्य डिरेक्टरी (लोकार्पणापूर्वी Teaser स्क्रीन, नंतर Live डिरेक्टरी) ================= -->
   <div id="directorySection">
-    <div class="dir-toolbar">
-      <div class="dir-search-row">
-        <input type="text" id="dirSearchInput" class="dir-search-input" placeholder="🔍 नाव, प्रवेश वर्ष, कॉलेज, गाव, पद किंवा Reg. ID ने शोधा..." oninput="renderDirectory()">
-        <button type="button" class="btn-refresh-dir" onclick="loadDirectory(true)" title="यादी ताजी करा">🔄 ताजे करा</button>
+    <!-- Teaser Screen (लोकार्पण होईपर्यंत सुरक्षित पडदा) -->
+    <div id="dirTeaserBox" class="teaser-card">
+      <span class="teaser-ribbon">✨ भव्य लोकार्पण सोहळा • २७ डिसेंबर २०२६ ✨</span>
+      <div class="teaser-visual-row">
+        <img src="bhausaheb1.png" class="teaser-side-img" alt="डॉ. पंजाबराव देशमुख" onerror="this.style.visibility='hidden'">
+        <div class="teaser-crest">🔒</div>
+        <img src="washim_map.png" class="teaser-side-img" alt="वाशिम जिल्हा नकाशा" onerror="this.style.visibility='hidden'">
       </div>
-      <div id="sectorPills" class="sector-pills"></div>
+      <h2 class="teaser-title">वत्सगुल्म ॲग्रीकॉस डिजिटल डिरेक्टरी</h2>
+      <p class="teaser-subtitle">
+        वाशिम जिल्ह्यातील सर्व कृषी पदवीधर व पदविकाधारकांची ऐतिहासिक डिजिटल डिरेक्टरी<br>
+        <b>रविवार, २७ डिसेंबर २०२६ रोजी मान्यवरांच्या शुभहस्ते लोकार्पित होत आहे!</b>
+      </p>
+      <div class="teaser-count-pill">
+        🌾 आत्तापर्यंत <span id="teaserCount">...</span> ॲग्रीकॉस बांधव जोडले गेले आहेत!
+      </div>
+      <div class="teaser-features">
+        <span class="teaser-feat">🏅 सिनियर ते ज्युनियर यादी</span>
+        <span class="teaser-feat">🏢 क्षेत्रानुसार त्वरित शोध</span>
+        <span class="teaser-feat">📞 थेट संपर्क व कौशल्य</span>
+      </div>
+      <div id="teaserTimerBox" class="teaser-timer-box">⏳ लोकार्पण वेळ मोजली जात आहे...</div>
+      <div class="teaser-actions">
+        <button type="button" class="btn-teaser-refresh" id="btnTeaserRefresh" onclick="checkLaunchAndOpen(this)">
+          🔄 लोकार्पण झाले का तपासा (Refresh)
+        </button>
+        <button type="button" class="btn-teaser-reg" onclick="openRegistrationDirectly()">
+          📝 नवीन नोंदणी करण्यासाठी येथे क्लिक करा
+        </button>
+      </div>
+      <div id="teaserStatusMsg" class="teaser-note"></div>
     </div>
-    <div id="directoryContainer">
-      <div class="dir-status-box">⏳ सदस्य डिरेक्टरी लोड होत आहे... कृपया थांबा</div>
+
+    <!-- Live Directory Content (लोकार्पणानंतर लगेच उघडणारे) -->
+    <div id="dirLiveContent" class="hidden">
+      <div class="dir-toolbar">
+        <div class="dir-search-row">
+          <input type="text" id="dirSearchInput" class="dir-search-input" placeholder="🔍 नाव, प्रवेश वर्ष, कॉलेज, गाव, पद किंवा Reg. ID ने शोधा..." oninput="renderDirectory()">
+          <button type="button" class="btn-refresh-dir" onclick="loadDirectory(true)" title="यादी ताजी करा">🔄 ताजे करा</button>
+        </div>
+        <div id="sectorPills" class="sector-pills"></div>
+      </div>
+      <div id="directoryContainer">
+        <div class="dir-status-box">⏳ सदस्य डिरेक्टरी लोड होत आहे... कृपया थांबा</div>
+      </div>
     </div>
   </div>
 
@@ -982,6 +1304,150 @@
   </div>
 </div>
 
+
+<!-- ================= पुष्पवृष्टी कॅनव्हास (Confetti / Flower Petals) ================= -->
+<canvas id="confettiCanvas" class="hidden"></canvas>
+
+<!-- ================= स्टेज लोकार्पण स्क्रीन (?stage=1) ================= -->
+<div id="stageOverlay" class="stage-overlay hidden">
+  <div class="stage-curtain left" id="stageCurtainLeft"></div>
+  <div class="stage-curtain right" id="stageCurtainRight"></div>
+
+  <div class="stage-topbar" id="stageTopbar">
+    <div class="stage-ctrl-group">
+      <button type="button" class="stage-mini-btn" onclick="toggleStageFullscreen()">⛶ फुलस्क्रीन</button>
+      <button type="button" class="stage-mini-btn" id="stageSoundBtn" onclick="enableStageSound()">🔊 साऊंड तपासा व चालू ठेवा</button>
+    </div>
+    <div class="stage-sync-pill" id="stageSyncPill">
+      <span class="sync-dot"></span>
+      <span id="stageSyncText">वायरलेस रिमोटशी जोडलेले...</span>
+    </div>
+  </div>
+
+  <div class="stage-center" id="stageCenterCard">
+    <div id="stageReadyView">
+      <div class="stage-union-tag">🌾 वत्सगुल्म ॲग्रीकॉस युनियन, वाशिम 🌾</div>
+      <div class="stage-hero-row">
+        <img src="bhausaheb1.png" class="stage-portrait" alt="डॉ. पंजाबराव देशमुख" onerror="this.style.visibility='hidden'">
+        <div class="stage-titles">
+          <h1 class="stage-main-h1">ॲग्रीकॉस दिन 2026 वाशिम</h1>
+          <div class="stage-sub-h2">डिजिटल सदस्य डिरेक्टरी — भव्य लोकार्पण सोहळा</div>
+          <div class="stage-date-line">रविवार, २७ डिसेंबर २०२६ • डॉ. पंजाबराव देशमुख जयंती</div>
+        </div>
+        <img src="washim_map.png" class="stage-portrait" alt="वाशिम जिल्हा नकाशा" onerror="this.style.visibility='hidden'">
+      </div>
+
+      <div class="stage-stats-chip">
+        👥 एकूण नोंदणीकृत ॲग्रीकॉस: <span id="stageTotalCount">...</span>
+      </div>
+
+      <div id="stageLaunchActionWrap">
+        <button type="button" class="btn-stage-launch" id="btnStageDirectLaunch" onclick="triggerStageDirectLaunch()">
+          🚀 डिजिटल डिरेक्टरी लोकार्पण करा
+        </button>
+        <div style="margin-top:12px; font-size:0.84rem; color:#a7f3d0;">
+          मान्यवरांच्या हस्ते वायरलेस टॅबलेटवर किंवा वरील बटनावर क्लिक करून लोकार्पण करा
+        </div>
+      </div>
+
+      <div id="stageAlreadyLiveBox" class="stage-already-box hidden">
+        <div style="font-weight:800; color:#fde68a; font-size:0.98rem;">
+          ✅ डिरेक्टरी सध्या आधीच लाईव्ह (Live) स्थितीत आहे!
+        </div>
+        <div style="font-size:0.84rem; color:#d1fae5; margin-top:4px;">
+          लोकार्पण सोहळ्यासाठी (पुन्हा काउंटडाऊन व पडदा उघडण्यासाठी) आधी खालील बटनाने लॉक करून सज्ज व्हा.
+        </div>
+        <div class="stage-already-actions">
+          <button type="button" class="stage-mini-btn" style="background:#991b1b; color:#fff; border-color:#fca5a5;" onclick="resetStageToLocked()">
+            🔒 लॉक करून सोहळ्यासाठी सज्ज व्हा
+          </button>
+          <button type="button" class="stage-mini-btn" style="background:#15803d; color:#fff; border-color:#86efac;" onclick="enterLiveDirectoryFromStage()">
+            👥 थेट लाईव्ह डिरेक्टरी पहा
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="stageCountdownView" class="stage-countdown-wrap hidden">
+      <div class="stage-countdown-label">🎉 भव्य लोकार्पण सुरू होत आहे... 🎉</div>
+      <div id="stageCountdownNum" class="stage-countdown-num">5</div>
+      <div style="margin-top:12px; font-size:1.1rem; color:#d1fae5; font-weight:700;">
+        वत्सगुल्म ॲग्रीकॉस डिजिटल डिरेक्टरी — वाशिम
+      </div>
+    </div>
+  </div>
+
+  <div class="stage-qr-dock" id="stageQrDock">
+    <div id="stageAudienceQR" style="line-height:0; display:inline-block;"></div>
+    <div class="qr-cap">📱 अ‍ॅप उघडण्यासाठी स्कॅन करा</div>
+  </div>
+</div>
+
+<!-- लोकार्पणानंतर वरती दिसणारी अभिनंदन पट्टी -->
+<div id="stageCelebrationBanner" class="stage-celebration-banner hidden">
+  <span>🎉 वत्सगुल्म ॲग्रीकॉस डिजिटल डिरेक्टरी लोकार्पित झाली आहे!</span>
+  <button type="button" onclick="this.parentElement.classList.add('hidden')">बंद करा ✕</button>
+</div>
+
+<!-- ================= वायरलेस रिमोट कंट्रोलर (?remote=1) ================= -->
+<div id="remoteOverlay" class="remote-overlay hidden">
+  <div class="remote-card">
+    <div style="font-size:0.82rem; color:#a7f3d0; font-weight:700;">🌾 वत्सगुल्म ॲग्रीकॉस युनियन, वाशिम</div>
+    <h2 style="margin:6px 0 4px; color:#fde68a; font-size:1.3rem;">डिजिटल डिरेक्टरी लोकार्पण रिमोट</h2>
+
+    <!-- PIN लॉगिन विभाग (फक्त आयोजकांनी सुरुवातीला अनलॉक करण्यासाठी) -->
+    <div id="remotePinStep" style="margin-top:16px;">
+      <p style="font-size:0.86rem; color:#d1fae5; margin:0 0 12px;">
+        मान्यवरांच्या हातात टॅबलेट/मोबाईल देण्यापूर्वी अ‍ॅडमिन PIN टाकून रिमोट सज्ज करा:
+      </p>
+      <input type="password" id="remotePinInput" inputmode="numeric" placeholder="अ‍ॅडमिन PIN टाका"
+        style="text-align:center; font-size:1.2rem; letter-spacing:4px; font-weight:800; margin-bottom:10px;">
+      <button type="button" class="btn-teaser-refresh" style="width:100%;" onclick="unlockRemoteController()">
+        🔓 रिमोट अनलॉक करा
+      </button>
+    </div>
+
+    <!-- अनलॉक झालेला मुख्य सोहळा रिमोट -->
+    <div id="remoteControlStep" class="hidden">
+      <div id="remoteStatusBadge" class="remote-status-badge locked">⏳ स्थिती तपासत आहे...</div>
+
+      <div id="remoteReadyAction">
+        <button type="button" class="btn-remote-giant" id="btnRemoteLaunch" onclick="triggerWirelessLaunch()">
+          <span class="big-ico">🚀</span>
+          <span>येथे स्पर्श करून<br>लोकार्पण करा</span>
+        </button>
+        <div style="font-size:0.85rem; color:#d1fae5; line-height:1.45;">
+          वरील सोनेरी बटनावर स्पर्श करताच समोरच्या मुख्य पडद्यावर <b>काउंटडाऊन व पुष्पवृष्टीसह</b> डिरेक्टरी लोकार्पित होईल.
+        </div>
+      </div>
+
+      <div id="remoteDoneBox" class="remote-done-box hidden">
+        <div style="font-size:2.4rem;">🎉🌾👏</div>
+        <h3 style="margin:6px 0; color:#fde68a; font-size:1.15rem;">हार्दिक अभिनंदन!</h3>
+        <p style="margin:0; font-size:0.88rem; color:#dcfce7; line-height:1.5;">
+          <b>वत्सगुल्म ॲग्रीकॉस डिजिटल सदस्य डिरेक्टरी</b> यशस्वीरित्या लोकार्पित झाली असून सर्व सदस्यांच्या मोबाईलवर लाईव्ह झाली आहे!
+        </p>
+      </div>
+
+      <!-- फक्त आयोजकांसाठी खालील लपलेले रिसेट/चाचणी नियंत्रण -->
+      <details class="remote-admin-details">
+        <summary>⚙️ आयोजक नियंत्रण (रिहर्सल / रिसेट)</summary>
+        <div class="remote-admin-btns">
+          <button type="button" class="btn-remote-sub danger" id="btnRemoteLock" onclick="lockDirectoryFromRemote()">
+            🔒 पुन्हा लॉक करा (Teaser Mode वर आणा)
+          </button>
+          <button type="button" class="btn-remote-sub" onclick="copyStageUrl()">
+            📋 स्टेज स्क्रीन लिंक कॉपी करा (?stage=1)
+          </button>
+          <button type="button" class="btn-remote-sub" onclick="window.location.href = window.location.origin + window.location.pathname;">
+            👥 मुख्य अ‍ॅप उघडा
+          </button>
+        </div>
+      </details>
+    </div>
+  </div>
+</div>
+
 <footer class="main-footer">
   © Web App Developed By Abhijit Deogirkar
 </footer>
@@ -1020,8 +1486,19 @@
 
   let directoryMembers = [];
   let directoryLoaded = false;
+  let directoryLaunched = false;
   let selectedSector = 'ALL';
   let activeDetailMemberIdx = -1;
+
+  // स्टेज व वायरलेस रिमोट स्थिती
+  let isStageMode = false;
+  let isRemoteMode = false;
+  let stagePollTimer = null;
+  let stageLaunching = false;
+  let stageInitialLocked = false;
+  let remoteAdminPin = '';
+  let teaserTimerInterval = null;
+  let audioCtx = null;
 
   function delay(ms) {
     return new Promise(resolve => setTimeout(resolve, ms));
@@ -1169,27 +1646,54 @@
 
   window.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('.js-map-link').forEach(a => { a.href = MAP_URL; });
-    loadPublicStats();
 
     const params = new URLSearchParams(window.location.search);
     const idParam = params.get('id');
+    isStageMode = params.get('stage') === '1';
+    isRemoteMode = params.get('remote') === '1';
+
+    startTeaserCountdown();
+
+    if (isRemoteMode) {
+      initRemoteMode();
+      return;
+    }
+
+    if (isStageMode) {
+      initStageMode();
+      return;
+    }
+
     if (idParam) {
       switchTab('find');
       document.getElementById('searchQuery').value = idParam;
       findMyPass();
+      loadPublicStats(false);
     } else {
-      // डीफॉल्ट: नोंदणी फॉर्म कोलॅप्स राहील व सदस्य डिरेक्टरी उघडेल
+      // डीफॉल्ट: सदस्य डिरेक्टरी टॅब (लोकार्पणापूर्वी Teaser स्क्रीन, नंतर Live डिरेक्टरी)
       switchTab('directory');
+      loadPublicStats(true);
     }
   });
 
-  async function loadPublicStats() {
+  async function loadPublicStats(autoOpenDir = false) {
     try {
       const data = await postApi({ action: 'publicStats' }, 15000);
       if (data.status === 'success') {
         document.getElementById('statTotal').textContent = data.total;
         document.getElementById('statAttending').textContent = data.attendingCount;
         document.getElementById('statPresent').textContent = data.presentCount;
+
+        const tc = document.getElementById('teaserCount');
+        if (tc) tc.textContent = data.total + '+';
+        const stc = document.getElementById('stageTotalCount');
+        if (stc) stc.textContent = data.total;
+
+        directoryLaunched = Boolean(data.directoryLaunched);
+        syncDirectoryLockUI();
+        if (autoOpenDir && directoryLaunched && !directoryLoaded) {
+          loadDirectory(false);
+        }
       } else {
         throw new Error('Stats failed');
       }
@@ -1198,6 +1702,73 @@
         const el = document.getElementById(id);
         if (el.textContent === '...') el.textContent = '—';
       });
+    }
+  }
+
+  function syncDirectoryLockUI() {
+    const teaser = document.getElementById('dirTeaserBox');
+    const live = document.getElementById('dirLiveContent');
+    if (!teaser || !live) return;
+    if (directoryLaunched) {
+      teaser.classList.add('hidden');
+      live.classList.remove('hidden');
+    } else {
+      teaser.classList.remove('hidden');
+      live.classList.add('hidden');
+    }
+  }
+
+  function openRegistrationDirectly() {
+    switchTab('register');
+    setRegFormExpanded(true);
+    document.getElementById('registerWrapper').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  // Teaser स्क्रीनवरील २७ डिसेंबर २०२६ चे लाईव्ह काउंटडाऊन
+  function startTeaserCountdown() {
+    const el = document.getElementById('teaserTimerBox');
+    if (!el) return;
+    const targetMs = new Date('2026-12-27T10:30:00+05:30').getTime();
+    function tick() {
+      const diff = targetMs - Date.now();
+      if (diff <= 0) {
+        el.innerHTML = '🎉 आजच सभागृहात भव्य लोकार्पण होत आहे! उद्घाटन होताच खालील <b>Refresh</b> बटनावर क्लिक करा.';
+        return;
+      }
+      const hrs = Math.floor(diff / 3600000);
+      const mins = Math.floor((diff % 3600000) / 60000);
+      const secs = Math.floor((diff % 60000) / 1000);
+      const pad = n => String(n).padStart(2, '0');
+      el.innerHTML = `⏳ लोकार्पणासाठी उर्वरित वेळ: <span style="font-size:1.05rem; color:#fff;">${pad(hrs)} तास : ${pad(mins)} मिनिटे : ${pad(secs)} सेकंद</span>`;
+    }
+    tick();
+    if (teaserTimerInterval) clearInterval(teaserTimerInterval);
+    teaserTimerInterval = setInterval(tick, 1000);
+  }
+
+  // प्रेक्षकांच्या मोबाईलवरील Refresh बटण
+  async function checkLaunchAndOpen(btn) {
+    const msgEl = document.getElementById('teaserStatusMsg');
+    const origText = btn ? btn.textContent : '';
+    if (btn) { btn.disabled = true; btn.textContent = 'तपासत आहे... ⏳'; }
+    if (msgEl) msgEl.textContent = '';
+
+    try {
+      const data = await postApi({ action: 'launchStatus' }, 15000);
+      if (data.status === 'success' && data.directoryLaunched) {
+        directoryLaunched = true;
+        syncDirectoryLockUI();
+        launchConfettiShower(4500);
+        loadDirectory(true);
+      } else {
+        if (msgEl) {
+          msgEl.textContent = '🔒 अद्याप लोकार्पण सुरू व्हायचे आहे. मान्यवरांच्या हस्ते उद्घाटन होताच येथे डिरेक्टरी खुली होईल!';
+        }
+      }
+    } catch (err) {
+      if (msgEl) msgEl.textContent = '⚠️ नेटवर्क त्रुटी. कृपया पुन्हा प्रयत्न करा.';
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = origText; }
     }
   }
 
@@ -1227,8 +1798,11 @@
       // नोंदणी टॅबवर गेल्यावर फॉर्म सुरुवातीला कोलॅप्स राहील (क्लिक केल्यावर उघडेल)
       setRegFormExpanded(false);
     }
-    if (tab === 'directory' && !directoryLoaded) {
-      loadDirectory(false);
+    if (tab === 'directory') {
+      syncDirectoryLockUI();
+      if (directoryLaunched && !directoryLoaded) {
+        loadDirectory(false);
+      }
     }
   }
 
@@ -1243,7 +1817,14 @@
 
     try {
       const data = await postApi({ action: 'getDirectory' }, 25000);
+      if (data.status === 'locked') {
+        directoryLaunched = false;
+        syncDirectoryLockUI();
+        return;
+      }
       if (data.status === 'success' && Array.isArray(data.members)) {
+        directoryLaunched = true;
+        syncDirectoryLockUI();
         directoryMembers = data.members;
         directoryLoaded = true;
         buildSectorPills();
@@ -1300,7 +1881,7 @@
     const hasAch = Boolean((m.achievements || '').trim());
     const eduText = [m.education, m.branch].filter(Boolean).join(' - ');
 
-    // संपर्क विभाग: Publish संमती असल्यास नंबर + कॉल/मेसेज/व्हॉट्सॲप स्टँडर्ड आयकॉन; Hide असल्यास XXXXXXXXXX
+    // संपर्क विभाग: Publish संमती असल्यास नंबर + कॉल/मेसेज/व्हॉट्सॲप बटणे; Hide असल्यास XXXXXXXXXX
     let contactHtml = '';
     const pubMob = cleanMobileNumber(m.mobile);
     const pubWa = cleanMobileNumber(m.whatsapp || m.mobile);
@@ -1308,22 +1889,22 @@
     if (m.privacyHide) {
       contactHtml = `
         <div class="mc-contact-box">
-          <span class="mc-phone-line mc-phone-hidden">XXXXXXXXXX</span>
-          <span class="mc-hide-badge">🔒 गोपनीय (Hide)</span>
+          <div class="mc-phone-line">
+            <span class="mc-phone-hidden">📞 XXXXXXXXXX</span>
+            <span class="mc-hide-badge">🔒 गोपनीय (Hide)</span>
+          </div>
         </div>`;
     } else if (pubMob.length === 10) {
       const waTarget = pubWa.length === 10 ? pubWa : pubMob;
-      const callSvg = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"/></svg>`;
-      const smsSvg = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zM7 9h10v2H7V9zm6 5H7v-2h6v2zm4-6H7V6h10v2z"/></svg>`;
-      const waSvg = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm5.82 14.01c-.24.69-1.43 1.32-1.97 1.4-.5.08-1.15.11-1.86-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.6-.37.8-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.84 2.05.91 2.2.07.15.12.33.02.53-.1.2-.15.32-.3.49-.15.18-.31.39-.45.53-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.06 1.14 1.01 2.09 1.33 2.39 1.48.3.15.47.12.65-.07.17-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.34.08.13.08.73-.17 1.42z"/></svg>`;
-
       contactHtml = `
         <div class="mc-contact-box">
-          <span class="mc-phone-line mc-phone-num">${escapeHtml(pubMob)}</span>
+          <div class="mc-phone-line">
+            <span class="mc-phone-num">📞 ${escapeHtml(pubMob)}</span>
+          </div>
           <div class="mc-contact-actions">
-            <a class="mc-icon-btn call" href="tel:+91${pubMob}" title="कॉल करा" aria-label="कॉल करा">${callSvg}</a>
-            <a class="mc-icon-btn sms" href="sms:+91${pubMob}" title="मेसेज पाठवा" aria-label="मेसेज पाठवा">${smsSvg}</a>
-            <a class="mc-icon-btn wa" href="https://wa.me/91${waTarget}" target="_blank" rel="noopener noreferrer" title="व्हॉट्सॲप करा" aria-label="व्हॉट्सॲप करा">${waSvg}</a>
+            <a class="mc-act-btn call" href="tel:+91${pubMob}">📞 कॉल</a>
+            <a class="mc-act-btn sms" href="sms:+91${pubMob}">💬 मेसेज</a>
+            <a class="mc-act-btn wa" href="https://wa.me/91${waTarget}" target="_blank" rel="noopener noreferrer">📲 व्हॉट्सॲप</a>
           </div>
         </div>`;
     }
@@ -1631,333 +2212,4 @@
     reader.readAsDataURL(file);
   }
   document.getElementById('cameraInput').addEventListener('change', handlePhotoFile);
-  document.getElementById('galleryInput').addEventListener('change', handlePhotoFile);
-
-  function resetFullForm() {
-    document.getElementById('regForm').reset();
-    document.getElementById('district').value = 'वाशिम';
-    document.getElementById('whatsapp').readOnly = false;
-    document.getElementById('photoPreview').src = DEFAULT_PREVIEW;
-    compressedPhotoBase64 = "";
-    customSkills = [];
-    renderCustomSkillTags();
-    document.getElementById('otherSkillsBox').classList.add('hidden');
-    document.getElementById('otherUniGroup').classList.add('hidden');
-    document.getElementById('dynamicOccFields').innerHTML = '';
-    toggleUniReg();
-  }
-
-  document.getElementById('regForm').addEventListener('submit', async function(e) {
-    e.preventDefault();
-    if (!compressedPhotoBase64) {
-      alert('कृपया कॅमेऱ्यातून किंवा गॅलरीतून तुमचा फोटो निवडा.');
-      return;
-    }
-
-    const salutation = document.getElementById('salutation').value.trim();
-    let rawName = document.getElementById('fullName').value.trim();
-    rawName = rawName.replace(/^(श्रीमती|सौ|कु|श्री|mrs|ms|miss|mr|smt|shri|ku)(\.\s*|\s+)/i, '').trim();
-    if (salutation.includes('डॉ.')) {
-      rawName = rawName.replace(/^(डॉ|dr)(\.\s*|\s+)/i, '').trim();
-    }
-    if (!salutation || !rawName) {
-      alert('कृपया संबोधन (श्री./सौ./कु. इ.) निवडा आणि तुमचे संपूर्ण नाव लिहा.');
-      return;
-    }
-    const fullName = `${salutation} ${rawName}`;
-
-    const mobile = cleanMobileNumber(document.getElementById('mobile').value);
-    const savedWaNumber = cleanMobileNumber(document.getElementById('whatsapp').value);
-    const village = document.getElementById('village').value.trim();
-    const district = document.getElementById('district').value.trim();
-    const college = document.getElementById('college').value.trim();
-    const noUniReg = document.getElementById('noUniReg').checked;
-    const uniRegNo = document.getElementById('uniRegNo').value.trim();
-    const selectedUni = document.getElementById('university').value;
-    const finalUni = selectedUni === 'इतर'
-      ? document.getElementById('otherUniversityName').value.trim()
-      : selectedUni;
-
-    if (!village || !district || !college) {
-      alert('कृपया सर्व आवश्यक माहिती (गाव, जिल्हा, महाविद्यालय) योग्यरीत्या भरा.');
-      return;
-    }
-    if (!/^[6-9][0-9]{9}$/.test(mobile)) {
-      alert('कृपया १० अंकी वैध मोबाईल क्रमांक टाका.');
-      document.getElementById('mobile').focus();
-      return;
-    }
-    if (!/^[6-9][0-9]{9}$/.test(savedWaNumber)) {
-      alert('कृपया १० अंकी वैध व्हॉट्सॲप क्रमांक टाका.');
-      document.getElementById('whatsapp').focus();
-      return;
-    }
-    if (!finalUni) {
-      alert('कृपया विद्यापीठाचे नाव लिहा.');
-      return;
-    }
-    if (!noUniReg && !uniRegNo) {
-      alert('कृपया विद्यापीठ रजिस्ट्रेशन नंबर टाका किंवा "रजिस्ट्रेशन नंबर नाही" हा पर्याय निवडा.');
-      return;
-    }
-
-    const attendingEl = document.querySelector('input[name="attending27Dec"]:checked');
-    if (!attendingEl) {
-      alert('कृपया २७ डिसेंबर २०२६ च्या कार्यक्रमास उपस्थित राहणार आहात का (होय / नाही) ते निवडा.');
-      return;
-    }
-
-    const pendingSkill = document.getElementById('customSkillInput').value.trim();
-    if (document.getElementById('otherSkillChk').checked && pendingSkill && !customSkills.includes(pendingSkill)) {
-      customSkills.push(pendingSkill);
-    }
-
-    const btn = document.getElementById('submitBtn');
-    btn.disabled = true; btn.textContent = 'नोंदणी सुरू आहे... कृपया थांबा ⏳';
-
-    const checkedSkills = Array.from(document.querySelectorAll('input[name="skills"]:checked')).map(c => c.value);
-    const allSkills = [...checkedSkills, ...customSkills].join(', ');
-    const privacyVal = document.querySelector('input[name="privacyConsent"]:checked').value;
-    const attendingVal = attendingEl.value;
-    const savedPhotoForPass = compressedPhotoBase64;
-
-    const payload = {
-      action: 'register',
-      photoBase64: savedPhotoForPass,
-      fullName: fullName,
-      mobile: mobile,
-      whatsapp: savedWaNumber,
-      email: document.getElementById('email').value.trim(),
-      privacyConsent: privacyVal,
-      bloodGroup: document.getElementById('bloodGroup').value,
-      village: village,
-      taluka: document.getElementById('taluka').value,
-      district: district,
-      education: document.getElementById('education').value,
-      branch: document.getElementById('branch').value,
-      college: college,
-      admissionYear: String(document.getElementById('admissionYear').value).trim(),
-      university: finalUni,
-      noUniReg: noUniReg,
-      uniRegNo: uniRegNo,
-      occupationType: document.getElementById('occupationType').value,
-      occupationDetail1: document.getElementById('occ1') ? document.getElementById('occ1').value.trim() : '',
-      occupationDetail2: document.getElementById('occ2') ? document.getElementById('occ2').value.trim() : '',
-      expertise: allSkills,
-      achievements: document.getElementById('achievements').value.trim(),
-      attending27Dec: attendingVal
-    };
-
-    try {
-      const result = await postApi(payload, 30000);
-      if (result.status === 'success') {
-        resetFullForm();
-        directoryLoaded = false; // नवीन सदस्य डिरेक्टरीत लगेच दिसावा
-        loadPublicStats();
-        showPassAndPoster({
-          regId: result.regId,
-          fullName: result.fullName,
-          taluka: result.taluka,
-          occupationType: result.occupationType,
-          whatsapp: savedWaNumber,
-          photoBase64: savedPhotoForPass
-        }, true);
-        document.getElementById('registerWrapper').classList.add('hidden');
-      } else if (result.status === 'duplicate') {
-        alert(result.message);
-        switchTab('find');
-        document.getElementById('searchQuery').value = mobile;
-      } else {
-        alert(result.message || 'नोंदणी करताना त्रुटी आली.');
-      }
-    } catch (err) {
-      if (err.name === 'AbortError') {
-        alert('सर्व्हरला प्रतिसाद देण्यास जास्त वेळ लागला. कृपया इंटरनेट तपासून पुन्हा प्रयत्न करा.');
-      } else {
-        alert('नेटवर्क त्रुटी! कृपया पुन्हा प्रयत्न करा.');
-      }
-    } finally {
-      btn.disabled = false; btn.textContent = 'नोंदणी पूर्ण करा 🎟️';
-    }
-  });
-
-  async function findMyPass() {
-    const q = document.getElementById('searchQuery').value.trim();
-    if (!q) { alert('कृपया रजिस्ट्रेशन नंबर किंवा मोबाईल क्रमांक टाका.'); return; }
-    const btn = document.getElementById('findBtn');
-    btn.disabled = true; btn.textContent = 'शोध सुरू आहे... ⏳';
-
-    try {
-      const result = await postApi({ action: 'findPass', query: q }, 25000);
-      if (result.status === 'success') {
-        showPassAndPoster(result.record, false);
-      } else {
-        alert(result.message || 'नोंद आढळली नाही.');
-      }
-    } catch (err) {
-      alert('सर्व्हरशी संपर्क होऊ शकला नाही. कृपया थोड्या वेळाने पुन्हा प्रयत्न करा.');
-    } finally {
-      btn.disabled = false; btn.textContent = 'माहिती व पास शोधा 🔍';
-    }
-  }
-
-  function showPassAndPoster(info, autoTrigger) {
-    currentRegId = String(info.regId || '');
-    currentMember = info;
-    const fallbackImg = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100'><rect width='100%' height='100%' fill='%23d1fae5'/><text x='50%' y='54%' dominant-baseline='middle' text-anchor='middle' font-size='14' fill='%23065f46'>Agricos</text></svg>";
-    const photo = info.photoBase64 || fallbackImg;
-
-    document.getElementById('passPhoto').src = photo;
-    document.getElementById('passName').textContent = info.fullName;
-    document.getElementById('passMeta').textContent = `${info.occupationType} • ता. ${info.taluka}`;
-    document.getElementById('passIdBadge').textContent = `ID: ${currentRegId}`;
-
-    document.getElementById('posterPhoto').src = photo;
-    document.getElementById('posterName').textContent = info.fullName;
-    document.getElementById('posterTaluka').textContent = `${info.occupationType} | ता. ${info.taluka}, जि. वाशिम`;
-
-    renderPassQR(currentRegId);
-
-    document.getElementById('resultSection').classList.remove('hidden');
-
-    if (autoTrigger) {
-      (async () => {
-        const fId = safeFileId(currentRegId);
-        await delay(700);
-        await downloadImage('entryPassCard', `Agricos_Pass_${fId}.png`).catch(() => {});
-        await delay(800);
-        await downloadImage('statusPosterCard', `Agricos_Status_${fId}.png`).catch(() => {});
-        await delay(800);
-        await downloadPdfPass(currentRegId).catch(() => {});
-        document.getElementById('welcomeModal').classList.remove('hidden');
-      })();
-    } else {
-      document.getElementById('resultSection').scrollIntoView({ behavior: 'smooth' });
-    }
-  }
-
-  function saveMagicLinkToWhatsApp() {
-    const baseUrl = window.location.origin + window.location.pathname;
-    const magicLink = `${baseUrl}?id=${encodeURIComponent(currentRegId)}`;
-    const msg = `🌾 *ॲग्रीकॉस दिन 2026 वाशिम - माझा एंट्री पास* 🌾\n\n` +
-                `👤 *नाव:* ${currentMember.fullName || ''}\n` +
-                `🆔 *आयडी:* ${currentRegId}\n\n` +
-                `🎟️ *माझा QR पास उघडा:*\n${magicLink}\n\n` +
-                `📍 *कार्यक्रमस्थळ (Google Maps):*\n${MAP_URL}\n\n` +
-                `_वत्सगुल्म ॲग्रीकॉस युनियन, वाशिम_`;
-
-    const waStr = cleanMobileNumber(currentMember.whatsapp);
-    const waPhone = waStr.length === 10 ? `91${waStr}` : '';
-    const waUrl = waPhone
-      ? `https://wa.me/${waPhone}?text=${encodeURIComponent(msg)}`
-      : `https://wa.me/?text=${encodeURIComponent(msg)}`;
-    window.open(waUrl, '_blank', 'noopener,noreferrer');
-  }
-
-  async function sharePdfPass(btn) {
-    const origText = btn ? btn.textContent : '';
-    if (btn) { btn.disabled = true; btn.textContent = 'PDF पास तयार होत आहे... ⏳'; }
-    try {
-      const fId = safeFileId(currentRegId);
-      const doc = await buildPdfPassDoc();
-      const pdfBlob = doc.output('blob');
-      const file = new File([pdfBlob], `Agricos_Pass_${fId}.pdf`, { type: 'application/pdf' });
-
-      if (navigator.canShare && navigator.canShare({ files: [file] })) {
-        await navigator.share({
-          files: [file],
-          title: 'ॲग्रीकॉस दिन 2026 वाशिम - एंट्री पास',
-          text: `माझा ॲग्रीकॉस दिन 2026 वाशिम एंट्री पास (ID: ${currentRegId})\n📍 लोकेशन: ${MAP_URL}`
-        });
-      } else {
-        doc.save(`Agricos_Pass_${fId}.pdf`);
-        alert('तुमच्या ब्राउझरमध्ये डायरेक्ट शेअर सपोर्ट नाही, त्यामुळे PDF पास डाउनलोड केला आहे.');
-      }
-    } catch (err) {
-      if (err.name !== 'AbortError') await downloadPdfPass(currentRegId).catch(() => {});
-    } finally {
-      if (btn) { btn.disabled = false; btn.textContent = origText; }
-    }
-  }
-
-  async function shareStatusPoster(btn) {
-    const origText = btn ? btn.textContent : '';
-    if (btn) { btn.disabled = true; btn.textContent = 'पोस्टर तयार होत आहे... ⏳'; }
-    try {
-      const fId = safeFileId(currentRegId);
-      const el = document.getElementById('statusPosterCard');
-      const canvas = await html2canvas(el, { scale: 2, useCORS: true, backgroundColor: null });
-      const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
-      const file = new File([blob], `Agricos_Status_${fId}.png`, { type: 'image/png' });
-
-      if (navigator.canShare && navigator.canShare({ files: [file] })) {
-        await navigator.share({
-          files: [file],
-          title: 'ॲग्रीकॉस दिन 2026 वाशिम',
-          text: 'मी २७ डिसेंबरला वाशिम जिल्हा ॲग्रीकॉस दिनात सहभागी होत आहे! 🌾'
-        });
-      } else {
-        await downloadImage('statusPosterCard', `Agricos_Status_${fId}.png`);
-        alert('तुमच्या ब्राउझरमध्ये डायरेक्ट शेअर सपोर्ट नाही, त्यामुळे पोस्टर गॅलरीत डाउनलोड केले आहे.');
-      }
-    } catch (err) {
-      if (err.name !== 'AbortError') await downloadImage('statusPosterCard', `Agricos_Status_${safeFileId(currentRegId)}.png`).catch(() => {});
-    } finally {
-      if (btn) { btn.disabled = false; btn.textContent = origText; }
-    }
-  }
-
-  async function downloadImage(elementId, filename) {
-    if (typeof html2canvas === 'undefined') {
-      alert('इमेज लायब्ररी लोड झाली नाही. कृपया पान Refresh करा.');
-      return;
-    }
-    const el = document.getElementById(elementId);
-    const canvas = await html2canvas(el, { scale: 2, useCORS: true, backgroundColor: null });
-    const link = document.createElement('a');
-    link.download = filename;
-    link.href = canvas.toDataURL('image/png');
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-  }
-
-  async function buildPdfPassDoc() {
-    if (typeof html2canvas === 'undefined' || !window.jspdf) {
-      throw new Error('PDF लायब्ररी लोड झाली नाही.');
-    }
-    const el = document.getElementById('entryPassCard');
-    const stripEl = document.getElementById('pdfMapStrip');
-    const canvas = await html2canvas(el, { scale: 2, useCORS: true, backgroundColor: null });
-
-    const { jsPDF } = window.jspdf;
-    const pdfWidth = 105;
-    const pdfHeight = (canvas.height * pdfWidth) / canvas.width;
-
-    const doc = new jsPDF({
-      orientation: 'portrait',
-      unit: 'mm',
-      format: [pdfWidth, pdfHeight]
-    });
-
-    doc.setFillColor(255, 255, 255);
-    doc.rect(0, 0, pdfWidth, pdfHeight, 'F');
-    doc.addImage(canvas.toDataURL('image/png'), 'PNG', 0, 0, pdfWidth, pdfHeight);
-
-    if (stripEl) {
-      const cardRect = el.getBoundingClientRect();
-      const stripRect = stripEl.getBoundingClientRect();
-      const linkY = ((stripRect.top - cardRect.top) / cardRect.height) * pdfHeight;
-      const linkH = (stripRect.height / cardRect.height) * pdfHeight;
-      doc.link(0, linkY, pdfWidth, linkH, { url: MAP_URL });
-    }
-    return doc;
-  }
-
-  async function downloadPdfPass(regId) {
-    const doc = await buildPdfPassDoc();
-    doc.save(`Agricos_Pass_${safeFileId(regId)}.pdf`);
-  }
-</script>
-</body>
-</html>
+  document.getElementById('galleryInput').addEventListener('change', handleP
