@@ -4,847 +4,212 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ॲग्रीकॉस दिन 2026 वाशिम - वत्सगुल्म ॲग्रीकॉस युनियन</title>
-  <meta name="description" content="रविवार, २७ डिसेंबर २०२६ | वत्सगुल्म ॲग्रीकॉस युनियन, वाशिम आयोजित ॲग्रीकॉस दिन 2026 ऑनलाइन नोंदणी, सदस्य डिरेक्टरी व डिजिटल QR एंट्री पास.">
-  <meta property="og:title" content="🌾 ॲग्रीकॉस दिन 2026 वाशिम - ऑनलाइन नोंदणी व सदस्य डिरेक्टरी">
-  <meta property="og:description" content="२७ डिसेंबर २०२६ • वत्सगुल्म ॲग्रीकॉस युनियन, वाशिम. सदस्य डिरेक्टरी पहा, नोंदणी करा आणि डिजिटल QR एंट्री पास मिळवा!">
-  <meta property="og:type" content="website">
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
   <style>
-    :root {
-      --primary: #14532d;
-      --primary-light: #166534;
-      --gold: #d97706;
-      --bg: #f0fdf4;
-      --card: #ffffff;
-      --text: #1f2937;
-      --border: #d1d5db;
-    }
-    * { box-sizing: border-box; font-family: 'Noto Sans Devanagari', sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 36px; }
+    :root { --primary:#14532d; --gold:#d97706; --bg:#f0fdf4; --card:#fff; --text:#1f2937; --border:#d1d5db; }
+    * { box-sizing:border-box; font-family:'Noto Sans Devanagari',sans-serif; }
+    body { margin:0; background:var(--bg); color:var(--text); padding-bottom:36px; }
 
-    header {
-      background: linear-gradient(135deg, #064e3b, #166534);
-      color: #fff; text-align: center; padding: 16px 14px 12px;
-      border-bottom: 4px solid #f59e0b;
-    }
-    header h1 { margin: 0; font-size: 1.32rem; color: #fde68a; }
-    header p { margin: 5px 0 0; font-size: 0.88rem; opacity: 0.95; }
-    .header-credit {
-      margin-top: 6px; font-size: 0.68rem; color: #a7f3d0;
-      opacity: 0.9; letter-spacing: 0.3px;
-    }
+    header { background:linear-gradient(135deg,#064e3b,#166534); color:#fff; text-align:center; padding:16px 14px 12px; border-bottom:4px solid #f59e0b; }
+    header h1 { margin:0; font-size:1.32rem; color:#fde68a; }
+    header p { margin:5px 0 0; font-size:0.88rem; }
+    .header-credit { margin-top:6px; font-size:0.68rem; color:#a7f3d0; }
 
-    main.container { max-width: 780px; margin: 16px auto; padding: 0 12px; }
+    main.container { max-width:780px; margin:16px auto; padding:0 12px; }
+    .stats-bar { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:14px; }
+    .stat-card { background:#fff; border-radius:10px; padding:10px 6px; text-align:center; box-shadow:0 2px 8px rgba(0,0,0,0.06); border-top:3px solid var(--primary); }
+    .stat-card.gold { border-top-color:#d97706; }
+    .stat-card.blue { border-top-color:#1d4ed8; }
+    .stat-num { font-size:1.35rem; font-weight:800; color:var(--primary); }
+    .stat-card.gold .stat-num { color:#b45309; }
+    .stat-card.blue .stat-num { color:#1d4ed8; }
+    .stat-label { font-size:0.72rem; font-weight:700; color:#374151; margin-top:3px; }
 
-    /* ===== 3 LIVE STATS TABS IN ONE ROW ===== */
-    .stats-bar {
-      display: grid; grid-template-columns: repeat(3, 1fr);
-      gap: 8px; margin-bottom: 14px;
-    }
-    .stat-card {
-      background: #fff; border-radius: 10px; padding: 10px 6px;
-      text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-      border-top: 3px solid var(--primary);
-    }
-    .stat-card.gold { border-top-color: #d97706; }
-    .stat-card.blue { border-top-color: #1d4ed8; }
-    .stat-num { font-size: 1.35rem; font-weight: 800; color: var(--primary); line-height: 1.2; }
-    .stat-card.gold .stat-num { color: #b45309; }
-    .stat-card.blue .stat-num { color: #1d4ed8; }
-    .stat-label { font-size: 0.72rem; font-weight: 700; color: #374151; margin-top: 3px; line-height: 1.25; }
+    .tabs { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:16px; }
+    .tab-btn { padding:11px 6px; border:2px solid var(--primary); background:#fff; color:var(--primary); font-weight:700; border-radius:10px; cursor:pointer; font-size:0.84rem; }
+    .tab-btn.active { background:var(--primary); color:#fff; }
 
-    /* ===== COLLAPSIBLE REGISTRATION BANNER ===== */
-    .reg-accordion-btn {
-      width: 100%; display: flex; align-items: center; justify-content: space-between;
-      padding: 13px 16px; margin-bottom: 12px;
-      background: linear-gradient(135deg, #15803d, #14532d);
-      color: #fff; border: 2px solid #f59e0b; border-radius: 12px;
-      font-size: 0.96rem; font-weight: 700; cursor: pointer;
-      box-shadow: 0 4px 12px rgba(20, 83, 45, 0.18);
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
-    }
-    .reg-accordion-btn:hover { box-shadow: 0 6px 16px rgba(20, 83, 45, 0.25); }
-    .reg-accordion-btn .acc-left { display: flex; align-items: center; gap: 8px; text-align: left; }
-    .reg-accordion-btn .acc-badge {
-      background: #fef3c7; color: #78350f; font-size: 0.72rem; font-weight: 800;
-      padding: 3px 9px; border-radius: 20px; white-space: nowrap;
-    }
+    .reg-accordion-btn { width:100%; display:flex; align-items:center; justify-content:space-between; padding:13px 16px; margin-bottom:12px; background:linear-gradient(135deg,#15803d,#14532d); color:#fff; border:2px solid #f59e0b; border-radius:12px; font-size:0.96rem; font-weight:700; cursor:pointer; }
+    .acc-badge { background:#fef3c7; color:#78350f; font-size:0.72rem; font-weight:800; padding:3px 9px; border-radius:20px; }
 
-    /* ===== MAIN NAVIGATION TABS ===== */
-    .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px; }
-    @media (max-width: 480px) { .tabs { gap: 6px; } }
-    .tab-btn {
-      padding: 11px 6px; border: 2px solid var(--primary);
-      background: #fff; color: var(--primary); font-weight: 700;
-      border-radius: 10px; cursor: pointer; font-size: 0.84rem;
-      line-height: 1.25; transition: all 0.15s ease;
-    }
-    .tab-btn.active { background: var(--primary); color: #fff; box-shadow: 0 3px 10px rgba(20,83,45,0.22); }
+    .card { background:var(--card); border-radius:14px; padding:18px; box-shadow:0 4px 14px rgba(0,0,0,0.07); margin-bottom:18px; }
+    .section-title { font-size:1.05rem; font-weight:700; color:var(--primary); border-left:4px solid var(--gold); padding-left:10px; margin:20px 0 10px; }
+    .section-title:first-child { margin-top:0; }
+    .section-sub { font-size:0.82rem; color:#4b5563; margin:-6px 0 12px 14px; }
+    .form-group { margin-bottom:13px; }
+    label { display:block; font-size:0.88rem; font-weight:600; margin-bottom:5px; }
+    .req { color:#dc2626; }
+    input[type="text"], input[type="tel"], input[type="email"], input[type="password"], select, textarea { width:100%; padding:10px 12px; border:1.5px solid var(--border); border-radius:8px; font-size:0.94rem; background:#fff; }
+    input:disabled { background:#e5e7eb; }
+    .row { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    @media (max-width:500px) { .row { grid-template-columns:1fr; } }
 
-    .card {
-      background: var(--card); border-radius: 14px; padding: 18px;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.07); margin-bottom: 18px;
-    }
-    .section-title {
-      font-size: 1.05rem; font-weight: 700; color: var(--primary);
-      border-left: 4px solid var(--gold); padding-left: 10px;
-      margin: 20px 0 10px;
-    }
-    .section-title:first-child { margin-top: 0; }
-    .section-sub { font-size: 0.82rem; color: #4b5563; margin: -6px 0 12px 14px; }
+    .checkbox-inline { display:flex; align-items:center; gap:8px; font-size:0.84rem; margin-top:6px; cursor:pointer; }
+    .checkbox-inline input { width:17px; height:17px; accent-color:var(--primary); }
+    .photo-box { display:flex; align-items:center; gap:14px; flex-wrap:wrap; background:#f9fafb; padding:12px; border-radius:10px; border:1.5px dashed #9ca3af; }
+    .photo-preview { width:82px; height:82px; border-radius:50%; object-fit:cover; border:3px solid var(--primary); background:#e5e7eb; }
+    .photo-actions { display:flex; gap:8px; flex-wrap:wrap; flex:1; }
+    .btn-photo { flex:1; min-width:120px; padding:9px 10px; border-radius:8px; border:1.5px solid var(--primary); background:#ecfdf5; color:var(--primary); font-weight:700; font-size:0.82rem; cursor:pointer; text-align:center; }
+    .btn-photo.cam { background:#fef3c7; border-color:#d97706; color:#92400e; }
 
-    .form-group { margin-bottom: 13px; }
-    label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 5px; }
-    .req { color: #dc2626; }
-    input[type="text"], input[type="tel"], input[type="email"], input[type="number"], select, textarea {
-      width: 100%; padding: 10px 12px; border: 1.5px solid var(--border);
-      border-radius: 8px; font-size: 0.94rem; background: #fff;
-    }
-    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary); }
-    input:disabled { background: #e5e7eb; color: #6b7280; }
+    .privacy-box { background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:10px; padding:10px; margin-bottom:14px; }
+    .radio-option { display:flex; align-items:flex-start; gap:9px; padding:8px; border-radius:8px; cursor:pointer; font-size:0.84rem; }
+    .radio-option input { margin-top:3px; width:17px; height:17px; accent-color:var(--primary); flex-shrink:0; }
 
-    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    @media (max-width: 500px) { .row { grid-template-columns: 1fr; } }
+    .skills-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:8px; background:#f9fafb; padding:10px; border-radius:8px; border:1px solid #e5e7eb; }
+    @media (max-width:460px) { .skills-grid { grid-template-columns:1fr; } }
+    .skill-item { display:flex; align-items:center; gap:6px; font-size:0.84rem; cursor:pointer; }
+    .custom-skill-row { display:flex; gap:8px; margin-top:8px; }
+    .btn-add-tag { padding:0 14px; background:var(--primary); color:#fff; border:none; border-radius:8px; font-weight:700; cursor:pointer; }
+    .tag-list { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+    .tag-chip { background:#dcfce7; color:#14532d; border:1px solid #86efac; padding:4px 10px; border-radius:20px; font-size:0.8rem; font-weight:600; display:inline-flex; align-items:center; gap:6px; }
+    .tag-chip button { background:none; border:none; color:#dc2626; font-weight:800; cursor:pointer; }
+    .note-box { background:#fef3c7; border:1px solid #f59e0b; color:#92400e; padding:8px 10px; border-radius:8px; font-size:0.82rem; margin-top:6px; }
 
-    .checkbox-inline {
-      display: flex; align-items: center; gap: 8px; font-size: 0.84rem;
-      margin-top: 6px; cursor: pointer; font-weight: 500; color: #374151;
-    }
-    .checkbox-inline input { width: 17px; height: 17px; accent-color: var(--primary); }
+    .btn-submit { width:100%; padding:14px; background:linear-gradient(135deg,#15803d,#14532d); color:#fff; border:none; border-radius:10px; font-size:1.02rem; font-weight:700; cursor:pointer; margin-top:10px; }
+    .btn-wa { display:block; width:100%; padding:12px; background:#16a34a; color:#fff; border:none; border-radius:10px; font-size:0.95rem; font-weight:700; text-align:center; margin-top:10px; cursor:pointer; }
+    .btn-wa-share { display:block; width:100%; padding:11px; background:#0d9488; color:#fff; border:none; border-radius:10px; font-size:0.92rem; font-weight:700; text-align:center; margin-top:8px; cursor:pointer; }
+    .btn-map { display:block; width:100%; padding:12px; background:#1d4ed8; color:#fff; text-decoration:none; border-radius:10px; font-size:0.94rem; font-weight:700; text-align:center; margin-top:10px; }
+    .btn-backup-dl { display:inline-block; padding:8px 12px; background:#f3f4f6; color:#374151; border:1px solid #d1d5db; border-radius:8px; font-size:0.8rem; font-weight:600; cursor:pointer; margin-top:8px; }
+    .hidden { display:none !important; }
 
-    .photo-box {
-      display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
-      background: #f9fafb; padding: 12px; border-radius: 10px; border: 1.5px dashed #9ca3af;
-    }
-    .photo-preview {
-      width: 82px; height: 82px; border-radius: 50%; object-fit: cover;
-      border: 3px solid var(--primary); background: #e5e7eb; flex-shrink: 0;
-    }
-    .photo-actions { display: flex; gap: 8px; flex-wrap: wrap; flex: 1; }
-    .btn-photo {
-      flex: 1; min-width: 120px; padding: 9px 10px; border-radius: 8px;
-      border: 1.5px solid var(--primary); background: #ecfdf5; color: var(--primary);
-      font-weight: 700; font-size: 0.82rem; cursor: pointer; text-align: center;
-    }
-    .btn-photo.cam { background: #fef3c7; border-color: #d97706; color: #92400e; }
+    /* ===== DIRECTORY ===== */
+    .dir-toolbar { background:#fff; border-radius:14px; padding:14px; box-shadow:0 3px 12px rgba(0,0,0,0.06); margin-bottom:14px; border-top:3px solid var(--gold); }
+    .dir-search-row { display:flex; gap:8px; margin-bottom:10px; }
+    .dir-search-input { flex:1; padding:10px 12px; border:1.5px solid #cbd5e1; border-radius:9px; font-size:0.9rem; }
+    .btn-refresh-dir { padding:0 12px; border-radius:9px; border:1.5px solid var(--primary); background:#ecfdf5; color:var(--primary); font-weight:700; font-size:0.84rem; cursor:pointer; white-space:nowrap; }
+    .sector-pills { display:flex; gap:6px; overflow-x:auto; padding-bottom:4px; }
+    .sector-pill { padding:6px 12px; border-radius:20px; border:1.5px solid #cbd5e1; background:#f8fafc; color:#334155; font-size:0.78rem; font-weight:700; cursor:pointer; white-space:nowrap; }
+    .sector-pill.active { background:var(--primary); color:#fff; border-color:var(--primary); }
+    .dir-status-box { text-align:center; padding:30px 16px; background:#fff; border-radius:14px; color:#4b5563; font-weight:600; }
 
-    .privacy-box { background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 10px; margin-bottom: 14px; }
-    .radio-option {
-      display: flex; align-items: flex-start; gap: 9px; padding: 8px;
-      border-radius: 8px; cursor: pointer; font-size: 0.84rem; line-height: 1.4; font-weight: 500;
-    }
-    .radio-option:hover { background: #ecfdf5; }
-    .radio-option input { margin-top: 3px; width: 17px; height: 17px; accent-color: var(--primary); flex-shrink: 0; }
+    .sector-header { display:flex; align-items:center; justify-content:space-between; gap:8px; background:linear-gradient(135deg,#064e3b,#14532d); color:#fde68a; padding:10px 14px; border-radius:11px; margin-bottom:12px; border-left:5px solid #f59e0b; }
+    .sector-header h3 { margin:0; font-size:0.94rem; font-weight:800; }
+    .sector-count { background:#f59e0b; color:#052e16; font-size:0.75rem; font-weight:800; padding:3px 10px; border-radius:20px; }
 
-    .skills-grid {
-      display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px;
-      background: #f9fafb; padding: 10px; border-radius: 8px; border: 1px solid #e5e7eb;
-    }
-    @media (max-width: 460px) { .skills-grid { grid-template-columns: 1fr; } }
-    .skill-item { display: flex; align-items: center; gap: 6px; font-size: 0.84rem; cursor: pointer; }
-    .custom-skill-row { display: flex; gap: 8px; margin-top: 8px; }
-    .btn-add-tag {
-      padding: 0 14px; background: var(--primary); color: #fff; border: none;
-      border-radius: 8px; font-weight: 700; cursor: pointer; white-space: nowrap;
-    }
-    .tag-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-    .tag-chip {
-      background: #dcfce7; color: #14532d; border: 1px solid #86efac;
-      padding: 4px 10px; border-radius: 20px; font-size: 0.8rem; font-weight: 600;
-      display: inline-flex; align-items: center; gap: 6px;
-    }
-    .tag-chip button {
-      background: none; border: none; color: #dc2626; font-weight: 800;
-      cursor: pointer; padding: 0; font-size: 0.9rem;
-    }
+    .members-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; }
+    @media (max-width:620px) { .members-grid { grid-template-columns:1fr; } }
+    .member-card { border-radius:14px; padding:14px; display:flex; flex-direction:column; justify-content:space-between; box-shadow:0 4px 12px rgba(0,0,0,0.06); }
+    .member-card.card-alt-green { background:linear-gradient(160deg,#fff 0%,#ecfdf5 100%); border:1.5px solid #86efac; border-top:4px solid #15803d; }
+    .member-card.card-alt-gold { background:linear-gradient(160deg,#fff 0%,#fffbeb 100%); border:1.5px solid #fcd34d; border-top:4px solid #d97706; }
+    .mc-top { display:flex; gap:12px; align-items:flex-start; }
+    .mc-photo { width:68px; height:68px; border-radius:50%; object-fit:cover; flex-shrink:0; background:#e2e8f0; }
+    .card-alt-green .mc-photo { border:3px solid #15803d; }
+    .card-alt-gold .mc-photo { border:3px solid #d97706; }
+    .mc-name { margin:0 0 4px; font-size:0.98rem; font-weight:800; color:#111827; }
+    .mc-badges { display:flex; flex-wrap:wrap; gap:5px; }
+    .mc-badge-id { font-size:0.7rem; font-weight:800; padding:2px 8px; border-radius:6px; background:#dcfce7; color:#14532d; }
+    .mc-badge-year { font-size:0.7rem; font-weight:700; padding:2px 8px; border-radius:6px; background:#e0f2fe; color:#075985; }
+    .mc-details { margin:10px 0; padding-top:8px; border-top:1px dashed rgba(0,0,0,0.12); font-size:0.81rem; }
+    .mc-detail-row { display:flex; gap:6px; margin-bottom:4px; }
+    .mc-contact-box { margin:0 0 10px; padding:8px 10px; border-radius:10px; background:rgba(255,255,255,0.85); border:1px solid rgba(0,0,0,0.08); }
+    .mc-phone-line { display:flex; align-items:center; justify-content:space-between; font-size:0.83rem; font-weight:800; }
+    .mc-phone-hidden { color:#6b7280; letter-spacing:1.2px; }
+    .mc-hide-badge { font-size:0.68rem; padding:2px 7px; border-radius:12px; background:#f3f4f6; color:#4b5563; }
+    .mc-contact-actions { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-top:7px; }
+    .mc-act-btn { padding:6px 4px; border-radius:7px; font-size:0.74rem; font-weight:700; text-decoration:none; color:#fff; text-align:center; }
+    .mc-act-btn.call { background:#0f766e; }
+    .mc-act-btn.sms { background:#1d4ed8; }
+    .mc-act-btn.wa { background:#16a34a; }
+    .mc-tabs { display:grid; grid-template-columns:1fr 1fr; gap:7px; }
+    .mc-tab-btn { padding:8px 6px; border-radius:8px; font-size:0.78rem; font-weight:700; cursor:pointer; border:none; color:#fff; }
+    .mc-tab-btn.skill-btn { background:#14532d; }
+    .mc-tab-btn.ach-btn { background:#b45309; }
+    .mc-tab-btn.is-empty { background:#f3f4f6; color:#6b7280; }
 
-    .note-box {
-      background: #fef3c7; border: 1px solid #f59e0b; color: #92400e;
-      padding: 8px 10px; border-radius: 8px; font-size: 0.82rem; margin-top: 6px;
-    }
+    /* ===== TEASER ===== */
+    .teaser-card { background:radial-gradient(circle at top,#166534 0%,#064e3b 65%,#052e16 100%); color:#fff; border-radius:18px; padding:24px 16px; text-align:center; border:3px solid #f59e0b; margin-bottom:18px; }
+    .teaser-ribbon { display:inline-block; background:linear-gradient(135deg,#fbbf24,#f59e0b); color:#052e16; font-weight:800; font-size:0.78rem; padding:5px 15px; border-radius:24px; }
+    .teaser-visual-row { display:flex; align-items:center; justify-content:center; gap:14px; margin:16px 0 12px; }
+    .teaser-side-img { width:74px; height:92px; object-fit:contain; }
+    .teaser-crest { width:96px; height:96px; border-radius:50%; background:radial-gradient(circle,#fef3c7,#f59e0b); border:4px solid #fde68a; display:flex; align-items:center; justify-content:center; font-size:2.6rem; }
+    .teaser-title { margin:6px 0 4px; font-size:1.32rem; font-weight:800; color:#fde68a; }
+    .teaser-subtitle { margin:0 0 14px; font-size:0.92rem; color:#dcfce7; line-height:1.5; }
+    .teaser-count-pill { display:inline-block; background:rgba(255,255,255,0.14); border:1.5px solid rgba(253,230,138,0.55); border-radius:12px; padding:8px 16px; font-size:0.9rem; font-weight:700; color:#fef3c7; margin-bottom:14px; }
+    .teaser-timer-box { background:rgba(0,0,0,0.28); border:1px dashed rgba(253,230,138,0.5); border-radius:12px; padding:11px 12px; margin-bottom:16px; font-size:0.86rem; color:#fde68a; font-weight:700; }
+    .teaser-actions { display:grid; grid-template-columns:1fr; gap:10px; max-width:520px; margin:0 auto; }
+    @media (min-width:560px) { .teaser-actions { grid-template-columns:1fr 1fr; } }
+    .btn-teaser-refresh { padding:13px 16px; border-radius:11px; border:none; background:linear-gradient(135deg,#fbbf24,#d97706); color:#052e16; font-size:0.94rem; font-weight:800; cursor:pointer; }
+    .btn-teaser-reg { padding:11px 16px; border-radius:11px; border:1.5px solid #a7f3d0; background:rgba(255,255,255,0.1); color:#fff; font-size:0.9rem; font-weight:700; cursor:pointer; }
+    .teaser-note { margin-top:12px; font-size:0.78rem; color:#a7f3d0; min-height:18px; }
 
-    .btn-submit {
-      width: 100%; padding: 14px; background: linear-gradient(135deg, #15803d, #14532d);
-      color: #fff; border: none; border-radius: 10px; font-size: 1.02rem;
-      font-weight: 700; cursor: pointer; margin-top: 10px;
-    }
-    .btn-submit:disabled, .btn-wa:disabled, .btn-wa-share:disabled { opacity: 0.6; cursor: not-allowed; }
-    .btn-wa {
-      display: block; width: 100%; padding: 12px; background: #16a34a; color: #fff;
-      border: none; text-decoration: none; border-radius: 10px; font-size: 0.95rem;
-      font-weight: 700; text-align: center; margin-top: 10px; cursor: pointer;
-      box-shadow: 0 3px 8px rgba(22,163,74,0.28);
-    }
-    .btn-wa-share {
-      display: block; width: 100%; padding: 11px; background: #0d9488; color: #fff;
-      border: none; border-radius: 10px; font-size: 0.92rem; font-weight: 700;
-      text-align: center; margin-top: 8px; cursor: pointer;
-    }
-    .btn-map {
-      display: block; width: 100%; padding: 12px; background: #1d4ed8; color: #fff;
-      text-decoration: none; border-radius: 10px; font-size: 0.94rem; font-weight: 700;
-      text-align: center; margin-top: 10px; box-shadow: 0 3px 8px rgba(29,78,216,0.25);
-    }
-    .btn-backup-dl {
-      display: inline-block; padding: 8px 12px; background: #f3f4f6; color: #374151;
-      border: 1px solid #d1d5db; border-radius: 8px; font-size: 0.8rem; font-weight: 600;
-      cursor: pointer; margin-top: 8px;
-    }
-    .hidden { display: none !important; }
+    /* ===== PASS & POSTER ===== */
+    .pass-wrapper { background:linear-gradient(160deg,#064e3b 0%,#14532d 60%,#166534 100%); color:#fff; border-radius:18px; overflow:hidden; border:3px solid #f59e0b; max-width:400px; margin:0 auto; }
+    .pass-header { background:rgba(0,0,0,0.25); padding:12px 10px; text-align:center; border-bottom:2px dashed rgba(253,230,138,0.5); }
+    .pass-header .tag { display:inline-block; background:#f59e0b; color:#064e3b; font-weight:800; font-size:0.7rem; padding:3px 10px; border-radius:20px; }
+    .pass-header h2 { margin:2px 0; font-size:1.15rem; color:#fde68a; }
+    .pass-visual-row { display:flex; align-items:center; justify-content:space-between; padding:14px 12px 6px; gap:6px; }
+    .side-graphic { width:78px; height:96px; object-fit:contain; }
+    .pass-photo { width:96px; height:96px; border-radius:50%; object-fit:cover; border:4px solid #fbbf24; background:#fff; }
+    .pass-body { padding:4px 14px 14px; text-align:center; }
+    .pass-name { font-size:1.2rem; font-weight:800; margin:4px 0 0; }
+    .pass-meta { font-size:0.84rem; color:#d1fae5; margin:4px 0 8px; }
+    .pass-id-badge { display:inline-block; background:#fef3c7; color:#78350f; font-weight:800; padding:4px 14px; border-radius:8px; font-size:0.92rem; margin-bottom:10px; }
+    .pass-qr-box { background:#fff; padding:10px; border-radius:12px; display:inline-block; }
+    .pass-footer { background:#f59e0b; color:#064e3b; text-align:center; padding:7px; font-weight:800; font-size:0.82rem; }
+    .pass-map-strip { background:#1d4ed8; color:#fff; text-align:center; padding:8px; font-weight:700; font-size:0.78rem; }
+    .pass-credit { background:#052e16; color:#a7f3d0; text-align:center; padding:4px; font-size:0.65rem; }
 
-    /* ===== MEMBER DIRECTORY SECTION ===== */
-    .dir-toolbar {
-      background: #fff; border-radius: 14px; padding: 14px;
-      box-shadow: 0 3px 12px rgba(0,0,0,0.06); margin-bottom: 14px;
-      border-top: 3px solid var(--gold);
-    }
-    .dir-search-row { display: flex; gap: 8px; margin-bottom: 10px; }
-    .dir-search-input {
-      flex: 1; padding: 10px 12px; border: 1.5px solid #cbd5e1;
-      border-radius: 9px; font-size: 0.9rem; background: #f8fafc;
-    }
-    .dir-search-input:focus { outline: none; border-color: var(--primary); background: #fff; }
-    .btn-refresh-dir {
-      padding: 0 12px; border-radius: 9px; border: 1.5px solid var(--primary);
-      background: #ecfdf5; color: var(--primary); font-weight: 700;
-      font-size: 0.84rem; cursor: pointer; white-space: nowrap;
-    }
-    .sector-pills {
-      display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px;
-      scrollbar-width: thin;
-    }
-    .sector-pill {
-      padding: 6px 12px; border-radius: 20px; border: 1.5px solid #cbd5e1;
-      background: #f8fafc; color: #334155; font-size: 0.78rem; font-weight: 700;
-      cursor: pointer; white-space: nowrap; transition: all 0.15s ease;
-    }
-    .sector-pill.active {
-      background: var(--primary); color: #fff; border-color: var(--primary);
-    }
-    .dir-status-box {
-      text-align: center; padding: 30px 16px; background: #fff;
-      border-radius: 14px; color: #4b5563; font-weight: 600;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-    }
+    .poster-wrapper { width:380px; max-width:100%; margin:0 auto; background:radial-gradient(circle at top,#166534,#052e16); border:5px solid #f59e0b; border-radius:16px; padding:16px 12px; text-align:center; color:#fff; }
+    .poster-top-badge { background:#f59e0b; color:#052e16; font-weight:800; display:inline-block; padding:4px 14px; border-radius:20px; font-size:0.76rem; }
+    .poster-title { color:#fde68a; font-size:1.18rem; font-weight:800; margin:8px 0 2px; }
+    .poster-sub { font-size:0.8rem; color:#dcfce7; margin:0 0 10px; }
+    .poster-visual-row { display:flex; align-items:center; justify-content:space-between; gap:6px; margin:6px 0; }
+    .poster-side-img { width:82px; height:105px; object-fit:contain; }
+    .poster-photo { width:112px; height:112px; border-radius:50%; object-fit:cover; border:4px solid #fbbf24; }
+    .poster-quote { background:rgba(255,255,255,0.12); border-radius:10px; padding:9px; margin:10px 0 8px; font-size:0.88rem; color:#fef3c7; }
+    .poster-name { font-size:1.12rem; font-weight:800; margin:4px 0 2px; }
+    .poster-taluka { font-size:0.8rem; color:#a7f3d0; margin:0 0 10px; }
+    .poster-bottom { border-top:1px solid rgba(255,255,255,0.25); padding-top:8px; font-size:0.78rem; color:#fde68a; font-weight:700; }
 
-    .sector-group { margin-bottom: 22px; }
-    .sector-header {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 8px;
-      background: linear-gradient(135deg, #064e3b, #14532d);
-      color: #fde68a; padding: 10px 14px; border-radius: 11px;
-      margin-bottom: 12px; border-left: 5px solid #f59e0b;
-      box-shadow: 0 3px 8px rgba(6,78,59,0.16);
-    }
-    .sector-header h3 { margin: 0; font-size: 0.94rem; font-weight: 800; line-height: 1.3; }
-    .sector-count {
-      background: #f59e0b; color: #052e16; font-size: 0.75rem; font-weight: 800;
-      padding: 3px 10px; border-radius: 20px; white-space: nowrap; flex-shrink: 0;
-    }
+    /* ===== MODALS & STAGE & REMOTE ===== */
+    .modal-overlay { position:fixed; inset:0; background:rgba(0,0,0,0.65); display:flex; align-items:center; justify-content:center; padding:16px; z-index:9999; }
+    .modal-box { background:#fff; border-radius:18px; max-width:420px; width:100%; padding:20px 16px; text-align:center; border-top:6px solid #15803d; }
+    .detail-modal-box { background:#fff; border-radius:18px; max-width:460px; width:100%; overflow:hidden; border-top:6px solid #14532d; max-height:88vh; display:flex; flex-direction:column; }
+    .dm-header { background:linear-gradient(135deg,#064e3b,#166534); color:#fff; padding:14px 16px; display:flex; align-items:center; gap:12px; }
+    .dm-photo { width:54px; height:54px; border-radius:50%; object-fit:cover; border:3px solid #fbbf24; background:#fff; }
+    .dm-name { margin:0; font-size:1rem; font-weight:800; color:#fde68a; }
+    .dm-sub { margin:2px 0 0; font-size:0.78rem; color:#d1fae5; }
+    .dm-switch-tabs { display:grid; grid-template-columns:1fr 1fr; background:#f1f5f9; padding:6px; gap:6px; }
+    .dm-switch-btn { padding:8px; border:none; border-radius:8px; font-size:0.84rem; font-weight:700; cursor:pointer; background:transparent; color:#475569; }
+    .dm-switch-btn.active { background:#14532d; color:#fff; }
+    .dm-switch-btn.active.ach { background:#b45309; color:#fff; }
+    .dm-body { padding:16px; overflow-y:auto; flex:1; min-height:120px; font-size:0.9rem; line-height:1.6; }
+    .dm-skill-chips { display:flex; flex-wrap:wrap; gap:7px; }
+    .dm-skill-chip { background:#dcfce7; color:#14532d; border:1px solid #86efac; padding:5px 11px; border-radius:20px; font-size:0.82rem; font-weight:700; }
+    .dm-ach-text { background:#fffbeb; border:1px solid #fde68a; border-left:4px solid #d97706; padding:12px; border-radius:10px; white-space:pre-wrap; }
+    .dm-footer { padding:12px 16px; background:#f8fafc; border-top:1px solid #e2e8f0; }
+    .btn-back-modal { width:100%; padding:11px; background:#1f2937; color:#fff; border:none; border-radius:10px; font-size:0.94rem; font-weight:700; cursor:pointer; }
 
-    .members-grid {
-      display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;
-    }
-    @media (max-width: 620px) { .members-grid { grid-template-columns: 1fr; } }
+    #confettiCanvas { position:fixed; inset:0; width:100vw; height:100vh; pointer-events:none; z-index:20050; }
+    .stage-overlay { position:fixed; inset:0; z-index:15000; overflow-y:auto; display:flex; align-items:center; justify-content:center; padding:64px 16px 24px; }
+    .stage-curtain { position:fixed; top:0; bottom:0; width:51%; background:repeating-linear-gradient(90deg,#052e16 0px,#064e3b 24px,#14532d 48px,#064e3b 72px); transition:transform 2.2s cubic-bezier(0.77,0,0.175,1); z-index:1; }
+    .stage-curtain.left { left:0; border-right:6px solid #f59e0b; }
+    .stage-curtain.right { right:0; border-left:6px solid #f59e0b; }
+    .stage-overlay.curtains-open .stage-curtain.left { transform:translateX(-105%); }
+    .stage-overlay.curtains-open .stage-curtain.right { transform:translateX(105%); }
+    .stage-topbar { position:fixed; top:14px; left:16px; right:16px; z-index:5; display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+    .stage-mini-btn { background:rgba(0,0,0,0.5); color:#fde68a; border:1.5px solid rgba(251,191,36,0.65); border-radius:24px; padding:7px 14px; font-size:0.8rem; font-weight:700; cursor:pointer; }
+    .stage-mini-btn.sound-on { background:#15803d; color:#fff; }
+    .stage-center { position:relative; z-index:3; width:92%; max-width:860px; text-align:center; color:#fff; padding:24px; background:rgba(5,46,22,0.84); border:3px solid #f59e0b; border-radius:24px; transition:opacity 0.6s ease; }
+    .stage-overlay.curtains-open .stage-center { opacity:0; pointer-events:none; }
+    .stage-hero-row { display:flex; align-items:center; justify-content:space-between; gap:14px; margin:12px 0; }
+    .stage-portrait { width:104px; height:124px; object-fit:contain; }
+    .stage-main-h1 { margin:0; font-size:clamp(1.6rem,3.8vw,2.7rem); color:#fde68a; font-weight:800; }
+    .btn-stage-launch { padding:16px 32px; border-radius:50px; border:3px solid #fef3c7; background:linear-gradient(135deg,#fde047,#f59e0b,#d97706); color:#052e16; font-size:1.2rem; font-weight:800; cursor:pointer; }
+    .stage-countdown-num { font-size:clamp(5rem,15vw,9.5rem); font-weight:800; color:#fde047; line-height:1; }
+    .stage-qr-dock { position:fixed; right:16px; bottom:14px; z-index:5; background:#fff; color:#052e16; padding:8px 10px; border-radius:14px; border:3px solid #f59e0b; text-align:center; }
+    @media (max-width:980px) { .stage-qr-dock { display:none; } }
 
-    /* ===== PROFESSIONAL ALTERNATING MEMBER CARDS ===== */
-    .member-card {
-      border-radius: 14px; padding: 14px; display: flex; flex-direction: column;
-      justify-content: space-between; transition: transform 0.15s ease, box-shadow 0.15s ease;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.06); position: relative; overflow: hidden;
-    }
-    .member-card:hover { transform: translateY(-2px); box-shadow: 0 7px 18px rgba(0,0,0,0.1); }
-
-    /* Alternate Theme 1: Fresh Royal Emerald */
-    .member-card.card-alt-green {
-      background: linear-gradient(160deg, #ffffff 0%, #ecfdf5 100%);
-      border: 1.5px solid #86efac; border-top: 4px solid #15803d;
-    }
-    /* Alternate Theme 2: Warm Heritage Amber / Ivory */
-    .member-card.card-alt-gold {
-      background: linear-gradient(160deg, #ffffff 0%, #fffbeb 100%);
-      border: 1.5px solid #fcd34d; border-top: 4px solid #d97706;
-    }
-
-    .mc-top { display: flex; gap: 12px; align-items: flex-start; }
-    .mc-photo {
-      width: 68px; height: 68px; border-radius: 50%; object-fit: cover;
-      flex-shrink: 0; background: #e2e8f0; box-shadow: 0 2px 6px rgba(0,0,0,0.12);
-    }
-    .card-alt-green .mc-photo { border: 3px solid #15803d; }
-    .card-alt-gold .mc-photo { border: 3px solid #d97706; }
-
-    .mc-head-info { flex: 1; min-width: 0; }
-    .mc-name {
-      margin: 0 0 4px; font-size: 0.98rem; font-weight: 800;
-      color: #111827; line-height: 1.3; word-break: break-word;
-    }
-    .mc-badges { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 4px; }
-    .mc-badge-id {
-      font-size: 0.7rem; font-weight: 800; padding: 2px 8px; border-radius: 6px;
-      letter-spacing: 0.3px;
-    }
-    .card-alt-green .mc-badge-id { background: #dcfce7; color: #14532d; border: 1px solid #86efac; }
-    .card-alt-gold .mc-badge-id { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
-
-    .mc-badge-year {
-      font-size: 0.7rem; font-weight: 700; padding: 2px 8px; border-radius: 6px;
-      background: #e0f2fe; color: #075985; border: 1px solid #bae6fd;
-    }
-
-    .mc-details {
-      margin: 10px 0 10px; padding-top: 8px;
-      border-top: 1px dashed rgba(0,0,0,0.12);
-      font-size: 0.81rem; line-height: 1.48; color: #374151;
-    }
-    .mc-detail-row { display: flex; gap: 6px; margin-bottom: 4px; align-items: flex-start; }
-    .mc-detail-row:last-child { margin-bottom: 0; }
-    .mc-icon { flex-shrink: 0; font-size: 0.85rem; }
-    .mc-detail-text { flex: 1; min-width: 0; word-break: break-word; }
-    .mc-occ-pill {
-      display: inline-block; font-weight: 700; color: #064e3b;
-    }
-
-    /* ===== CONTACT STRIP (CALL / SMS / WHATSAPP OR XXX) ===== */
-    .mc-contact-box {
-      margin: 0 0 10px; padding: 8px 10px; border-radius: 10px;
-      background: rgba(255, 255, 255, 0.82);
-      border: 1px solid rgba(0, 0, 0, 0.08);
-    }
-    .mc-phone-line {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 6px; font-size: 0.83rem; font-weight: 800; color: #111827;
-    }
-    .mc-phone-num { letter-spacing: 0.4px; }
-    .mc-phone-hidden { color: #6b7280; letter-spacing: 1.2px; font-weight: 700; }
-    .mc-hide-badge {
-      font-size: 0.68rem; font-weight: 700; padding: 2px 7px; border-radius: 12px;
-      background: #f3f4f6; color: #4b5563; border: 1px solid #d1d5db;
-    }
-    .mc-contact-actions {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 7px;
-    }
-    .mc-act-btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 3px;
-      padding: 6px 4px; border-radius: 7px; font-size: 0.74rem; font-weight: 700;
-      text-decoration: none; color: #fff; text-align: center;
-      transition: opacity 0.15s ease, transform 0.1s ease;
-    }
-    .mc-act-btn:hover { opacity: 0.92; transform: translateY(-1px); }
-    .mc-act-btn.call { background: #0f766e; }
-    .mc-act-btn.sms { background: #1d4ed8; }
-    .mc-act-btn.wa { background: #16a34a; }
-
-    /* Two Interactive Tabs Inside Each Card */
-    .mc-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: auto; }
-    .mc-tab-btn {
-      padding: 8px 6px; border-radius: 8px; font-size: 0.78rem; font-weight: 700;
-      cursor: pointer; border: 1.5px solid transparent; text-align: center;
-      display: flex; align-items: center; justify-content: center; gap: 4px;
-      transition: all 0.15s ease;
-    }
-    .mc-tab-btn.skill-btn {
-      background: #14532d; color: #fff; border-color: #14532d;
-    }
-    .mc-tab-btn.skill-btn:hover { background: #166534; }
-    .mc-tab-btn.ach-btn {
-      background: #b45309; color: #fff; border-color: #b45309;
-    }
-    .mc-tab-btn.ach-btn:hover { background: #92400e; }
-    .mc-tab-btn.is-empty {
-      background: #f3f4f6; color: #6b7280; border-color: #d1d5db;
-    }
-
-    /* ===== MEMBER DETAIL POPUP MODAL (कौशल्य / उल्लेखनीय कार्य + मागे जा) ===== */
-    .detail-modal-box {
-      background: #fff; border-radius: 18px; max-width: 460px; width: 100%;
-      overflow: hidden; border-top: 6px solid #14532d;
-      box-shadow: 0 18px 40px rgba(0,0,0,0.32); animation: popIn 0.22s ease;
-      text-align: left; max-height: 88vh; display: flex; flex-direction: column;
-    }
-    .dm-header {
-      background: linear-gradient(135deg, #064e3b, #166534);
-      color: #fff; padding: 14px 16px; display: flex; align-items: center; gap: 12px;
-    }
-    .dm-photo {
-      width: 54px; height: 54px; border-radius: 50%; object-fit: cover;
-      border: 3px solid #fbbf24; background: #fff; flex-shrink: 0;
-    }
-    .dm-title-wrap { flex: 1; min-width: 0; }
-    .dm-name { margin: 0; font-size: 1rem; font-weight: 800; color: #fde68a; }
-    .dm-sub { margin: 2px 0 0; font-size: 0.78rem; color: #d1fae5; }
-
-    .dm-switch-tabs {
-      display: grid; grid-template-columns: 1fr 1fr; background: #f1f5f9;
-      padding: 6px; gap: 6px; border-bottom: 1px solid #e2e8f0;
-    }
-    .dm-switch-btn {
-      padding: 8px; border: none; border-radius: 8px; font-size: 0.84rem;
-      font-weight: 700; cursor: pointer; background: transparent; color: #475569;
-    }
-    .dm-switch-btn.active { background: #14532d; color: #fff; }
-    .dm-switch-btn.active.ach { background: #b45309; color: #fff; }
-
-    .dm-body {
-      padding: 16px; overflow-y: auto; flex: 1; min-height: 120px;
-      font-size: 0.9rem; line-height: 1.6; color: #1f2937;
-    }
-    .dm-skill-chips { display: flex; flex-wrap: wrap; gap: 7px; }
-    .dm-skill-chip {
-      background: #dcfce7; color: #14532d; border: 1px solid #86efac;
-      padding: 5px 11px; border-radius: 20px; font-size: 0.82rem; font-weight: 700;
-    }
-    .dm-ach-text {
-      background: #fffbeb; border: 1px solid #fde68a; border-left: 4px solid #d97706;
-      padding: 12px; border-radius: 10px; white-space: pre-wrap; word-break: break-word;
-    }
-    .dm-empty {
-      text-align: center; color: #6b7280; padding: 22px 10px;
-      background: #f9fafb; border-radius: 10px; border: 1px dashed #cbd5e1;
-      font-size: 0.86rem;
-    }
-    .dm-footer {
-      padding: 12px 16px; background: #f8fafc; border-top: 1px solid #e2e8f0;
-    }
-    .btn-back-modal {
-      width: 100%; padding: 11px; background: #1f2937; color: #fff;
-      border: none; border-radius: 10px; font-size: 0.94rem; font-weight: 700;
-      cursor: pointer;
-    }
-    .btn-back-modal:hover { background: #111827; }
-
-    /* ===== MULTIPLEX ENTRY PASS DESIGN ===== */
-    .pass-wrapper {
-      background: linear-gradient(160deg, #064e3b 0%, #14532d 60%, #166534 100%);
-      color: #fff; border-radius: 18px; overflow: hidden;
-      border: 3px solid #f59e0b; max-width: 400px; margin: 0 auto;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
-    }
-    .pass-header {
-      background: rgba(0,0,0,0.25); padding: 12px 10px; text-align: center;
-      border-bottom: 2px dashed rgba(253,230,138,0.5);
-    }
-    .pass-header .tag {
-      display: inline-block; background: #f59e0b; color: #064e3b;
-      font-weight: 800; font-size: 0.7rem; padding: 3px 10px; border-radius: 20px; margin-bottom: 4px;
-    }
-    .pass-header h2 { margin: 2px 0; font-size: 1.15rem; color: #fde68a; }
-    .pass-header p { margin: 0; font-size: 0.78rem; opacity: 0.95; }
-
-    .pass-visual-row {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 14px 12px 6px; gap: 6px;
-    }
-    .side-graphic {
-      width: 78px; height: 96px; object-fit: contain;
-      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.4));
-    }
-    .pass-photo {
-      width: 96px; height: 96px; border-radius: 50%; object-fit: cover;
-      border: 4px solid #fbbf24; background: #fff; flex-shrink: 0;
-    }
-
-    .pass-body { padding: 4px 14px 14px; text-align: center; }
-    .pass-name { font-size: 1.2rem; font-weight: 800; margin: 4px 0 0; color: #fff; }
-    .pass-meta { font-size: 0.84rem; color: #d1fae5; margin: 4px 0 8px; }
-    .pass-id-badge {
-      display: inline-block; background: #fef3c7; color: #78350f;
-      font-weight: 800; padding: 4px 14px; border-radius: 8px;
-      font-size: 0.92rem; letter-spacing: 0.5px; margin-bottom: 10px;
-    }
-    .pass-qr-box { background: #fff; padding: 10px; border-radius: 12px; display: inline-block; line-height: 0; }
-    .pass-footer {
-      background: #f59e0b; color: #064e3b; text-align: center;
-      padding: 7px 6px 4px; font-weight: 800; font-size: 0.82rem;
-    }
-    .pass-map-strip {
-      background: #1d4ed8; color: #ffffff; text-align: center;
-      padding: 8px 6px; font-weight: 700; font-size: 0.78rem;
-      border-top: 1px solid rgba(255,255,255,0.3);
-    }
-    .pass-credit {
-      background: #052e16; color: #a7f3d0; text-align: center;
-      padding: 4px; font-size: 0.65rem; letter-spacing: 0.3px;
-    }
-
-    /* ===== I AM ATTENDING POSTER DESIGN ===== */
-    .poster-wrapper {
-      width: 380px; max-width: 100%; margin: 0 auto;
-      background: radial-gradient(circle at top, #166534, #052e16);
-      border: 5px solid #f59e0b; border-radius: 16px; padding: 16px 12px;
-      text-align: center; color: #fff;
-    }
-    .poster-top-badge {
-      background: #f59e0b; color: #052e16; font-weight: 800;
-      display: inline-block; padding: 4px 14px; border-radius: 20px; font-size: 0.76rem;
-    }
-    .poster-title { color: #fde68a; font-size: 1.18rem; font-weight: 800; margin: 8px 0 2px; }
-    .poster-sub { font-size: 0.8rem; color: #dcfce7; margin: 0 0 10px; }
-    .poster-visual-row {
-      display: flex; align-items: center; justify-content: space-between; gap: 6px; margin: 6px 0;
-    }
-    .poster-side-img {
-      width: 82px; height: 105px; object-fit: contain;
-      filter: drop-shadow(0 2px 5px rgba(0,0,0,0.45));
-    }
-    .poster-photo {
-      width: 112px; height: 112px; border-radius: 50%; object-fit: cover;
-      border: 4px solid #fbbf24; box-shadow: 0 0 0 4px rgba(251,191,36,0.25); flex-shrink: 0;
-    }
-    .poster-quote {
-      background: rgba(255,255,255,0.12); border-radius: 10px;
-      padding: 9px; margin: 10px 0 8px; font-size: 0.88rem; font-weight: 600;
-      color: #fef3c7; border: 1px solid rgba(253,230,138,0.4);
-    }
-    .poster-name { font-size: 1.12rem; font-weight: 800; margin: 4px 0 2px; color: #fff; }
-    .poster-taluka { font-size: 0.8rem; color: #a7f3d0; margin: 0 0 10px; }
-    .poster-bottom {
-      border-top: 1px solid rgba(255,255,255,0.25); padding-top: 8px;
-      font-size: 0.78rem; color: #fde68a; font-weight: 700;
-    }
-
-    @media (max-width: 360px) {
-      .side-graphic, .poster-side-img { width: 62px; height: 82px; }
-      .pass-photo { width: 84px; height: 84px; }
-      .poster-photo { width: 96px; height: 96px; }
-    }
-
-    /* ===== EMOTIONAL WELCOME MODAL ===== */
-    .modal-overlay {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.65);
-      display: flex; align-items: center; justify-content: center;
-      padding: 16px; z-index: 9999;
-    }
-    .modal-box {
-      background: #fff; border-radius: 18px; max-width: 420px; width: 100%;
-      padding: 20px 16px; text-align: center; border-top: 6px solid #15803d;
-      box-shadow: 0 15px 35px rgba(0,0,0,0.3); animation: popIn 0.25s ease;
-    }
-    @keyframes popIn { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
-    .modal-icon { font-size: 2.4rem; margin-bottom: 4px; }
-    .modal-title { color: #14532d; font-size: 1.22rem; font-weight: 800; margin: 0 0 8px; }
-    .modal-msg { font-size: 0.9rem; line-height: 1.5; color: #1f2937; margin: 0 0 10px; }
-    .modal-notice {
-      background: #fef3c7; border: 1px solid #f59e0b; color: #92400e;
-      padding: 9px; border-radius: 10px; font-size: 0.81rem; font-weight: 600;
-      margin-bottom: 12px; line-height: 1.4;
-    }
-
-
-    /* ===== DIRECTORY TEASER SCREEN (LOCKED BEFORE LAUNCH) ===== */
-    .teaser-card {
-      background: radial-gradient(circle at top, #166534 0%, #064e3b 65%, #052e16 100%);
-      color: #fff; border-radius: 18px; padding: 24px 16px; text-align: center;
-      border: 3px solid #f59e0b; box-shadow: 0 12px 30px rgba(6, 78, 59, 0.25);
-      position: relative; overflow: hidden; margin-bottom: 18px;
-    }
-    .teaser-ribbon {
-      display: inline-block; background: linear-gradient(135deg, #fbbf24, #f59e0b);
-      color: #052e16; font-weight: 800; font-size: 0.78rem;
-      padding: 5px 15px; border-radius: 24px; letter-spacing: 0.3px;
-      box-shadow: 0 3px 10px rgba(245, 158, 11, 0.35);
-    }
-    .teaser-visual-row {
-      display: flex; align-items: center; justify-content: center;
-      gap: 14px; margin: 16px 0 12px;
-    }
-    .teaser-side-img {
-      width: 74px; height: 92px; object-fit: contain;
-      filter: drop-shadow(0 3px 6px rgba(0,0,0,0.45));
-    }
-    .teaser-crest {
-      width: 96px; height: 96px; border-radius: 50%;
-      background: radial-gradient(circle, #fef3c7, #f59e0b);
-      border: 4px solid #fde68a; display: flex; align-items: center; justify-content: center;
-      font-size: 2.6rem; box-shadow: 0 0 24px rgba(251, 191, 36, 0.45);
-      animation: pulseGlow 2.4s infinite ease-in-out; flex-shrink: 0;
-    }
-    @keyframes pulseGlow {
-      0%, 100% { transform: scale(1); box-shadow: 0 0 20px rgba(251, 191, 36, 0.4); }
-      50% { transform: scale(1.05); box-shadow: 0 0 34px rgba(251, 191, 36, 0.75); }
-    }
-    .teaser-title {
-      margin: 6px 0 4px; font-size: 1.32rem; font-weight: 800; color: #fde68a;
-    }
-    .teaser-subtitle {
-      margin: 0 0 14px; font-size: 0.92rem; color: #dcfce7; line-height: 1.5;
-    }
-    .teaser-count-pill {
-      display: inline-block; background: rgba(255, 255, 255, 0.14);
-      border: 1.5px solid rgba(253, 230, 138, 0.55); border-radius: 12px;
-      padding: 8px 16px; font-size: 0.9rem; font-weight: 700; color: #fef3c7;
-      margin-bottom: 14px;
-    }
-    .teaser-features {
-      display: flex; flex-wrap: wrap; justify-content: center; gap: 7px;
-      margin-bottom: 16px;
-    }
-    .teaser-feat {
-      background: rgba(5, 46, 22, 0.55); border: 1px solid rgba(167, 243, 208, 0.35);
-      color: #d1fae5; font-size: 0.78rem; font-weight: 700;
-      padding: 5px 11px; border-radius: 20px;
-    }
-    .teaser-timer-box {
-      background: rgba(0, 0, 0, 0.28); border: 1px dashed rgba(253, 230, 138, 0.5);
-      border-radius: 12px; padding: 11px 12px; margin-bottom: 16px;
-      font-size: 0.86rem; color: #fde68a; font-weight: 700;
-    }
-    .teaser-actions { display: grid; grid-template-columns: 1fr; gap: 10px; max-width: 520px; margin: 0 auto; }
-    @media (min-width: 560px) {
-      .teaser-card { padding: 28px 26px; }
-      .teaser-actions { grid-template-columns: 1fr 1fr; }
-    }
-    .btn-teaser-refresh {
-      padding: 13px 16px; border-radius: 11px; border: none;
-      background: linear-gradient(135deg, #fbbf24, #d97706);
-      color: #052e16; font-size: 0.96rem; font-weight: 800; cursor: pointer;
-      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35);
-    }
-    .btn-teaser-refresh:disabled { opacity: 0.65; cursor: not-allowed; }
-    .btn-teaser-reg {
-      padding: 11px 16px; border-radius: 11px;
-      border: 1.5px solid #a7f3d0; background: rgba(255,255,255,0.1);
-      color: #fff; font-size: 0.9rem; font-weight: 700; cursor: pointer;
-    }
-    .teaser-note {
-      margin-top: 12px; font-size: 0.78rem; color: #a7f3d0; min-height: 18px;
-    }
-
-    /* ===== FULLSCREEN STAGE LAUNCH SCREEN (?stage=1) ===== */
-    #confettiCanvas {
-      position: fixed; inset: 0; width: 100vw; height: 100vh;
-      pointer-events: none; z-index: 20050;
-    }
-    .stage-overlay {
-      position: fixed; inset: 0; z-index: 15000; overflow-x: hidden; overflow-y: auto;
-      display: flex; align-items: center; justify-content: center;
-      padding: 64px 16px 24px;
-      background: transparent;
-    }
-    .stage-curtain {
-      position: fixed; top: 0; bottom: 0; width: 51%;
-      background: repeating-linear-gradient(
-        90deg,
-        #052e16 0px, #064e3b 24px, #14532d 48px, #064e3b 72px
-      );
-      transition: transform 2.2s cubic-bezier(0.77, 0, 0.175, 1);
-      z-index: 1;
-      box-shadow: inset 0 0 80px rgba(0, 0, 0, 0.55);
-    }
-    .stage-curtain.left {
-      left: 0; border-right: 6px solid #f59e0b;
-    }
-    .stage-curtain.right {
-      right: 0; border-left: 6px solid #f59e0b;
-    }
-    .stage-overlay.curtains-open .stage-curtain.left { transform: translateX(-105%); }
-    .stage-overlay.curtains-open .stage-curtain.right { transform: translateX(105%); }
-
-    .stage-topbar {
-      position: absolute; top: 14px; left: 16px; right: 16px; z-index: 5;
-      display: flex; justify-content: space-between; align-items: center; gap: 10px;
-      flex-wrap: wrap;
-    }
-    .stage-ctrl-group { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-    .stage-mini-btn {
-      background: rgba(0, 0, 0, 0.45); color: #fde68a;
-      border: 1.5px solid rgba(251, 191, 36, 0.65); border-radius: 24px;
-      padding: 7px 14px; font-size: 0.8rem; font-weight: 700; cursor: pointer;
-      backdrop-filter: blur(6px);
-    }
-    .stage-mini-btn.sound-on { background: #15803d; color: #fff; border-color: #86efac; }
-    .stage-sync-pill {
-      display: inline-flex; align-items: center; gap: 7px;
-      background: rgba(0, 0, 0, 0.5); color: #a7f3d0;
-      border: 1px solid rgba(167, 243, 208, 0.5); border-radius: 24px;
-      padding: 6px 14px; font-size: 0.78rem; font-weight: 700;
-    }
-    .sync-dot {
-      width: 10px; height: 10px; border-radius: 50%; background: #22c55e;
-      box-shadow: 0 0 8px #22c55e; animation: blinkDot 1.4s infinite;
-    }
-    @keyframes blinkDot { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
-
-    .stage-center {
-      position: relative; z-index: 3; width: 92%; max-width: 920px;
-      text-align: center; color: #fff; padding: 28px 24px;
-      background: rgba(5, 46, 22, 0.78); border: 3px solid #f59e0b;
-      border-radius: 24px; box-shadow: 0 20px 60px rgba(0,0,0,0.55);
-      backdrop-filter: blur(8px);
-      transition: opacity 0.6s ease, transform 0.6s ease;
-    }
-    .stage-overlay.curtains-open .stage-center {
-      opacity: 0; transform: scale(0.92); pointer-events: none;
-    }
-    .stage-union-tag {
-      display: inline-block; background: linear-gradient(135deg, #fbbf24, #d97706);
-      color: #052e16; font-weight: 800; font-size: 1rem;
-      padding: 6px 22px; border-radius: 30px; margin-bottom: 12px;
-      box-shadow: 0 4px 16px rgba(245,158,11,0.4);
-    }
-    .stage-hero-row {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 18px; margin: 10px 0 14px;
-    }
-    .stage-portrait {
-      width: 128px; height: 150px; object-fit: contain;
-      filter: drop-shadow(0 6px 12px rgba(0,0,0,0.55)); flex-shrink: 0;
-    }
-    .stage-titles { flex: 1; min-width: 0; }
-    .stage-main-h1 {
-      margin: 0; font-size: clamp(1.7rem, 4.2vw, 3.1rem);
-      color: #fde68a; font-weight: 800; line-height: 1.2;
-      text-shadow: 0 3px 12px rgba(0,0,0,0.45);
-    }
-    .stage-sub-h2 {
-      margin: 10px 0 0; font-size: clamp(1.05rem, 2.3vw, 1.55rem);
-      color: #ffffff; font-weight: 700;
-    }
-    .stage-date-line {
-      margin: 8px 0 0; font-size: clamp(0.88rem, 1.5vw, 1.08rem);
-      color: #a7f3d0; font-weight: 600;
-    }
-    .stage-stats-chip {
-      display: inline-block; margin: 14px 0 20px;
-      background: rgba(255,255,255,0.12); border: 1.5px solid #fbbf24;
-      padding: 8px 22px; border-radius: 30px; font-size: 1.05rem;
-      font-weight: 800; color: #fef3c7;
-    }
-    .btn-stage-launch {
-      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-      padding: 18px 36px; border-radius: 50px; border: 3px solid #fef3c7;
-      background: linear-gradient(135deg, #fde047, #f59e0b, #d97706);
-      color: #052e16; font-size: clamp(1.08rem, 2.2vw, 1.45rem);
-      font-weight: 800; cursor: pointer;
-      box-shadow: 0 0 32px rgba(251, 191, 36, 0.65);
-      animation: pulseGlow 2s infinite ease-in-out;
-    }
-    .btn-stage-launch:hover { transform: scale(1.03); }
-    .stage-already-box {
-      background: rgba(254, 243, 199, 0.14); border: 1.5px solid #fbbf24;
-      border-radius: 14px; padding: 14px; margin-top: 10px;
-    }
-    .stage-already-actions {
-      display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 12px;
-    }
-    .stage-countdown-wrap { padding: 20px 10px; }
-    .stage-countdown-label {
-      font-size: clamp(1.1rem, 2.4vw, 1.6rem); color: #fde68a;
-      font-weight: 800; margin-bottom: 10px;
-    }
-    .stage-countdown-num {
-      font-size: clamp(5.5rem, 16vw, 11rem); font-weight: 800; line-height: 1;
-      color: #fde047; text-shadow: 0 0 40px rgba(251,191,36,0.9), 0 6px 20px rgba(0,0,0,0.6);
-      animation: countPop 0.9s ease;
-    }
-    @keyframes countPop {
-      0% { transform: scale(0.45); opacity: 0; }
-      55% { transform: scale(1.15); opacity: 1; }
-      100% { transform: scale(1); opacity: 1; }
-    }
-    .stage-qr-dock {
-      position: absolute; right: 18px; bottom: 16px; z-index: 5;
-      background: #fff; color: #052e16; padding: 8px 10px; border-radius: 14px;
-      border: 3px solid #f59e0b; text-align: center;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.45);
-    }
-    .stage-qr-dock .qr-cap {
-      font-size: 0.7rem; font-weight: 800; margin-top: 5px; color: #14532d;
-    }
-    @media (max-height: 780px) {
-      .stage-center { padding: 18px 20px; max-width: 820px; }
-      .stage-union-tag { font-size: 0.88rem; padding: 5px 16px; margin-bottom: 8px; }
-      .stage-portrait { width: 96px; height: 112px; }
-      .stage-main-h1 { font-size: clamp(1.5rem, 3.2vw, 2.35rem); }
-      .stage-sub-h2 { font-size: clamp(0.95rem, 1.8vw, 1.25rem); margin-top: 6px; }
-      .stage-stats-chip { margin: 10px 0 14px; padding: 6px 18px; font-size: 0.94rem; }
-      .btn-stage-launch { padding: 13px 28px; font-size: 1.12rem; }
-      .stage-qr-dock { padding: 6px 8px; right: 12px; bottom: 12px; }
-    }
-    @media (max-width: 980px) {
-      .stage-qr-dock { display: none; }
-    }
-    @media (max-width: 720px) {
-      .stage-portrait { width: 72px; height: 88px; }
-    }
-
-    /* Post-launch floating celebration banner on stage */
-    .stage-celebration-banner {
-      position: fixed; top: 14px; left: 50%; transform: translateX(-50%);
-      z-index: 16000; background: linear-gradient(135deg, #064e3b, #15803d);
-      color: #fde68a; border: 2px solid #f59e0b; border-radius: 40px;
-      padding: 10px 22px; font-weight: 800; font-size: 0.95rem;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.35);
-      display: flex; align-items: center; gap: 12px; max-width: 94%;
-    }
-    .stage-celebration-banner button {
-      background: #f59e0b; color: #052e16; border: none; border-radius: 20px;
-      padding: 4px 12px; font-weight: 800; cursor: pointer; font-size: 0.78rem;
-    }
-
-    /* ===== WIRELESS REMOTE CONTROLLER SCREEN (?remote=1) ===== */
-    .remote-overlay {
-      position: fixed; inset: 0; z-index: 17000; overflow-y: auto;
-      background: radial-gradient(circle at top, #166534, #052e16);
-      color: #fff; display: flex; flex-direction: column;
-      align-items: center; justify-content: center; padding: 18px;
-    }
-    .remote-card {
-      width: 100%; max-width: 440px; text-align: center;
-      background: rgba(255, 255, 255, 0.08); border: 2.5px solid #f59e0b;
-      border-radius: 24px; padding: 24px 18px;
-      box-shadow: 0 18px 45px rgba(0,0,0,0.45); backdrop-filter: blur(8px);
-    }
-    .remote-status-badge {
-      display: inline-block; padding: 6px 14px; border-radius: 24px;
-      font-size: 0.82rem; font-weight: 800; margin: 10px 0 18px;
-    }
-    .remote-status-badge.locked { background: #fef3c7; color: #92400e; }
-    .remote-status-badge.live { background: #dcfce7; color: #14532d; }
-    .btn-remote-giant {
-      width: 220px; height: 220px; border-radius: 50%; margin: 10px auto 16px;
-      border: 6px solid #fef3c7;
-      background: radial-gradient(circle at 35% 30%, #fef08a, #f59e0b 55%, #b45309 100%);
-      color: #052e16; font-size: 1.18rem; font-weight: 800; line-height: 1.35;
-      cursor: pointer; display: flex; flex-direction: column;
-      align-items: center; justify-content: center; gap: 6px; padding: 16px;
-      box-shadow: 0 0 40px rgba(251, 191, 36, 0.7), inset 0 -6px 14px rgba(0,0,0,0.2);
-      animation: pulseGlow 2s infinite ease-in-out;
-      transition: transform 0.12s ease;
-    }
-    .btn-remote-giant:active { transform: scale(0.95); }
-    .btn-remote-giant:disabled { opacity: 0.65; animation: none; cursor: not-allowed; }
-    .btn-remote-giant .big-ico { font-size: 2.8rem; }
-    .remote-done-box {
-      background: rgba(22, 163, 74, 0.25); border: 2px solid #86efac;
-      border-radius: 16px; padding: 18px 14px; margin: 12px 0;
-    }
-    .remote-admin-details {
-      margin-top: 18px; text-align: left;
-      background: rgba(0, 0, 0, 0.28); border-radius: 12px; padding: 10px 12px;
-      border: 1px solid rgba(255,255,255,0.18);
-    }
-    .remote-admin-details summary {
-      cursor: pointer; font-size: 0.8rem; color: #a7f3d0; font-weight: 700;
-      list-style: none; text-align: center;
-    }
-    .remote-admin-btns {
-      display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 12px;
-    }
-    .btn-remote-sub {
-      padding: 10px 12px; border-radius: 9px; border: 1.5px solid rgba(255,255,255,0.3);
-      background: rgba(255,255,255,0.12); color: #fff; font-weight: 700;
-      font-size: 0.84rem; cursor: pointer;
-    }
-    .btn-remote-sub.danger { background: #991b1b; border-color: #fca5a5; }
-
-    footer.main-footer {
-      text-align: center; font-size: 0.76rem; color: #4b5563;
-      margin-top: 22px; padding: 10px;
-    }
+    .remote-overlay { position:fixed; inset:0; z-index:17000; overflow-y:auto; background:radial-gradient(circle at top,#166534,#052e16); color:#fff; display:flex; align-items:center; justify-content:center; padding:18px; }
+    .remote-card { width:100%; max-width:440px; text-align:center; background:rgba(255,255,255,0.08); border:2.5px solid #f59e0b; border-radius:24px; padding:24px 18px; }
+    .btn-remote-giant { width:210px; height:210px; border-radius:50%; margin:14px auto; border:6px solid #fef3c7; background:radial-gradient(circle at 35% 30%,#fef08a,#f59e0b 55%,#b45309 100%); color:#052e16; font-size:1.15rem; font-weight:800; cursor:pointer; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; }
+    .remote-status-badge { display:inline-block; padding:6px 14px; border-radius:24px; font-size:0.82rem; font-weight:800; margin:10px 0; background:#fef3c7; color:#92400e; }
+    .remote-status-badge.live { background:#dcfce7; color:#14532d; }
+    footer.main-footer { text-align:center; font-size:0.76rem; color:#4b5563; margin-top:22px; padding:10px; }
   </style>
 </head>
 <body>
@@ -856,103 +221,34 @@
 </header>
 
 <main class="container">
-  <!-- ================= लाईव्ह आकडेवारी (३ टॅब एका ओळीत) ================= -->
   <div class="stats-bar">
-    <div class="stat-card">
-      <div class="stat-num" id="statTotal">...</div>
-      <div class="stat-label">रजिस्ट्रेशन संख्या</div>
-    </div>
-    <div class="stat-card gold">
-      <div class="stat-num" id="statAttending">...</div>
-      <div class="stat-label">२७ रोजी उपस्थित राहणारे</div>
-    </div>
-    <div class="stat-card blue">
-      <div class="stat-num" id="statPresent">...</div>
-      <div class="stat-label">प्रत्यक्ष उपस्थित झालेले</div>
-    </div>
+    <div class="stat-card"><div class="stat-num" id="statTotal">...</div><div class="stat-label">रजिस्ट्रेशन संख्या</div></div>
+    <div class="stat-card gold"><div class="stat-num" id="statAttending">...</div><div class="stat-label">२७ रोजी उपस्थित राहणारे</div></div>
+    <div class="stat-card blue"><div class="stat-num" id="statPresent">...</div><div class="stat-label">प्रत्यक्ष उपस्थित झालेले</div></div>
   </div>
 
-  <!-- ================= मुख्य नेव्हिगेशन टॅब्स ================= -->
   <div class="tabs">
     <button type="button" class="tab-btn active" id="tabReg" onclick="switchTab('register')">📝 नवीन नोंदणी</button>
     <button type="button" class="tab-btn" id="tabDir" onclick="switchTab('directory')">👥 सदस्य डिरेक्टरी</button>
     <button type="button" class="tab-btn" id="tabFind" onclick="switchTab('find')">🔍 माझा पास शोधा</button>
   </div>
 
-  <!-- ================= सदस्य डिरेक्टरी (लोकार्पणापूर्वी Teaser स्क्रीन, नंतर Live डिरेक्टरी) ================= -->
-  <div id="directorySection">
-    <!-- Teaser Screen (लोकार्पण होईपर्यंत सुरक्षित पडदा) -->
-    <div id="dirTeaserBox" class="teaser-card">
-      <span class="teaser-ribbon">✨ भव्य लोकार्पण सोहळा • २७ डिसेंबर २०२६ ✨</span>
-      <div class="teaser-visual-row">
-        <img src="bhausaheb1.png" class="teaser-side-img" alt="डॉ. पंजाबराव देशमुख" onerror="this.style.visibility='hidden'">
-        <div class="teaser-crest">🔒</div>
-        <img src="washim_map.png" class="teaser-side-img" alt="वाशिम जिल्हा नकाशा" onerror="this.style.visibility='hidden'">
-      </div>
-      <h2 class="teaser-title">वत्सगुल्म ॲग्रीकॉस डिजिटल डिरेक्टरी</h2>
-      <p class="teaser-subtitle">
-        वाशिम जिल्ह्यातील सर्व कृषी पदवीधर व पदविकाधारकांची ऐतिहासिक डिजिटल डिरेक्टरी<br>
-        <b>रविवार, २७ डिसेंबर २०२६ रोजी मान्यवरांच्या शुभहस्ते लोकार्पित होत आहे!</b>
-      </p>
-      <div class="teaser-count-pill">
-        🌾 आत्तापर्यंत <span id="teaserCount">...</span> ॲग्रीकॉस बांधव जोडले गेले आहेत!
-      </div>
-      <div class="teaser-features">
-        <span class="teaser-feat">🏅 सिनियर ते ज्युनियर यादी</span>
-        <span class="teaser-feat">🏢 क्षेत्रानुसार त्वरित शोध</span>
-        <span class="teaser-feat">📞 थेट संपर्क व कौशल्य</span>
-      </div>
-      <div id="teaserTimerBox" class="teaser-timer-box">⏳ लोकार्पण वेळ मोजली जात आहे...</div>
-      <div class="teaser-actions">
-        <button type="button" class="btn-teaser-refresh" id="btnTeaserRefresh" onclick="checkLaunchAndOpen(this)">
-          🔄 लोकार्पण झाले का तपासा (Refresh)
-        </button>
-        <button type="button" class="btn-teaser-reg" onclick="openRegistrationDirectly()">
-          📝 नवीन नोंदणी करण्यासाठी येथे क्लिक करा
-        </button>
-      </div>
-      <div id="teaserStatusMsg" class="teaser-note"></div>
-    </div>
-
-    <!-- Live Directory Content (लोकार्पणानंतर लगेच उघडणारे) -->
-    <div id="dirLiveContent" class="hidden">
-      <div class="dir-toolbar">
-        <div class="dir-search-row">
-          <input type="text" id="dirSearchInput" class="dir-search-input" placeholder="🔍 नाव, प्रवेश वर्ष, कॉलेज, गाव, पद किंवा Reg. ID ने शोधा..." oninput="renderDirectory()">
-          <button type="button" class="btn-refresh-dir" onclick="loadDirectory(true)" title="यादी ताजी करा">🔄 ताजे करा</button>
-        </div>
-        <div id="sectorPills" class="sector-pills"></div>
-      </div>
-      <div id="directoryContainer">
-        <div class="dir-status-box">⏳ सदस्य डिरेक्टरी लोड होत आहे... कृपया थांबा</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ================= नोंदणी फॉर्म (डीफॉल्ट कोलॅप्स / बंद) ================= -->
-  <div id="registerWrapper" class="hidden">
-    <button type="button" class="reg-accordion-btn" id="regAccordionBtn" onclick="toggleRegFormBody()">
+  <!-- नोंदणी फॉर्म -->
+  <div id="registerWrapper">
+    <button type="button" class="reg-accordion-btn" onclick="toggleRegFormBody()">
       <span class="acc-left"><span>📝</span> <span>ऑनलाइन नोंदणी फॉर्म (ॲग्रीकॉस दिन 2026)</span></span>
-      <span class="acc-badge" id="regAccBadge">▼ उघडा</span>
+      <span class="acc-badge" id="regAccBadge">▲ बंद करा</span>
     </button>
-
-    <div id="registerSection" class="card hidden">
+    <div id="registerSection" class="card">
       <form id="regForm">
         <div class="section-title">१. वैयक्तिक व संपर्क माहिती</div>
-
         <div class="form-group">
           <label>तुमचा फोटो (पास व पोस्टरसाठी) <span class="req">*</span></label>
           <div class="photo-box">
             <img id="photoPreview" class="photo-preview" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='80'><rect width='100%' height='100%' fill='%23d1d5db'/><text x='50%' y='54%' dominant-baseline='middle' text-anchor='middle' font-size='12' fill='%234b5563'>फोटो</text></svg>" alt="Preview">
             <div class="photo-actions">
-              <label class="btn-photo cam">
-                📷 कॅमेऱ्याने काढा
-                <input type="file" id="cameraInput" accept="image/*" capture="user" style="display:none;">
-              </label>
-              <label class="btn-photo">
-                🖼️ गॅलरीतून निवडा
-                <input type="file" id="galleryInput" accept="image/*" style="display:none;">
-              </label>
+              <label class="btn-photo cam">📷 कॅमेऱ्याने काढा<input type="file" id="cameraInput" accept="image/*" capture="user" style="display:none;"></label>
+              <label class="btn-photo">🖼️ गॅलरीतून निवडा<input type="file" id="galleryInput" accept="image/*" style="display:none;"></label>
             </div>
           </div>
         </div>
@@ -960,129 +256,65 @@
         <div class="form-group">
           <label for="fullName">संपूर्ण नाव <span class="req">*</span></label>
           <div style="display:flex; gap:8px;">
-            <select id="salutation" aria-label="संबोधन" required style="width:132px; flex-shrink:0;">
+            <select id="salutation" required style="width:132px; flex-shrink:0;">
               <option value="">निवडा...</option>
-              <option value="श्री.">श्री.</option>
-              <option value="सौ.">सौ.</option>
-              <option value="कु.">कु.</option>
-              <option value="श्रीमती.">श्रीमती.</option>
-              <option value="श्री. डॉ.">श्री. डॉ.</option>
-              <option value="सौ. डॉ.">सौ. डॉ.</option>
-              <option value="कु. डॉ.">कु. डॉ.</option>
-              <option value="श्रीमती. डॉ.">श्रीमती. डॉ.</option>
+              <option value="श्री.">श्री.</option><option value="सौ.">सौ.</option><option value="कु.">कु.</option><option value="श्रीमती.">श्रीमती.</option>
+              <option value="श्री. डॉ.">श्री. डॉ.</option><option value="सौ. डॉ.">सौ. डॉ.</option><option value="कु. डॉ.">कु. डॉ.</option><option value="श्रीमती. डॉ.">श्रीमती. डॉ.</option>
             </select>
             <input type="text" id="fullName" placeholder="उदा. अभिजीत देवगिरकर" required style="flex:1; min-width:0;">
           </div>
         </div>
 
         <div class="row">
-          <div class="form-group">
-            <label for="mobile">मोबाईल क्रमांक (१० अंकी) <span class="req">*</span></label>
-            <input type="tel" id="mobile" inputmode="numeric" maxlength="15" pattern="[6-9][0-9]{9}" placeholder="98XXXXXXXX" required>
-          </div>
+          <div class="form-group"><label for="mobile">मोबाईल क्रमांक (१० अंकी) <span class="req">*</span></label><input type="tel" id="mobile" maxlength="15" pattern="[6-9][0-9]{9}" required></div>
           <div class="form-group">
             <label for="whatsapp">व्हॉट्सॲप क्रमांक <span class="req">*</span></label>
-            <input type="tel" id="whatsapp" inputmode="numeric" maxlength="15" pattern="[6-9][0-9]{9}" placeholder="98XXXXXXXX" required>
-            <label class="checkbox-inline">
-              <input type="checkbox" id="sameAsMobile" onchange="syncWhatsApp()"> मोबाईल क्रमांकच व्हॉट्सॲप आहे
-            </label>
+            <input type="tel" id="whatsapp" maxlength="15" pattern="[6-9][0-9]{9}" required>
+            <label class="checkbox-inline"><input type="checkbox" id="sameAsMobile" onchange="syncWhatsApp()"> मोबाईल क्रमांकच व्हॉट्सॲप आहे</label>
           </div>
         </div>
 
         <div class="row">
+          <div class="form-group"><label for="email">ईमेल आयडी</label><input type="email" id="email"></div>
           <div class="form-group">
-            <label for="email">ईमेल आयडी (Email ID)</label>
-            <input type="email" id="email" placeholder="example@gmail.com">
-          </div>
-          <div class="form-group">
-            <label for="bloodGroup">रक्तगट (Blood Group) <span class="req">*</span></label>
-            <select id="bloodGroup" required>
-              <option value="">निवडा...</option>
-              <option>A+</option><option>A-</option>
-              <option>B+</option><option>B-</option>
-              <option>O+</option><option>O-</option>
-              <option>AB+</option><option>AB-</option>
-              <option>माहित नाही</option>
-            </select>
+            <label for="bloodGroup">रक्तगट <span class="req">*</span></label>
+            <select id="bloodGroup" required><option value="">निवडा...</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>O+</option><option>O-</option><option>AB+</option><option>AB-</option><option>माहित नाही</option></select>
           </div>
         </div>
 
         <div class="row">
-          <div class="form-group">
-            <label for="village">मूळ गाव <span class="req">*</span></label>
-            <input type="text" id="village" placeholder="गावाचे नाव" required>
-          </div>
+          <div class="form-group"><label for="village">मूळ गाव <span class="req">*</span></label><input type="text" id="village" required></div>
           <div class="form-group">
             <label for="taluka">तालुका <span class="req">*</span></label>
-            <select id="taluka" required>
-              <option value="">निवडा...</option>
-              <option>वाशिम</option>
-              <option>मालेगाव</option>
-              <option>रिसोड</option>
-              <option>मंगरूळपीर</option>
-              <option>कारंजा</option>
-              <option>मानोरा</option>
-              <option>इतर</option>
-            </select>
+            <select id="taluka" required><option value="">निवडा...</option><option>वाशिम</option><option>मालेगाव</option><option>रिसोड</option><option>मंगरूळपीर</option><option>कारंजा</option><option>मानोरा</option><option>इतर</option></select>
           </div>
         </div>
 
-        <div class="form-group">
-          <label for="district">जिल्हा <span class="req">*</span></label>
-          <input type="text" id="district" value="वाशिम" required>
-        </div>
+        <div class="form-group"><label for="district">जिल्हा <span class="req">*</span></label><input type="text" id="district" value="वाशिम" required></div>
 
         <div class="form-group">
-          <label>प्रायव्हसी पर्याय (डिरेक्टरी संमती) <span class="req">*</span></label>
+          <label>प्रायव्हसी पर्याय <span class="req">*</span></label>
           <div class="privacy-box">
-            <label class="radio-option">
-              <input type="radio" name="privacyConsent" value="Publish" checked required>
-              <span>भविष्यात तयार होणाऱ्या <b>वत्सगुल्म ॲग्रीकॉस डिरेक्टरी</b> मध्ये माझा फोटो, संपर्क क्रमांक व ईमेल आयडी पब्लिश करण्यास माझी हरकत नाही.</span>
-            </label>
-            <label class="radio-option">
-              <input type="radio" name="privacyConsent" value="Hide" required>
-              <span>डिरेक्टरी मध्ये माझा फोटो, मोबाईल क्रमांक व ईमेल आयडी <b>Hide (लपविण्यात)</b> करण्यात यावा.</span>
-            </label>
+            <label class="radio-option"><input type="radio" name="privacyConsent" value="Publish" checked required><span>डिरेक्टरीमध्ये माझा फोटो व संपर्क क्रमांक पब्लिश करण्यास हरकत नाही.</span></label>
+            <label class="radio-option"><input type="radio" name="privacyConsent" value="Hide" required><span>डिरेक्टरीमध्ये माझा फोटो व संपर्क क्रमांक <b>Hide</b> करावा.</span></label>
           </div>
         </div>
 
         <div class="section-title">२. शैक्षणिक माहिती व युनिक आयडी</div>
-
         <div class="row">
           <div class="form-group">
             <label for="education">शिक्षण <span class="req">*</span></label>
-            <select id="education" required>
-              <option value="">निवडा...</option>
-              <option value="पदविका (Diploma)">पदविका (Diploma)</option>
-              <option value="पदवी (B.Sc./B.Tech)">पदवी (B.Sc./B.Tech)</option>
-              <option value="पदव्युत्तर (M.Sc./M.Tech)">पदव्युत्तर (M.Sc./M.Tech)</option>
-              <option value="डॉक्टरेट (Ph.D.)">डॉक्टरेट (Ph.D.)</option>
-              <option value="इतर">इतर</option>
-            </select>
+            <select id="education" required><option value="">निवडा...</option><option value="पदविका (Diploma)">पदविका (Diploma)</option><option value="पदवी (B.Sc./B.Tech)">पदवी (B.Sc./B.Tech)</option><option value="पदव्युत्तर (M.Sc./M.Tech)">पदव्युत्तर (M.Sc./M.Tech)</option><option value="डॉक्टरेट (Ph.D.)">डॉक्टरेट (Ph.D.)</option><option value="इतर">इतर</option></select>
           </div>
           <div class="form-group">
             <label for="branch">शाखा <span class="req">*</span></label>
-            <select id="branch" required>
-              <option value="">निवडा...</option>
-              <option>ॲग्रीकल्चर (Agri)</option>
-              <option>फॉरेस्ट्री (Forestry)</option>
-              <option>हॉर्टिकल्चर (Horticulture)</option>
-              <option>ॲग्री इंजिनिअरिंग (Agri Engg)</option>
-              <option>बायोटेक्नॉलॉजी / फूड टेक</option>
-              <option>इतर</option>
-            </select>
+            <select id="branch" required><option value="">निवडा...</option><option>ॲग्रीकल्चर (Agri)</option><option>फॉरेस्ट्री (Forestry)</option><option>हॉर्टिकल्चर (Horticulture)</option><option>ॲग्री इंजिनिअरिंग (Agri Engg)</option><option>बायोटेक्नॉलॉजी / फूड टेक</option><option>इतर</option></select>
           </div>
         </div>
 
         <div class="row">
-          <div class="form-group">
-            <label for="college">महाविद्यालयाचे नाव <span style="font-weight:400; font-size:0.8rem;">(शक्यतो UG च्या कॉलेजचे नाव टाकावे)</span> <span class="req">*</span></label>
-            <input type="text" id="college" placeholder="महाविद्यालयाचे नाव" required>
-          </div>
-          <div class="form-group">
-            <label for="admissionYear">प्रवेश वर्ष (Admission Year) <span class="req">*</span></label>
-            <select id="admissionYear" required></select>
-          </div>
+          <div class="form-group"><label for="college">महाविद्यालयाचे नाव <span class="req">*</span></label><input type="text" id="college" required></div>
+          <div class="form-group"><label for="admissionYear">प्रवेश वर्ष <span class="req">*</span></label><select id="admissionYear" required></select></div>
         </div>
 
         <div class="form-group">
@@ -1096,43 +328,27 @@
             <option value="इतर">इतर विद्यापीठ</option>
           </select>
         </div>
-
-        <div class="form-group hidden" id="otherUniGroup">
-          <label for="otherUniversityName">इतर विद्यापीठाचे नाव लिहा <span class="req">*</span></label>
-          <input type="text" id="otherUniversityName" placeholder="विद्यापीठाचे पूर्ण नाव टाका">
-        </div>
+        <div class="form-group hidden" id="otherUniGroup"><label for="otherUniversityName">इतर विद्यापीठाचे नाव <span class="req">*</span></label><input type="text" id="otherUniversityName"></div>
 
         <div class="form-group">
-          <label for="uniRegNo">विद्यापीठ रजिस्ट्रेशन नंबर (हाच तुमचा युनिक आयडी असेल) <span class="req" id="uniReqStar">*</span></label>
-          <input type="text" id="uniRegNo" placeholder="उदा. PDKV/2001/1234 किंवा तुमचा Reg. No." required>
-          <label class="checkbox-inline">
-            <input type="checkbox" id="noUniReg" onchange="toggleUniReg()"> माझ्याकडे विद्यापीठ रजिस्ट्रेशन नंबर नाही (पदविका धारक / उपलब्ध नाही)
-          </label>
-          <div id="autoIdNote" class="note-box hidden">
-            ✅ हरकत नाही! नोंदणीनंतर सिस्टीम तुम्हाला आपोआप <b>WSMAGRI-XXX</b> असा युनिक आयडी देईल.
-          </div>
+          <label for="uniRegNo">विद्यापीठ रजिस्ट्रेशन नंबर <span class="req" id="uniReqStar">*</span></label>
+          <input type="text" id="uniRegNo" required>
+          <label class="checkbox-inline"><input type="checkbox" id="noUniReg" onchange="toggleUniReg()"> माझ्याकडे विद्यापीठ रजिस्ट्रेशन नंबर नाही</label>
+          <div id="autoIdNote" class="note-box hidden">नोंदणीनंतर <b>WSMAGRI-XXX</b> आयडी मिळेल.</div>
         </div>
 
         <div class="section-title">३. सध्याचा व्यवसाय व कार्यक्षेत्र</div>
-
         <div class="form-group">
           <label for="occupationType">सध्याचा व्यवसाय <span class="req">*</span></label>
           <select id="occupationType" onchange="renderOccupationFields()" required>
-            <option value="">निवडा...</option>
-            <option value="शेती">शेती</option>
-            <option value="शासकीय नोकरी">शासकीय नोकरी</option>
-            <option value="खाजगी नोकरी">खाजगी नोकरी</option>
-            <option value="कृषी व्यवसाय">कृषी व्यवसाय</option>
-            <option value="इतर व्यवसाय">इतर व्यवसाय</option>
-            <option value="सामाजिक क्षेत्र">सामाजिक क्षेत्र</option>
-            <option value="राजकीय क्षेत्र">राजकीय क्षेत्र</option>
+            <option value="">निवडा...</option><option value="शेती">शेती</option><option value="शासकीय नोकरी">शासकीय नोकरी</option>
+            <option value="खाजगी नोकरी">खाजगी नोकरी</option><option value="कृषी व्यवसाय">कृषी व्यवसाय</option>
+            <option value="इतर व्यवसाय">इतर व्यवसाय</option><option value="सामाजिक क्षेत्र">सामाजिक क्षेत्र</option><option value="राजकीय क्षेत्र">राजकीय क्षेत्र</option>
           </select>
         </div>
         <div id="dynamicOccFields"></div>
 
         <div class="section-title">४. विशेष कौशल्य</div>
-        <div class="section-sub">(ज्या विषयात आपण रिसोर्स पर्सन म्हणून इतरांना मार्गदर्शन करू शकता त्याबाबत माहिती द्यावी)</div>
-
         <div class="form-group">
           <div class="skills-grid">
             <label class="skill-item"><input type="checkbox" name="skills" value="मृद परीक्षण व आरोग्य"> मृद परीक्षण व आरोग्य</label>
@@ -1149,37 +365,22 @@
             <label class="skill-item"><input type="checkbox" name="skills" value="कृषी यांत्रिकीकरण"> कृषी यांत्रिकीकरण</label>
             <label class="skill-item"><input type="checkbox" name="skills" value="कृषी माल बाजारपेठ व निर्यात"> बाजारपेठ व निर्यात</label>
             <label class="skill-item"><input type="checkbox" name="skills" value="स्पर्धा परीक्षा व करिअर मार्गदर्शन"> स्पर्धा परीक्षा व करिअर मार्गदर्शन</label>
-            <label class="skill-item" style="grid-column: 1 / -1; font-weight:700; color:#14532d;">
-              <input type="checkbox" id="otherSkillChk" onchange="toggleOtherSkills()"> इतर विषय (अनेक विषय ॲड करण्यासाठी येथे टिक करा)
-            </label>
+            <label class="skill-item" style="grid-column:1/-1; font-weight:700; color:#14532d;"><input type="checkbox" id="otherSkillChk" onchange="toggleOtherSkills()"> इतर विषय</label>
           </div>
-
           <div id="otherSkillsBox" class="hidden">
-            <div class="custom-skill-row">
-              <input type="text" id="customSkillInput" placeholder="विषयाचे नाव लिहा (उदा. रेशीम उद्योग)">
-              <button type="button" class="btn-add-tag" onclick="addCustomSkill()">+ जोडा</button>
-            </div>
+            <div class="custom-skill-row"><input type="text" id="customSkillInput" placeholder="विषयाचे नाव"><button type="button" class="btn-add-tag" onclick="addCustomSkill()">+ जोडा</button></div>
             <div id="customSkillTags" class="tag-list"></div>
           </div>
         </div>
 
         <div class="section-title">५. उल्लेखनीय कार्य</div>
-        <div class="form-group">
-          <label for="achievements">आजपर्यंत केलेले उल्लेखनीय कार्य (भूषविलेली पदे, मिळालेले पुरस्कार, विशेष उपक्रम)</label>
-          <textarea id="achievements" rows="3" placeholder="संक्षिप्त माहिती लिहा..."></textarea>
-        </div>
+        <div class="form-group"><textarea id="achievements" rows="3"></textarea></div>
 
         <div class="form-group">
-          <label>दिनांक २७ डिसेंबर २०२६ रोजीच्या कार्यक्रमास आपण प्रत्यक्ष उपस्थित राहू शकणार आहात का? <span class="req">*</span></label>
+          <label>दिनांक २७ डिसेंबर २०२६ रोजी प्रत्यक्ष उपस्थित राहणार का? <span class="req">*</span></label>
           <div class="privacy-box">
-            <label class="radio-option">
-              <input type="radio" name="attending27Dec" value="होय" required>
-              <span><b>होय</b>, मी २७ डिसेंबर २०२६ रोजी प्रत्यक्ष उपस्थित राहणार आहे.</span>
-            </label>
-            <label class="radio-option">
-              <input type="radio" name="attending27Dec" value="नाही" required>
-              <span><b>नाही</b>, प्रत्यक्ष येणे शक्य नाही (फक्त जिल्हा ॲग्रीकॉस डिरेक्टरीसाठी नोंदणी).</span>
-            </label>
+            <label class="radio-option"><input type="radio" name="attending27Dec" value="होय" required><span><b>होय</b>, मी उपस्थित राहणार आहे.</span></label>
+            <label class="radio-option"><input type="radio" name="attending27Dec" value="नाही" required><span><b>नाही</b>, फक्त डिरेक्टरीसाठी नोंदणी.</span></label>
           </div>
         </div>
 
@@ -1188,1019 +389,464 @@
     </div>
   </div>
 
-  <!-- ================= माझे रजिस्ट्रेशन शोधा ================= -->
+  <!-- सदस्य डिरेक्टरी -->
+  <div id="directorySection" class="hidden">
+    <div id="dirTeaserBox" class="teaser-card">
+      <span class="teaser-ribbon">✨ भव्य लोकार्पण सोहळा • २७ डिसेंबर २०२६ ✨</span>
+      <div class="teaser-visual-row">
+        <img src="bhausaheb1.png" class="teaser-side-img" alt="" onerror="this.style.visibility='hidden'">
+        <div class="teaser-crest">🔒</div>
+        <img src="washim_map.png" class="teaser-side-img" alt="" onerror="this.style.visibility='hidden'">
+      </div>
+      <h2 class="teaser-title">वत्सगुल्म ॲग्रीकॉस डिजिटल डिरेक्टरी</h2>
+      <p class="teaser-subtitle">रविवार, २७ डिसेंबर २०२६ रोजी मान्यवरांच्या शुभहस्ते लोकार्पित होत आहे!</p>
+      <div class="teaser-count-pill">🌾 आत्तापर्यंत <span id="teaserCount">...</span> ॲग्रीकॉस बांधव जोडले गेले आहेत!</div>
+      <div id="teaserTimerBox" class="teaser-timer-box">⏳ लोकार्पण वेळ मोजली जात आहे...</div>
+      <div class="teaser-actions">
+        <button type="button" class="btn-teaser-refresh" id="btnTeaserRefresh" onclick="checkLaunchAndOpen(this)">🔄 लोकार्पण झाले का तपासा</button>
+        <button type="button" class="btn-teaser-reg" onclick="openRegistrationDirectly()">📝 नवीन नोंदणी करा</button>
+      </div>
+      <div id="teaserStatusMsg" class="teaser-note"></div>
+    </div>
+
+    <div id="dirLiveContent" class="hidden">
+      <div class="dir-toolbar">
+        <div class="dir-search-row">
+          <input type="text" id="dirSearchInput" class="dir-search-input" placeholder="🔍 नाव, वर्ष, कॉलेज, गाव, पद किंवा ID..." oninput="renderDirectory()">
+          <button type="button" class="btn-refresh-dir" onclick="loadDirectory(true)">🔄 ताजे करा</button>
+        </div>
+        <div id="sectorPills" class="sector-pills"></div>
+      </div>
+      <div id="directoryContainer"><div class="dir-status-box">⏳ डिरेक्टरी लोड होत आहे...</div></div>
+    </div>
+  </div>
+
+  <!-- पास शोधा -->
   <div id="findSection" class="card hidden">
     <div class="section-title">माझे रजिस्ट्रेशन व पास शोधा</div>
-    <div class="form-group">
-      <label for="searchQuery">नोंदणीकृत रजिस्ट्रेशन नंबर किंवा मोबाईल क्रमांक टाका</label>
-      <input type="text" id="searchQuery" placeholder="उदा. PDKV/... किंवा WSMAGRI-001 किंवा 98XXXXXXXX">
-    </div>
+    <div class="form-group"><label for="searchQuery">रजिस्ट्रेशन नंबर किंवा मोबाईल क्रमांक</label><input type="text" id="searchQuery"></div>
     <button type="button" class="btn-submit" id="findBtn" onclick="findMyPass()">माहिती व पास शोधा 🔍</button>
   </div>
 
-  <!-- ================= आउटपुट: QR पास व स्टेटस पोस्टर ================= -->
+  <!-- पास व पोस्टर -->
   <div id="resultSection" class="hidden">
     <div class="card" style="text-align:center;">
       <h3 style="color:#15803d; margin-top:0;">🎟️ तुमचा डिजिटल एंट्री पास</h3>
-
       <div id="entryPassCard" class="pass-wrapper">
-        <div class="pass-header">
-          <span class="tag">OFFICIAL ENTRY PASS</span>
-          <h2>ॲग्रीकॉस दिन 2026 वाशिम</h2>
-          <p>२७ डिसेंबर २०२६ • डॉ. पंजाबराव देशमुख जयंती</p>
-        </div>
+        <div class="pass-header"><span class="tag">OFFICIAL ENTRY PASS</span><h2>ॲग्रीकॉस दिन 2026 वाशिम</h2></div>
         <div class="pass-visual-row">
-          <img src="bhausaheb1.png" class="side-graphic" alt="डॉ. पंजाबराव देशमुख" onerror="this.style.visibility='hidden'">
-          <img id="passPhoto" class="pass-photo" src="" alt="Member">
-          <img src="washim_map.png" class="side-graphic" alt="वाशिम जिल्हा नकाशा" onerror="this.style.visibility='hidden'">
+          <img src="bhausaheb1.png" class="side-graphic" alt="" onerror="this.style.visibility='hidden'">
+          <img id="passPhoto" class="pass-photo" src="" alt="">
+          <img src="washim_map.png" class="side-graphic" alt="" onerror="this.style.visibility='hidden'">
         </div>
         <div class="pass-body">
           <h3 id="passName" class="pass-name"></h3>
           <div id="passMeta" class="pass-meta"></div>
-          <div id="passIdBadge" class="pass-id-badge"></div>
-          <br>
+          <div id="passIdBadge" class="pass-id-badge"></div><br>
           <div class="pass-qr-box"><div id="qrcode"></div></div>
         </div>
         <div class="pass-footer">वत्सगुल्म ॲग्रीकॉस युनियन, वाशिम</div>
-        <div id="pdfMapStrip" class="pass-map-strip">
-          📍 कार्यक्रमस्थळाचे लोकेशन पाहण्यासाठी येथे क्लिक करा (Google Maps)
-        </div>
+        <div id="pdfMapStrip" class="pass-map-strip">📍 Google Maps लोकेशन</div>
         <div class="pass-credit">© Web App Developed By Abhijit Deogirkar</div>
       </div>
-
-      <button type="button" class="btn-wa" onclick="saveMagicLinkToWhatsApp()">
-        📲 माझ्या व्हॉट्सॲपवर पास लिंक व लोकेशन सेव्ह करा
-      </button>
-
-      <button type="button" class="btn-wa-share" onclick="sharePdfPass(this)">
-        📤 PDF पास थेट व्हॉट्सॲपवर पाठवा (Share PDF)
-      </button>
-
-      <a class="btn-map js-map-link" target="_blank" rel="noopener noreferrer" href="https://maps.app.goo.gl/S8RCKMzZsgPN84T26">
-        📍 कार्यक्रमस्थळी पोहोचण्यासाठी कृपया येथे क्लिक करा (Google Maps)
-      </a>
-
-      <button type="button" class="btn-backup-dl" onclick="downloadImage('entryPassCard', `Agricos_Pass_${safeFileId(currentRegId)}.png`)">
-        ⬇️ पास पुन्हा डाउनलोड करा (PNG)
-      </button>
-      <button type="button" class="btn-backup-dl" style="background:#dbeafe; color:#1e40af; border-color:#93c5fd;" onclick="downloadPdfPass(currentRegId)">
-        📄 क्लिकेबल PDF पास डाउनलोड करा
-      </button>
+      <button type="button" class="btn-wa" onclick="saveMagicLinkToWhatsApp()">📲 व्हॉट्सॲपवर पास लिंक सेव्ह करा</button>
+      <button type="button" class="btn-wa-share" onclick="sharePdfPass(this)">📤 PDF पास शेअर करा</button>
+      <a class="btn-map js-map-link" target="_blank" rel="noopener noreferrer" href="https://maps.app.goo.gl/S8RCKMzZsgPN84T26">📍 Google Maps</a>
+      <button type="button" class="btn-backup-dl" onclick="downloadImage('entryPassCard','Agricos_Pass.png')">⬇️ PNG पास</button>
+      <button type="button" class="btn-backup-dl" onclick="downloadPdfPass(currentRegId)">📄 PDF पास</button>
     </div>
 
     <div class="card" style="text-align:center;">
-      <h3 style="color:#b45309; margin-top:0;">📢 व्हॉट्सॲप स्टेटस पोस्टर</h3>
-
+      <h3 style="color:#b45309; margin-top:0;">📢 स्टेटस पोस्टर</h3>
       <div id="statusPosterCard" class="poster-wrapper">
         <span class="poster-top-badge">🌾 २७ डिसेंबर २०२६ • वाशिम 🌾</span>
         <div class="poster-title">ॲग्रीकॉस दिन 2026 वाशिम</div>
-        <div class="poster-sub">डॉ. पंजाबराव देशमुख जयंती व वाशिम जिल्हा ॲग्रीकॉस संमेलन</div>
         <div class="poster-visual-row">
-          <img src="bhausaheb1.png" class="poster-side-img" alt="डॉ. पंजाबराव देशमुख" onerror="this.style.visibility='hidden'">
-          <img id="posterPhoto" class="poster-photo" src="" alt="Member">
-          <img src="washim_map.png" class="poster-side-img" alt="वाशिम जिल्हा नकाशा" onerror="this.style.visibility='hidden'">
+          <img src="bhausaheb1.png" class="poster-side-img" alt="" onerror="this.style.visibility='hidden'">
+          <img id="posterPhoto" class="poster-photo" src="" alt="">
+          <img src="washim_map.png" class="poster-side-img" alt="" onerror="this.style.visibility='hidden'">
         </div>
-        <div class="poster-quote">"मी २७ डिसेंबरला वाशिम जिल्हा ॲग्रीकॉस दिनात सहभागी होत आहे! तुम्हीही नक्की या!"</div>
+        <div class="poster-quote">"मी २७ डिसेंबरला वाशिम जिल्हा ॲग्रीकॉस दिनात सहभागी होत आहे!"</div>
         <div id="posterName" class="poster-name"></div>
         <div id="posterTaluka" class="poster-taluka"></div>
-        <div class="poster-bottom">सस्नेह निमंत्रक: वत्सगुल्म ॲग्रीकॉस युनियन, वाशिम</div>
+        <div class="poster-bottom">वत्सगुल्म ॲग्रीकॉस युनियन, वाशिम</div>
       </div>
-
-      <button type="button" class="btn-wa" style="background:#b45309;" onclick="shareStatusPoster(this)">
-        📢 स्टेटस पोस्टर थेट व्हॉट्सॲपवर ठेवा (Share Poster)
-      </button>
-
-      <button type="button" class="btn-backup-dl" onclick="downloadImage('statusPosterCard', `Agricos_Status_${safeFileId(currentRegId)}.png`)">
-        ⬇️ स्टेटस पोस्टर पुन्हा डाउनलोड करा
-      </button>
-      <button type="button" class="btn-submit" style="background:#374151; margin-top:12px;" onclick="switchTab('directory')">👥 सदस्य डिरेक्टरी पहा</button>
+      <button type="button" class="btn-wa" style="background:#b45309;" onclick="shareStatusPoster(this)">📢 स्टेटस शेअर करा</button>
+      <button type="button" class="btn-backup-dl" onclick="downloadImage('statusPosterCard','Agricos_Status.png')">⬇️ PNG पोस्टर</button>
+      <button type="button" class="btn-submit" style="background:#374151;" onclick="openRegistrationDirectly()">➕ नवीन नोंदणी</button>
     </div>
   </div>
 </main>
 
-<!-- ================= अभिनंदन व स्वागत पॉप-अप ================= -->
+<!-- Modals -->
 <div id="welcomeModal" class="modal-overlay hidden">
   <div class="modal-box">
-    <div class="modal-icon">🎉🌾</div>
-    <h2 class="modal-title">हार्दिक अभिनंदन!</h2>
-    <p class="modal-msg">
-      आपले पहिल्या <b>'ॲग्रीकॉस दिन 2026 वाशिम'</b> करिताचे रजिस्ट्रेशन यशस्वीरित्या पूर्ण झाले आहे.<br><br>
-      <b>वत्सगुल्म ॲग्रीकॉस युनियन, वाशिम</b> द्वारा आयोजित या ऐतिहासिक स्नेहसंमेलनात आपली प्रत्यक्ष भेट घेण्यासाठी आम्ही आतुरतेने वाट पाहत आहोत. <b>आपले सहर्ष स्वागत आहे!</b> 🙏
-    </p>
-    <div class="modal-notice">
-      📲 <b>सूचना:</b> आपला डिजिटल एंट्री पास (फोटो व क्लिकेबल PDF) तसेच स्टेटस पोस्टर आपल्या मोबाईलमध्ये सेव्ह झाले आहे. पास कधीही सहज उघडण्यासाठी खालील हिरवे बटण दाबून <b>स्वतःच्या व्हॉट्सॲपवर सेव्ह करा</b>.
-    </div>
-    <button type="button" class="btn-wa" style="margin-top:0; margin-bottom:8px;" onclick="saveMagicLinkToWhatsApp()">
-      📲 माझ्या व्हॉट्सॲपवर पास व लोकेशन सेव्ह करा
-    </button>
-    <a class="btn-map js-map-link" style="margin-top:0; margin-bottom:8px;" target="_blank" rel="noopener noreferrer" href="https://maps.app.goo.gl/S8RCKMzZsgPN84T26">
-      📍 कार्यक्रमस्थळाचे लोकेशन पहा (Google Maps)
-    </a>
-    <button type="button" class="btn-submit" style="margin-top:0;" onclick="closeModal()">ठीक आहे, पास पहा ✅</button>
+    <h2>🎉 हार्दिक अभिनंदन!</h2>
+    <p>तुमचे रजिस्ट्रेशन यशस्वीरित्या पूर्ण झाले आहे.</p>
+    <button type="button" class="btn-wa" onclick="saveMagicLinkToWhatsApp()">📲 व्हॉट्सॲपवर सेव्ह करा</button>
+    <button type="button" class="btn-submit" onclick="closeModal()">ठीक आहे ✅</button>
   </div>
 </div>
 
-<!-- ================= सदस्य कौशल्य व उल्लेखनीय कार्य पॉप-अप (मागे जा बटनासह) ================= -->
-<div id="memberDetailModal" class="modal-overlay hidden" onclick="if(event.target === this) closeMemberDetail()">
+<div id="memberDetailModal" class="modal-overlay hidden" onclick="if(event.target===this)closeMemberDetail()">
   <div class="detail-modal-box">
-    <div class="dm-header">
-      <img id="dmPhoto" class="dm-photo" src="" alt="Member">
-      <div class="dm-title-wrap">
-        <h3 id="dmName" class="dm-name"></h3>
-        <div id="dmSub" class="dm-sub"></div>
-      </div>
-    </div>
+    <div class="dm-header"><img id="dmPhoto" class="dm-photo" src="" alt=""><div><h3 id="dmName" class="dm-name"></h3><div id="dmSub" class="dm-sub"></div></div></div>
     <div class="dm-switch-tabs">
-      <button type="button" class="dm-switch-btn" id="dmBtnSkills" onclick="switchMemberDetailTab('skills')">💡 विशेष कौशल्य</button>
+      <button type="button" class="dm-switch-btn" id="dmBtnSkills" onclick="switchMemberDetailTab('skills')">💡 कौशल्य</button>
       <button type="button" class="dm-switch-btn" id="dmBtnAch" onclick="switchMemberDetailTab('achievements')">🏆 उल्लेखनीय कार्य</button>
     </div>
     <div id="dmBody" class="dm-body"></div>
-    <div class="dm-footer">
-      <button type="button" class="btn-back-modal" onclick="closeMemberDetail()">← मागे जा</button>
-    </div>
+    <div class="dm-footer"><button type="button" class="btn-back-modal" onclick="closeMemberDetail()">← मागे जा</button></div>
   </div>
 </div>
 
-
-<!-- ================= पुष्पवृष्टी कॅनव्हास (Confetti / Flower Petals) ================= -->
 <canvas id="confettiCanvas" class="hidden"></canvas>
-
-<!-- ================= स्टेज लोकार्पण स्क्रीन (?stage=1) ================= -->
 <div id="stageOverlay" class="stage-overlay hidden">
-  <div class="stage-curtain left" id="stageCurtainLeft"></div>
-  <div class="stage-curtain right" id="stageCurtainRight"></div>
-
-  <div class="stage-topbar" id="stageTopbar">
-    <div class="stage-ctrl-group">
-      <button type="button" class="stage-mini-btn" onclick="toggleStageFullscreen()">⛶ फुलस्क्रीन</button>
-      <button type="button" class="stage-mini-btn" id="stageSoundBtn" onclick="enableStageSound()">🔊 साऊंड तपासा व चालू ठेवा</button>
-    </div>
-    <div class="stage-sync-pill" id="stageSyncPill">
-      <span class="sync-dot"></span>
-      <span id="stageSyncText">वायरलेस रिमोटशी जोडलेले...</span>
-    </div>
+  <div class="stage-curtain left"></div><div class="stage-curtain right"></div>
+  <div class="stage-topbar">
+    <div><button type="button" class="stage-mini-btn" onclick="toggleStageFullscreen()">⛶ फुलस्क्रीन</button><button type="button" class="stage-mini-btn" id="stageSoundBtn" onclick="enableStageSound()">🔊 साऊंड चालू करा</button></div>
+    <div class="stage-mini-btn" id="stageSyncText">वायरलेस रिमोटशी जोडलेले...</div>
   </div>
-
-  <div class="stage-center" id="stageCenterCard">
+  <div class="stage-center">
     <div id="stageReadyView">
-      <div class="stage-union-tag">🌾 वत्सगुल्म ॲग्रीकॉस युनियन, वाशिम 🌾</div>
+      <h1 class="stage-main-h1">ॲग्रीकॉस दिन 2026 वाशिम</h1>
       <div class="stage-hero-row">
-        <img src="bhausaheb1.png" class="stage-portrait" alt="डॉ. पंजाबराव देशमुख" onerror="this.style.visibility='hidden'">
-        <div class="stage-titles">
-          <h1 class="stage-main-h1">ॲग्रीकॉस दिन 2026 वाशिम</h1>
-          <div class="stage-sub-h2">डिजिटल सदस्य डिरेक्टरी — भव्य लोकार्पण सोहळा</div>
-          <div class="stage-date-line">रविवार, २७ डिसेंबर २०२६ • डॉ. पंजाबराव देशमुख जयंती</div>
-        </div>
-        <img src="washim_map.png" class="stage-portrait" alt="वाशिम जिल्हा नकाशा" onerror="this.style.visibility='hidden'">
+        <img src="bhausaheb1.png" class="stage-portrait" alt="" onerror="this.style.visibility='hidden'">
+        <div>👥 एकूण नोंदणी: <b id="stageTotalCount">...</b></div>
+        <img src="washim_map.png" class="stage-portrait" alt="" onerror="this.style.visibility='hidden'">
       </div>
-
-      <div class="stage-stats-chip">
-        👥 एकूण नोंदणीकृत ॲग्रीकॉस: <span id="stageTotalCount">...</span>
-      </div>
-
-      <div id="stageLaunchActionWrap">
-        <button type="button" class="btn-stage-launch" id="btnStageDirectLaunch" onclick="triggerStageDirectLaunch()">
-          🚀 डिजिटल डिरेक्टरी लोकार्पण करा
-        </button>
-        <div style="margin-top:12px; font-size:0.84rem; color:#a7f3d0;">
-          मान्यवरांच्या हस्ते वायरलेस टॅबलेटवर किंवा वरील बटनावर क्लिक करून लोकार्पण करा
-        </div>
-      </div>
-
-      <div id="stageAlreadyLiveBox" class="stage-already-box hidden">
-        <div style="font-weight:800; color:#fde68a; font-size:0.98rem;">
-          ✅ डिरेक्टरी सध्या आधीच लाईव्ह (Live) स्थितीत आहे!
-        </div>
-        <div style="font-size:0.84rem; color:#d1fae5; margin-top:4px;">
-          लोकार्पण सोहळ्यासाठी (पुन्हा काउंटडाऊन व पडदा उघडण्यासाठी) आधी खालील बटनाने लॉक करून सज्ज व्हा.
-        </div>
-        <div class="stage-already-actions">
-          <button type="button" class="stage-mini-btn" style="background:#991b1b; color:#fff; border-color:#fca5a5;" onclick="resetStageToLocked()">
-            🔒 लॉक करून सोहळ्यासाठी सज्ज व्हा
-          </button>
-          <button type="button" class="stage-mini-btn" style="background:#15803d; color:#fff; border-color:#86efac;" onclick="enterLiveDirectoryFromStage()">
-            👥 थेट लाईव्ह डिरेक्टरी पहा
-          </button>
-        </div>
+      <div id="stageLaunchActionWrap"><button type="button" class="btn-stage-launch" id="btnStageDirectLaunch" onclick="triggerStageDirectLaunch()">🚀 डिजिटल डिरेक्टरी लोकार्पण करा</button></div>
+      <div id="stageAlreadyLiveBox" class="hidden" style="margin-top:12px;">
+        <button type="button" class="stage-mini-btn" onclick="resetStageToLocked()">🔒 लॉक करा</button>
+        <button type="button" class="stage-mini-btn" onclick="enterLiveDirectoryFromStage()">👥 डिरेक्टरी पहा</button>
       </div>
     </div>
-
-    <div id="stageCountdownView" class="stage-countdown-wrap hidden">
-      <div class="stage-countdown-label">🎉 भव्य लोकार्पण सुरू होत आहे... 🎉</div>
-      <div id="stageCountdownNum" class="stage-countdown-num">5</div>
-      <div style="margin-top:12px; font-size:1.1rem; color:#d1fae5; font-weight:700;">
-        वत्सगुल्म ॲग्रीकॉस डिजिटल डिरेक्टरी — वाशिम
-      </div>
-    </div>
+    <div id="stageCountdownView" class="hidden"><div id="stageCountdownNum" class="stage-countdown-num">5</div></div>
   </div>
-
-  <div class="stage-qr-dock" id="stageQrDock">
-    <div id="stageAudienceQR" style="line-height:0; display:inline-block;"></div>
-    <div class="qr-cap">📱 अ‍ॅप उघडण्यासाठी स्कॅन करा</div>
-  </div>
+  <div class="stage-qr-dock"><div id="stageAudienceQR"></div><div style="font-size:0.7rem;font-weight:800;">स्कॅन करा</div></div>
 </div>
 
-<!-- लोकार्पणानंतर वरती दिसणारी अभिनंदन पट्टी -->
-<div id="stageCelebrationBanner" class="stage-celebration-banner hidden">
-  <span>🎉 वत्सगुल्म ॲग्रीकॉस डिजिटल डिरेक्टरी लोकार्पित झाली आहे!</span>
-  <button type="button" onclick="this.parentElement.classList.add('hidden')">बंद करा ✕</button>
-</div>
-
-<!-- ================= वायरलेस रिमोट कंट्रोलर (?remote=1) ================= -->
 <div id="remoteOverlay" class="remote-overlay hidden">
   <div class="remote-card">
-    <div style="font-size:0.82rem; color:#a7f3d0; font-weight:700;">🌾 वत्सगुल्म ॲग्रीकॉस युनियन, वाशिम</div>
-    <h2 style="margin:6px 0 4px; color:#fde68a; font-size:1.3rem;">डिजिटल डिरेक्टरी लोकार्पण रिमोट</h2>
-
-    <!-- PIN लॉगिन विभाग (फक्त आयोजकांनी सुरुवातीला अनलॉक करण्यासाठी) -->
-    <div id="remotePinStep" style="margin-top:16px;">
-      <p style="font-size:0.86rem; color:#d1fae5; margin:0 0 12px;">
-        मान्यवरांच्या हातात टॅबलेट/मोबाईल देण्यापूर्वी अ‍ॅडमिन PIN टाकून रिमोट सज्ज करा:
-      </p>
-      <input type="password" id="remotePinInput" inputmode="numeric" placeholder="अ‍ॅडमिन PIN टाका"
-        style="text-align:center; font-size:1.2rem; letter-spacing:4px; font-weight:800; margin-bottom:10px;">
-      <button type="button" class="btn-teaser-refresh" style="width:100%;" onclick="unlockRemoteController()">
-        🔓 रिमोट अनलॉक करा
-      </button>
+    <h2 style="color:#fde68a;margin:0 0 8px;">लोकार्पण रिमोट</h2>
+    <div id="remotePinStep">
+      <input type="password" id="remotePinInput" placeholder="PIN टाका" style="text-align:center;margin-bottom:10px;">
+      <button type="button" class="btn-teaser-refresh" id="btnRemoteUnlock" style="width:100%;" onclick="unlockRemoteController()">🔓 अनलॉक करा</button>
     </div>
-
-    <!-- अनलॉक झालेला मुख्य सोहळा रिमोट -->
     <div id="remoteControlStep" class="hidden">
-      <div id="remoteStatusBadge" class="remote-status-badge locked">⏳ स्थिती तपासत आहे...</div>
-
-      <div id="remoteReadyAction">
-        <button type="button" class="btn-remote-giant" id="btnRemoteLaunch" onclick="triggerWirelessLaunch()">
-          <span class="big-ico">🚀</span>
-          <span>येथे स्पर्श करून<br>लोकार्पण करा</span>
-        </button>
-        <div style="font-size:0.85rem; color:#d1fae5; line-height:1.45;">
-          वरील सोनेरी बटनावर स्पर्श करताच समोरच्या मुख्य पडद्यावर <b>काउंटडाऊन व पुष्पवृष्टीसह</b> डिरेक्टरी लोकार्पित होईल.
-        </div>
-      </div>
-
-      <div id="remoteDoneBox" class="remote-done-box hidden">
-        <div style="font-size:2.4rem;">🎉🌾👏</div>
-        <h3 style="margin:6px 0; color:#fde68a; font-size:1.15rem;">हार्दिक अभिनंदन!</h3>
-        <p style="margin:0; font-size:0.88rem; color:#dcfce7; line-height:1.5;">
-          <b>वत्सगुल्म ॲग्रीकॉस डिजिटल सदस्य डिरेक्टरी</b> यशस्वीरित्या लोकार्पित झाली असून सर्व सदस्यांच्या मोबाईलवर लाईव्ह झाली आहे!
-        </p>
-      </div>
-
-      <!-- फक्त आयोजकांसाठी खालील लपलेले रिसेट/चाचणी नियंत्रण -->
-      <details class="remote-admin-details">
-        <summary>⚙️ आयोजक नियंत्रण (रिहर्सल / रिसेट)</summary>
-        <div class="remote-admin-btns">
-          <button type="button" class="btn-remote-sub danger" id="btnRemoteLock" onclick="lockDirectoryFromRemote()">
-            🔒 पुन्हा लॉक करा (Teaser Mode वर आणा)
-          </button>
-          <button type="button" class="btn-remote-sub" onclick="copyStageUrl()">
-            📋 स्टेज स्क्रीन लिंक कॉपी करा (?stage=1)
-          </button>
-          <button type="button" class="btn-remote-sub" onclick="window.location.href = window.location.origin + window.location.pathname;">
-            👥 मुख्य अ‍ॅप उघडा
-          </button>
-        </div>
-      </details>
+      <div id="remoteStatusBadge" class="remote-status-badge">⏳ तपासत आहे...</div>
+      <button type="button" class="btn-remote-giant" id="btnRemoteLaunch" onclick="triggerWirelessLaunch()">🚀 लोकार्पण करा</button>
+      <button type="button" class="btn-teaser-reg" style="width:100%;margin-top:10px;" onclick="lockDirectoryFromRemote()">🔒 पुन्हा लॉक करा</button>
     </div>
   </div>
 </div>
 
-<footer class="main-footer">
-  © Web App Developed By Abhijit Deogirkar
-</footer>
+<footer class="main-footer">© Web App Developed By Abhijit Deogirkar</footer>
 
 <script>
-  // === Apps Script Web App URL व लोकेशन लिंक ===
   const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzlNl-ICLehYiz-Stb9FsFBdm4QEEljJJeEnxQuIxe36cjQm1VcsTQcakiyOLVju6iK/exec";
   const MAP_URL = "https://maps.app.goo.gl/S8RCKMzZsgPN84T26";
-
   const DEFAULT_PREVIEW = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='80'><rect width='100%' height='100%' fill='%23d1d5db'/><text x='50%' y='54%' dominant-baseline='middle' text-anchor='middle' font-size='12' fill='%234b5563'>फोटो</text></svg>";
   const DEFAULT_AVATAR = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23dcfce7'/><circle cx='50' cy='38' r='18' fill='%2315803d'/><path d='M20 88 C20 65, 80 65, 80 88 Z' fill='%2315803d'/></svg>";
 
-  const SECTOR_ORDER = [
-    'शासकीय नोकरी',
-    'खाजगी नोकरी',
-    'कृषी व्यवसाय',
-    'शेती',
-    'इतर व्यवसाय',
-    'सामाजिक क्षेत्र',
-    'राजकीय क्षेत्र'
-  ];
-  const SECTOR_ICONS = {
-    'शासकीय नोकरी': '🏛️',
-    'खाजगी नोकरी': '🏢',
-    'कृषी व्यवसाय': '🌱',
-    'शेती': '🚜',
-    'इतर व्यवसाय': '💼',
-    'सामाजिक क्षेत्र': '🤝',
-    'राजकीय क्षेत्र': '🇮🇳'
-  };
+  const SECTOR_ORDER = ['शासकीय नोकरी','खाजगी नोकरी','कृषी व्यवसाय','शेती','इतर व्यवसाय','सामाजिक क्षेत्र','राजकीय क्षेत्र'];
+  const SECTOR_ICONS = {'शासकीय नोकरी':'🏛️','खाजगी नोकरी':'🏢','कृषी व्यवसाय':'🌱','शेती':'🚜','इतर व्यवसाय':'💼','सामाजिक क्षेत्र':'🤝','राजकीय क्षेत्र':'🇮🇳'};
 
-  let compressedPhotoBase64 = "";
-  let customSkills = [];
-  let currentRegId = "";
-  let currentMember = {};
+  let compressedPhotoBase64='', customSkills=[], currentRegId='', currentMember={};
+  let directoryMembers=[], directoryLoaded=false, directoryLaunched=false, selectedSector='ALL', activeDetailMemberIdx=-1;
+  let userInteractedWithTabs=false, stagePollTimer=null, stageLaunching=false, stageInitialLocked=false, remoteAdminPin='', teaserTimerInterval=null, audioCtx=null;
 
-  let directoryMembers = [];
-  let directoryLoaded = false;
-  let directoryLaunched = false;
-  let selectedSector = 'ALL';
-  let activeDetailMemberIdx = -1;
-  let userInteractedWithTabs = false;
+  const delay = ms => new Promise(r => setTimeout(r, ms));
+  const escapeHtml = s => String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+  const safeFileId = id => String(id||'2026').replace(/[^a-zA-Z0-9_-]/g,'_');
+  const cleanMobileNumber = v => { let d=String(v||'').replace(/\D/g,''); if(d.length===12&&d.startsWith('91'))d=d.slice(2); if(d.length===11&&d.startsWith('0'))d=d.slice(1); return d.slice(0,10); };
+  const stripSalutationForSort = n => { let s=String(n||'').trim(); const rx=/^(श्रीमती|सौ|कु|श्री|डॉ|प्रा|अॅड|ॲड|mrs|ms|miss|mr|dr|smt|shri|ku)\.?\s+/i; while(rx.test(s))s=s.replace(rx,'').trim(); return s; };
+  const extractYearNum = y => { const m=String(y||'').match(/\d{4}/); return m?parseInt(m[0],10):9999; };
+  const sortBySeniorityAndName = (a,b) => extractYearNum(a.admissionYear)-extractYearNum(b.admissionYear) || stripSalutationForSort(a.fullName).localeCompare(stripSalutationForSort(b.fullName),'mr',{sensitivity:'base'});
 
-  // स्टेज व वायरलेस रिमोट स्थिती
-  let isStageMode = false;
-  let isRemoteMode = false;
-  let stagePollTimer = null;
-  let stageLaunching = false;
-  let stageInitialLocked = false;
-  let remoteAdminPin = '';
-  let teaserTimerInterval = null;
-  let audioCtx = null;
+  function setRegFormExpanded(exp){ document.getElementById('registerSection').classList.toggle('hidden',!exp); document.getElementById('regAccBadge').textContent=exp?'▲ बंद करा':'▼ उघडा'; }
+  function toggleRegFormBody(){ setRegFormExpanded(document.getElementById('registerSection').classList.contains('hidden')); }
+  function syncDirectoryLockUI(){ document.getElementById('dirTeaserBox').classList.toggle('hidden',directoryLaunched); document.getElementById('dirLiveContent').classList.toggle('hidden',!directoryLaunched); }
 
-  function delay(ms) {
-    return new Promise(resolve => setTimeout(resolve, ms));
-  }
-
-  function escapeHtml(str) {
-    return String(str || '')
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;')
-      .replace(/'/g, '&#39;');
-  }
-
-  function safeFileId(id) {
-    return String(id || '2026').replace(/[^a-zA-Z0-9_-]/g, '_');
-  }
-
-  function cleanMobileNumber(val) {
-    let digits = String(val || '').replace(/\D/g, '');
-    if (digits.length === 12 && digits.startsWith('91')) digits = digits.slice(2);
-    if (digits.length === 11 && digits.startsWith('0')) digits = digits.slice(1);
-    return digits.slice(0, 10);
-  }
-
-  // अ, आ, इ... नुसार अचूक क्रमवारीसाठी नावातील संबोधन काढणे
-  function stripSalutationForSort(name) {
-    let s = String(name || '').trim();
-    const rx = /^(श्रीमती|सौ|कु|श्री|डॉ|प्रा|अॅड|ॲड|mrs|ms|miss|mr|dr|smt|shri|ku)\.?\s+/i;
-    while (rx.test(s)) {
-      s = s.replace(rx, '').trim();
-    }
-    return s;
-  }
-
-  // प्रवेश वर्षातून संख्यात्मक वर्ष काढणे (उदा. "1968" -> 1968)
-  function extractYearNum(yr) {
-    const m = String(yr || '').match(/\d{4}/);
-    return m ? parseInt(m[0], 10) : 9999;
-  }
-
-  // सिनियर ते ज्युनियर (प्रवेश वर्षानुसार) व समान वर्षात अ, आ, इ... नुसार क्रमवारी
-  function sortBySeniorityAndName(a, b) {
-    const yDiff = extractYearNum(a.admissionYear) - extractYearNum(b.admissionYear);
-    if (yDiff !== 0) return yDiff;
-    const nA = stripSalutationForSort(a.fullName);
-    const nB = stripSalutationForSort(b.fullName);
-    return nA.localeCompare(nB, 'mr', { sensitivity: 'base' });
-  }
-
-  async function postApi(payload, timeoutMs = 25000) {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), timeoutMs);
-    try {
-      const res = await fetch(SCRIPT_URL, {
-        method: 'POST',
-        redirect: 'follow',
-        cache: 'no-store',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(payload),
-        signal: controller.signal
-      });
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      const text = await res.text();
-      try {
-        return JSON.parse(text);
-      } catch (parseErr) {
-        throw new Error('सर्व्हरकडून अयोग्य प्रतिसाद आला (Apps Script Deploy मध्ये Access: Anyone तपासा).');
-      }
-    } finally {
-      clearTimeout(timer);
-    }
-  }
-
-  // PNG आणि PDF डाउनलोडमध्ये १००% अचूक दिसण्यासाठी शुद्ध HTML ब्लॉक्समध्ये QR कोड तयार करणे
-  function renderPassQR(text) {
-    const qrBox = document.getElementById('qrcode');
-    qrBox.innerHTML = '';
-    const str = String(text || '').trim();
-    if (!str || typeof QRCode === 'undefined') return;
-
-    const tmp = document.createElement('div');
-    const qr = new QRCode(tmp, {
-      text: str,
-      width: 130,
-      height: 130,
-      colorDark: "#064e3b",
-      colorLight: "#ffffff",
-      correctLevel: QRCode.CorrectLevel.H
-    });
-
-    if (qr && qr._oQRCode && typeof qr._oQRCode.getModuleCount === 'function') {
-      const model = qr._oQRCode;
-      const count = model.getModuleCount();
-      const cell = Math.max(2, Math.floor(136 / count));
-      const size = count * cell;
-
-      const wrap = document.createElement('div');
-      wrap.style.position = 'relative';
-      wrap.style.width = size + 'px';
-      wrap.style.height = size + 'px';
-      wrap.style.backgroundColor = '#ffffff';
-      wrap.style.margin = '0 auto';
-
-      const frag = document.createDocumentFragment();
-      for (let r = 0; r < count; r++) {
-        let c = 0;
-        while (c < count) {
-          if (model.isDark(r, c)) {
-            let run = 1;
-            while (c + run < count && model.isDark(r, c + run)) run++;
-            const block = document.createElement('div');
-            block.style.position = 'absolute';
-            block.style.left = (c * cell) + 'px';
-            block.style.top = (r * cell) + 'px';
-            block.style.width = (run * cell) + 'px';
-            block.style.height = cell + 'px';
-            block.style.backgroundColor = '#064e3b';
-            frag.appendChild(block);
-            c += run;
-          } else {
-            c++;
-          }
-        }
-      }
-      wrap.appendChild(frag);
-      qrBox.appendChild(wrap);
-    } else {
-      new QRCode(qrBox, {
-        text: str,
-        width: 130,
-        height: 130,
-        colorDark: "#064e3b",
-        colorLight: "#ffffff",
-        correctLevel: QRCode.CorrectLevel.H
-      });
-    }
-  }
-
-  // प्रवेश वर्ष ड्रॉपडाऊन: 2026 ते 1968 (शुद्ध 4-अंकी टेक्स्ट स्वरूपात)
-  (function populateYears() {
-    const sel = document.getElementById('admissionYear');
-    sel.innerHTML = '<option value="">निवडा...</option>';
-    for (let y = 2026; y >= 1968; y--) {
-      const yrText = String(y);
-      const opt = document.createElement('option');
-      opt.value = yrText;
-      opt.textContent = yrText;
-      sel.appendChild(opt);
-    }
-  })();
-
-  window.addEventListener('DOMContentLoaded', () => {
-    document.querySelectorAll('.js-map-link').forEach(a => { a.href = MAP_URL; });
-
-    const params = new URLSearchParams(window.location.search);
-    const idParam = params.get('id');
-    isStageMode = params.get('stage') === '1';
-    isRemoteMode = params.get('remote') === '1';
-
-    startTeaserCountdown();
-
-    if (isRemoteMode) {
-      initRemoteMode();
-      return;
-    }
-
-    if (isStageMode) {
-      initStageMode();
-      return;
-    }
-
-    if (idParam) {
-      switchTab('find', true);
-      document.getElementById('searchQuery').value = idParam;
-      findMyPass();
-      loadPublicStats(false);
-    } else {
-      // लोकार्पणापूर्वी नोंदणी फॉर्म थेट उघडा राहील (नोंदणी बंद दिसणार नाही).
-      // २७ तारखेला लोकार्पण (Live) होताच loadPublicStats आपोआप सदस्य डिरेक्टरी उघडेल.
-      switchTab('register', true);
-      setRegFormExpanded(true);
-      loadPublicStats(true);
-    }
-  });
-
-  async function loadPublicStats(autoSwitchIfLaunched = false, attempt = 1) {
-    try {
-      const data = await postApi({ action: 'publicStats' }, 20000);
-      if (data.status === 'success') {
-        document.getElementById('statTotal').textContent = data.total;
-        document.getElementById('statAttending').textContent = data.attendingCount;
-        document.getElementById('statPresent').textContent = data.presentCount;
-
-        const tc = document.getElementById('teaserCount');
-        if (tc) tc.textContent = data.total + '+';
-        const stc = document.getElementById('stageTotalCount');
-        if (stc) stc.textContent = data.total;
-
-        directoryLaunched = Boolean(data.directoryLaunched);
-        syncDirectoryLockUI();
-        if (autoSwitchIfLaunched && directoryLaunched && !userInteractedWithTabs) {
-          switchTab('directory', true);
-          loadDirectory(false);
-        }
-      } else {
-        throw new Error(data.message || 'Stats failed');
-      }
-    } catch (e) {
-      console.error('Stats load error:', e);
-      if (attempt < 2) {
-        setTimeout(() => loadPublicStats(autoSwitchIfLaunched, attempt + 1), 2000);
-        return;
-      }
-      ['statTotal', 'statAttending', 'statPresent'].forEach(id => {
-        const el = document.getElementById(id);
-        if (el && el.textContent === '...') el.textContent = '—';
-      });
-      const tc = document.getElementById('teaserCount');
-      if (tc && tc.textContent === '...') tc.textContent = 'अनेक';
-    }
-  }
-
-  function syncDirectoryLockUI() {
-    const teaser = document.getElementById('dirTeaserBox');
-    const live = document.getElementById('dirLiveContent');
-    if (!teaser || !live) return;
-    if (directoryLaunched) {
-      teaser.classList.add('hidden');
-      live.classList.remove('hidden');
-    } else {
-      teaser.classList.remove('hidden');
-      live.classList.add('hidden');
-    }
-  }
-
-  function openRegistrationDirectly() {
-    switchTab('register');
-    setRegFormExpanded(true);
-    document.getElementById('registerWrapper').scrollIntoView({ behavior: 'smooth' });
-  }
-
-  // Teaser स्क्रीनवरील २७ डिसेंबर २०२६ चे लाईव्ह काउंटडाऊन
-  function startTeaserCountdown() {
-    const el = document.getElementById('teaserTimerBox');
-    if (!el) return;
-    const targetMs = new Date('2026-12-27T10:30:00+05:30').getTime();
-    function tick() {
-      const diff = targetMs - Date.now();
-      if (diff <= 0) {
-        el.innerHTML = '🎉 आजच सभागृहात भव्य लोकार्पण होत आहे! उद्घाटन होताच खालील <b>Refresh</b> बटनावर क्लिक करा.';
-        return;
-      }
-      const hrs = Math.floor(diff / 3600000);
-      const mins = Math.floor((diff % 3600000) / 60000);
-      const secs = Math.floor((diff % 60000) / 1000);
-      const pad = n => String(n).padStart(2, '0');
-      el.innerHTML = `⏳ लोकार्पणासाठी उर्वरित वेळ: <span style="font-size:1.05rem; color:#fff;">${pad(hrs)} तास : ${pad(mins)} मिनिटे : ${pad(secs)} सेकंद</span>`;
-    }
-    tick();
-    if (teaserTimerInterval) clearInterval(teaserTimerInterval);
-    teaserTimerInterval = setInterval(tick, 1000);
-  }
-
-  // प्रेक्षकांच्या मोबाईलवरील Refresh बटण
-  async function checkLaunchAndOpen(btn) {
-    const msgEl = document.getElementById('teaserStatusMsg');
-    const origText = btn ? btn.textContent : '';
-    if (btn) { btn.disabled = true; btn.textContent = 'तपासत आहे... ⏳'; }
-    if (msgEl) msgEl.textContent = '';
-
-    try {
-      const data = await postApi({ action: 'launchStatus' }, 15000);
-      if (data.status === 'success' && data.directoryLaunched) {
-        directoryLaunched = true;
-        syncDirectoryLockUI();
-        launchConfettiShower(4500);
-        loadDirectory(true);
-      } else {
-        if (msgEl) {
-          msgEl.textContent = '🔒 अद्याप लोकार्पण सुरू व्हायचे आहे. मान्यवरांच्या हस्ते उद्घाटन होताच येथे डिरेक्टरी खुली होईल!';
-        }
-      }
-    } catch (err) {
-      if (msgEl) msgEl.textContent = '⚠️ नेटवर्क त्रुटी. कृपया पुन्हा प्रयत्न करा.';
-    } finally {
-      if (btn) { btn.disabled = false; btn.textContent = origText; }
-    }
-  }
-
-  function setRegFormExpanded(expanded) {
-    const sec = document.getElementById('registerSection');
-    const badge = document.getElementById('regAccBadge');
-    sec.classList.toggle('hidden', !expanded);
-    badge.textContent = expanded ? '▲ बंद करा' : '▼ उघडा';
-  }
-
-  function toggleRegFormBody() {
-    const sec = document.getElementById('registerSection');
-    setRegFormExpanded(sec.classList.contains('hidden'));
-  }
-
-  function switchTab(tab, isSystem = false) {
-    if (!isSystem) userInteractedWithTabs = true;
-
-    document.getElementById('directorySection').classList.toggle('hidden', tab !== 'directory');
-    document.getElementById('registerWrapper').classList.toggle('hidden', tab !== 'register');
-    document.getElementById('findSection').classList.toggle('hidden', tab !== 'find');
-
-    document.getElementById('tabDir').classList.toggle('active', tab === 'directory');
-    document.getElementById('tabReg').classList.toggle('active', tab === 'register');
-    document.getElementById('tabFind').classList.toggle('active', tab === 'find');
+  function switchTab(tab, isSystem){
+    if(!isSystem) userInteractedWithTabs = true;
+    document.getElementById('registerWrapper').classList.toggle('hidden', tab!=='register');
+    document.getElementById('directorySection').classList.toggle('hidden', tab!=='directory');
+    document.getElementById('findSection').classList.toggle('hidden', tab!=='find');
     document.getElementById('resultSection').classList.add('hidden');
+    document.getElementById('tabReg').classList.toggle('active', tab==='register');
+    document.getElementById('tabDir').classList.toggle('active', tab==='directory');
+    document.getElementById('tabFind').classList.toggle('active', tab==='find');
+    if(tab==='register') setRegFormExpanded(!directoryLaunched);
+    if(tab==='directory'){ syncDirectoryLockUI(); if(directoryLaunched && !directoryLoaded) loadDirectory(false); }
+  }
+  function openRegistrationDirectly(){ switchTab('register',false); setRegFormExpanded(true); document.getElementById('registerWrapper').scrollIntoView({behavior:'smooth'}); }
 
-    if (tab === 'register') {
-      // लोकार्पणापूर्वी नोंदणी फॉर्म उघडा दिसेल; लोकार्पणानंतर कोलॅप्स राहील (क्लिक केल्यावर उघडेल)
-      setRegFormExpanded(!directoryLaunched);
-    }
-    if (tab === 'directory') {
-      syncDirectoryLockUI();
-      if (directoryLaunched && !directoryLoaded) {
-        loadDirectory(false);
-      }
-    }
+  async function postApi(payload, timeoutMs=25000){
+    const ctrl = new AbortController();
+    const t = setTimeout(()=>ctrl.abort(), timeoutMs);
+    try{
+      const res = await fetch(SCRIPT_URL,{method:'POST',redirect:'follow',cache:'no-store',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload),signal:ctrl.signal});
+      if(!res.ok) throw new Error('HTTP '+res.status);
+      return JSON.parse(await res.text());
+    } finally { clearTimeout(t); }
   }
 
-  // ================= सदस्य डिरेक्टरी लोड व रेंडर =================
-  async function loadDirectory(forceReload = false) {
-    if (directoryLoaded && !forceReload) {
-      renderDirectory();
-      return;
-    }
-    const box = document.getElementById('directoryContainer');
-    box.innerHTML = '<div class="dir-status-box">⏳ सदस्य डिरेक्टरी लोड होत आहे... कृपया थांबा</div>';
-
-    try {
-      const data = await postApi({ action: 'getDirectory' }, 25000);
-      if (data.status === 'locked') {
-        directoryLaunched = false;
+  async function loadPublicStats(autoSwitch=false, attempt=1){
+    try{
+      const d = await postApi({action:'publicStats'},20000);
+      if(d.status==='success'){
+        document.getElementById('statTotal').textContent=d.total;
+        document.getElementById('statAttending').textContent=d.attendingCount;
+        document.getElementById('statPresent').textContent=d.presentCount;
+        document.getElementById('teaserCount').textContent=d.total+'+';
+        document.getElementById('stageTotalCount').textContent=d.total;
+        directoryLaunched=Boolean(d.directoryLaunched);
         syncDirectoryLockUI();
-        return;
+        if(autoSwitch && directoryLaunched && !userInteractedWithTabs){ switchTab('directory',true); loadDirectory(false); }
       }
-      if (data.status === 'success' && Array.isArray(data.members)) {
-        directoryLaunched = true;
-        syncDirectoryLockUI();
-        directoryMembers = data.members;
-        directoryLoaded = true;
-        buildSectorPills();
-        renderDirectory();
-      } else {
-        throw new Error(data.message || 'Load failed');
-      }
-    } catch (err) {
-      box.innerHTML = `<div class="dir-status-box">⚠️ डिरेक्टरी लोड करताना अडचण आली.<br><br>
-        <button type="button" class="btn-refresh-dir" style="padding:8px 16px;" onclick="loadDirectory(true)">🔄 पुन्हा प्रयत्न करा</button>
-      </div>`;
+    }catch(e){
+      if(attempt<2){ setTimeout(()=>loadPublicStats(autoSwitch,attempt+1),2000); return; }
+      ['statTotal','statAttending','statPresent'].forEach(id=>{ const el=document.getElementById(id); if(el&&el.textContent==='...')el.textContent='—'; });
     }
   }
 
-  function getOrderedSectors(members) {
-    const found = new Set(members.map(m => m.occupationType || 'इतर'));
-    const ordered = [];
-    SECTOR_ORDER.forEach(s => { if (found.has(s)) ordered.push(s); });
-    found.forEach(s => { if (!ordered.includes(s)) ordered.push(s); });
-    return ordered;
+  function startTeaserCountdown(){
+    const el=document.getElementById('teaserTimerBox'); if(!el) return;
+    const target=new Date(2026,11,27,10,30,0).getTime();
+    const tick=()=>{ const diff=target-Date.now(); if(diff<=0){ el.innerHTML='🎉 आजच लोकार्पण होत आहे! Refresh दाबा.'; return; }
+      const p=n=>String(n).padStart(2,'0');
+      el.innerHTML='⏳ उर्वरित वेळ: '+p(Math.floor(diff/3600000))+' : '+p(Math.floor(diff%3600000/60000))+' : '+p(Math.floor(diff%60000/1000)); };
+    tick(); clearInterval(teaserTimerInterval); teaserTimerInterval=setInterval(tick,1000);
   }
 
-  function buildSectorPills() {
-    const pillsEl = document.getElementById('sectorPills');
-    const counts = {};
-    directoryMembers.forEach(m => {
-      const sec = m.occupationType || 'इतर';
-      counts[sec] = (counts[sec] || 0) + 1;
+  async function checkLaunchAndOpen(btn){
+    const msg=document.getElementById('teaserStatusMsg');
+    if(btn){btn.disabled=true;btn.textContent='तपासत आहे... ⏳';}
+    try{
+      const d=await postApi({action:'launchStatus'},15000);
+      if(d.status==='success'&&d.directoryLaunched){ directoryLaunched=true; syncDirectoryLockUI(); launchConfettiShower(4500); loadDirectory(true); }
+      else if(msg) msg.textContent='🔒 अद्याप लोकार्पण व्हायचे आहे.';
+    }catch(e){ if(msg) msg.textContent='⚠️ नेटवर्क त्रुटी.'; }
+    finally{ if(btn){btn.disabled=false;btn.textContent='🔄 लोकार्पण झाले का तपासा';} }
+  }
+
+  async function loadDirectory(force=false){
+    if(directoryLoaded&&!force){renderDirectory();return;}
+    const box=document.getElementById('directoryContainer');
+    box.innerHTML='<div class="dir-status-box">⏳ डिरेक्टरी लोड होत आहे...</div>';
+    try{
+      const d=await postApi({action:'getDirectory'},25000);
+      if(d.status==='locked'){directoryLaunched=false;syncDirectoryLockUI();return;}
+      if(d.status==='success'){directoryLaunched=true;syncDirectoryLockUI();directoryMembers=d.members||[];directoryLoaded=true;buildSectorPills();renderDirectory();}
+    }catch(e){ box.innerHTML='<div class="dir-status-box">⚠️ लोड होऊ शकले नाही. <button type="button" class="btn-refresh-dir" onclick="loadDirectory(true)">पुन्हा प्रयत्न</button></div>'; }
+  }
+
+  function getOrderedSectors(list){ const f=new Set(list.map(m=>m.occupationType||'इतर')); const o=[]; SECTOR_ORDER.forEach(s=>{if(f.has(s))o.push(s);}); f.forEach(s=>{if(!o.includes(s))o.push(s);}); return o; }
+  function buildSectorPills(){
+    const el=document.getElementById('sectorPills'), c={};
+    directoryMembers.forEach(m=>{const s=m.occupationType||'इतर';c[s]=(c[s]||0)+1;});
+    let h='<button type="button" class="sector-pill '+(selectedSector==='ALL'?'active':'')+'" data-sector="ALL" onclick="selectSector(this.dataset.sector)">🌾 सर्व ('+directoryMembers.length+')</button>';
+    getOrderedSectors(directoryMembers).forEach(s=>{ h+='<button type="button" class="sector-pill '+(selectedSector===s?'active':'')+'" data-sector="'+escapeHtml(s)+'" onclick="selectSector(this.dataset.sector)">'+(SECTOR_ICONS[s]||'📌')+' '+escapeHtml(s)+' ('+c[s]+')</button>'; });
+    el.innerHTML=h;
+  }
+  function selectSector(s){selectedSector=s;buildSectorPills();renderDirectory();}
+
+  function renderDirectory(){
+    const container=document.getElementById('directoryContainer');
+    const q=(document.getElementById('dirSearchInput').value||'').trim().toLowerCase();
+    const filtered=directoryMembers.map((m,i)=>Object.assign({},m,{_idx:i})).filter(m=>{
+      if(selectedSector!=='ALL'&&(m.occupationType||'इतर')!==selectedSector)return false;
+      if(!q)return true;
+      return [m.fullName,m.regId,m.college,m.admissionYear,m.occupationType,m.occupationDetail1,m.occupationDetail2,m.taluka,m.village,m.expertise,m.achievements,m.privacyHide?'':m.mobile].join(' ').toLowerCase().includes(q);
+    }).sort(sortBySeniorityAndName);
+
+    if(!filtered.length){container.innerHTML='<div class="dir-status-box">🔍 सदस्य आढळले नाहीत.</div>';return;}
+    const title=selectedSector==='ALL'?'🌾 सर्व सदस्य — सिनियर ते ज्युनियर':((SECTOR_ICONS[selectedSector]||'📌')+' '+escapeHtml(selectedSector));
+    let html='<div class="sector-header"><h3>'+title+'</h3><span class="sector-count">'+filtered.length+' सदस्य</span></div><div class="members-grid">';
+    filtered.forEach((m,pos)=>{
+      const alt=pos%2===0?'card-alt-green':'card-alt-gold';
+      const mob=cleanMobileNumber(m.mobile), wa=cleanMobileNumber(m.whatsapp||m.mobile)||mob;
+      const contact=m.privacyHide
+        ?'<div class="mc-contact-box"><div class="mc-phone-line"><span class="mc-phone-hidden">📞 XXXXXXXXXX</span><span class="mc-hide-badge">🔒 Hide</span></div></div>'
+        :(mob.length===10?'<div class="mc-contact-box"><div class="mc-phone-line"><span>📞 '+escapeHtml(mob)+'</span></div><div class="mc-contact-actions"><a class="mc-act-btn call" href="tel:+91'+mob+'">📞 कॉल</a><a class="mc-act-btn sms" href="sms:+91'+mob+'">💬 SMS</a><a class="mc-act-btn wa" href="https://wa.me/91'+wa+'" target="_blank" rel="noopener noreferrer">📲 WA</a></div></div>':'');
+      html+='<article class="member-card '+alt+'"><div><div class="mc-top"><img class="mc-photo" src="'+(m.photoUrl?escapeHtml(m.photoUrl):DEFAULT_AVATAR)+'" loading="lazy" onerror="this.onerror=null;this.src=DEFAULT_AVATAR;"><div><h4 class="mc-name">'+escapeHtml(m.fullName)+'</h4><div class="mc-badges"><span class="mc-badge-id">🆔 '+escapeHtml(m.regId)+'</span>'+(m.admissionYear?'<span class="mc-badge-year">📅 '+escapeHtml(m.admissionYear)+'</span>':'')+'</div></div></div><div class="mc-details">'+(m.college?'<div class="mc-detail-row">🎓 <span>'+escapeHtml(m.college)+'</span></div>':'')+'<div class="mc-detail-row">💼 <span><b>'+escapeHtml(m.occupationType)+'</b>'+([m.occupationDetail1,m.occupationDetail2].filter(Boolean).length?' — '+escapeHtml([m.occupationDetail1,m.occupationDetail2].filter(Boolean).join(' • ')):'')+'</span></div>'+(m.taluka?'<div class="mc-detail-row">📍 <span>ता. '+escapeHtml(m.taluka)+'</span></div>':'')+'</div>'+contact+'</div><div class="mc-tabs"><button type="button" class="mc-tab-btn skill-btn '+((m.expertise||'').trim()?'':'is-empty')+'" onclick="openMemberDetail('+m._idx+',\'skills\')">💡 कौशल्य</button><button type="button" class="mc-tab-btn ach-btn '+((m.achievements||'').trim()?'':'is-empty')+'" onclick="openMemberDetail('+m._idx+',\'achievements\')">🏆 उल्लेखनीय कार्य</button></div></article>';
     });
-    const sectors = getOrderedSectors(directoryMembers);
-
-    let html = `<button type="button" class="sector-pill ${selectedSector === 'ALL' ? 'active' : ''}" data-sector="ALL" onclick="selectSector(this.dataset.sector)">🌾 सर्व क्षेत्रे (${directoryMembers.length})</button>`;
-    sectors.forEach(sec => {
-      const icon = SECTOR_ICONS[sec] || '📌';
-      const active = selectedSector === sec ? 'active' : '';
-      html += `<button type="button" class="sector-pill ${active}" data-sector="${escapeHtml(sec)}" onclick="selectSector(this.dataset.sector)">${icon} ${escapeHtml(sec)} (${counts[sec]})</button>`;
-    });
-    pillsEl.innerHTML = html;
+    container.innerHTML=html+'</div>';
   }
 
-  function selectSector(sector) {
-    selectedSector = sector;
-    buildSectorPills();
-    renderDirectory();
+  function openMemberDetail(idx,tab){
+    const m=directoryMembers[idx]; if(!m)return; activeDetailMemberIdx=idx;
+    const p=document.getElementById('dmPhoto'); p.onerror=function(){this.onerror=null;this.src=DEFAULT_AVATAR;}; p.src=m.photoUrl||DEFAULT_AVATAR;
+    document.getElementById('dmName').textContent=m.fullName; document.getElementById('dmSub').textContent=m.regId+' • '+m.occupationType;
+    switchMemberDetailTab(tab); document.getElementById('memberDetailModal').classList.remove('hidden');
+  }
+  function switchMemberDetailTab(tab){
+    const m=directoryMembers[activeDetailMemberIdx]; if(!m)return;
+    document.getElementById('dmBtnSkills').classList.toggle('active',tab==='skills');
+    const ba=document.getElementById('dmBtnAch'); ba.classList.toggle('active',tab==='achievements'); ba.classList.toggle('ach',tab==='achievements');
+    const body=document.getElementById('dmBody');
+    if(tab==='skills'){ const sk=String(m.expertise||'').split(',').map(s=>s.trim()).filter(Boolean); body.innerHTML=sk.length?'<div class="dm-skill-chips">'+sk.map(s=>'<span class="dm-skill-chip">✓ '+escapeHtml(s)+'</span>').join('')+'</div>':'माहिती नाही.'; }
+    else{ const a=String(m.achievements||'').trim(); body.innerHTML=a?'<div class="dm-ach-text">'+escapeHtml(a)+'</div>':'माहिती नाही.'; }
+  }
+  function closeMemberDetail(){ document.getElementById('memberDetailModal').classList.add('hidden'); activeDetailMemberIdx=-1; }
+  function closeModal(){ document.getElementById('welcomeModal').classList.add('hidden'); }
+
+  function syncWhatsApp(){ const c=document.getElementById('sameAsMobile').checked, w=document.getElementById('whatsapp'); if(c){w.value=document.getElementById('mobile').value;w.readOnly=true;}else w.readOnly=false; }
+  function toggleOtherUni(){ const o=document.getElementById('university').value==='इतर'; document.getElementById('otherUniGroup').classList.toggle('hidden',!o); document.getElementById('otherUniversityName').required=o; }
+  function toggleUniReg(){ const n=document.getElementById('noUniReg').checked, i=document.getElementById('uniRegNo'); i.disabled=n; i.required=!n; if(n)i.value=''; document.getElementById('uniReqStar').classList.toggle('hidden',n); document.getElementById('autoIdNote').classList.toggle('hidden',!n); }
+  function renderOccupationFields(){
+    const t=document.getElementById('occupationType').value, b=document.getElementById('dynamicOccFields'); b.innerHTML='';
+    if(t==='शेती') b.innerHTML='<div class="form-group"><label>शेती तपशील</label><input type="text" id="occ1"></div>';
+    else if(t==='शासकीय नोकरी'||t==='खाजगी नोकरी') b.innerHTML='<div class="row"><div class="form-group"><label>पदनाम *</label><input type="text" id="occ1" required></div><div class="form-group"><label>विभाग/कंपनी *</label><input type="text" id="occ2" required></div></div>';
+    else if(t) b.innerHTML='<div class="form-group"><label>तपशील *</label><input type="text" id="occ1" required></div>';
+  }
+  function toggleOtherSkills(){ const s=document.getElementById('otherSkillChk').checked; document.getElementById('otherSkillsBox').classList.toggle('hidden',!s); if(!s){customSkills=[];renderCustomSkillTags();} }
+  function addCustomSkill(){ const i=document.getElementById('customSkillInput'), v=i.value.trim(); if(v&&!customSkills.includes(v)){customSkills.push(v);renderCustomSkillTags();} i.value=''; }
+  function removeCustomSkill(i){ customSkills.splice(i,1); renderCustomSkillTags(); }
+  function renderCustomSkillTags(){ const c=document.getElementById('customSkillTags'); c.innerHTML=''; customSkills.forEach((s,i)=>{ const sp=document.createElement('span'); sp.className='tag-chip'; sp.textContent=s+' '; const b=document.createElement('button'); b.type='button'; b.textContent='×'; b.onclick=()=>removeCustomSkill(i); sp.appendChild(b); c.appendChild(sp); }); }
+
+  function handlePhotoFile(e){
+    const f=e.target.files[0]; if(!f||!f.type.startsWith('image/'))return;
+    const r=new FileReader(); r.onload=ev=>{ const img=new Image(); img.onload=()=>{ const cv=document.createElement('canvas'); cv.width=cv.height=400; const ctx=cv.getContext('2d'), m=Math.min(img.width,img.height); ctx.drawImage(img,(img.width-m)/2,img.height>img.width?(img.height-m)*0.2:0,m,m,0,0,400,400); compressedPhotoBase64=cv.toDataURL('image/jpeg',0.75); document.getElementById('photoPreview').src=compressedPhotoBase64; e.target.value=''; }; img.src=ev.target.result; }; r.readAsDataURL(f);
   }
 
-  // एका सदस्याचे कार्ड HTML तयार करणे (संपर्क पब्लिक/हाईड बटणांसह)
-  function buildMemberCardHtml(m, cardPos) {
-    const altClass = (cardPos % 2 === 0) ? 'card-alt-green' : 'card-alt-gold';
-    const photoSrc = m.photoUrl ? escapeHtml(m.photoUrl) : DEFAULT_AVATAR;
-
-    const occDetails = [m.occupationDetail1, m.occupationDetail2].filter(Boolean).join(' • ');
-    const hasSkills = Boolean((m.expertise || '').trim());
-    const hasAch = Boolean((m.achievements || '').trim());
-    const eduText = [m.education, m.branch].filter(Boolean).join(' - ');
-
-    // संपर्क विभाग: Publish संमती असल्यास नंबर + कॉल/मेसेज/व्हॉट्सॲप बटणे; Hide असल्यास XXXXXXXXXX
-    let contactHtml = '';
-    const pubMob = cleanMobileNumber(m.mobile);
-    const pubWa = cleanMobileNumber(m.whatsapp || m.mobile);
-
-    if (m.privacyHide) {
-      contactHtml = `
-        <div class="mc-contact-box">
-          <div class="mc-phone-line">
-            <span class="mc-phone-hidden">📞 XXXXXXXXXX</span>
-            <span class="mc-hide-badge">🔒 गोपनीय (Hide)</span>
-          </div>
-        </div>`;
-    } else if (pubMob.length === 10) {
-      const waTarget = pubWa.length === 10 ? pubWa : pubMob;
-      contactHtml = `
-        <div class="mc-contact-box">
-          <div class="mc-phone-line">
-            <span class="mc-phone-num">📞 ${escapeHtml(pubMob)}</span>
-          </div>
-          <div class="mc-contact-actions">
-            <a class="mc-act-btn call" href="tel:+91${pubMob}">📞 कॉल</a>
-            <a class="mc-act-btn sms" href="sms:+91${pubMob}">💬 मेसेज</a>
-            <a class="mc-act-btn wa" href="https://wa.me/91${waTarget}" target="_blank" rel="noopener noreferrer">📲 व्हॉट्सॲप</a>
-          </div>
-        </div>`;
-    }
-
-    return `
-      <article class="member-card ${altClass}">
-        <div>
-          <div class="mc-top">
-            <img class="mc-photo" src="${photoSrc}" alt="${escapeHtml(m.fullName)}" loading="lazy" onerror="this.onerror=null;this.src=DEFAULT_AVATAR;">
-            <div class="mc-head-info">
-              <h4 class="mc-name">${escapeHtml(m.fullName)}</h4>
-              <div class="mc-badges">
-                <span class="mc-badge-id">🆔 ${escapeHtml(m.regId)}</span>
-                ${m.admissionYear ? `<span class="mc-badge-year">📅 प्रवेश: ${escapeHtml(m.admissionYear)}</span>` : ''}
-              </div>
-            </div>
-          </div>
-
-          <div class="mc-details">
-            ${m.college ? `<div class="mc-detail-row"><span class="mc-icon">🎓</span><span class="mc-detail-text"><b>महाविद्यालय:</b> ${escapeHtml(m.college)}${eduText ? ` <span style="color:#4b5563;">(${escapeHtml(eduText)})</span>` : ''}</span></div>` : ''}
-            <div class="mc-detail-row">
-              <span class="mc-icon">💼</span>
-              <span class="mc-detail-text">
-                <span class="mc-occ-pill">${escapeHtml(m.occupationType)}</span>${occDetails ? ` — ${escapeHtml(occDetails)}` : ''}
-              </span>
-            </div>
-            ${m.taluka ? `<div class="mc-detail-row"><span class="mc-icon">📍</span><span class="mc-detail-text">${m.village ? escapeHtml(m.village) + ', ' : ''}ता. ${escapeHtml(m.taluka)}</span></div>` : ''}
-          </div>
-
-          ${contactHtml}
-        </div>
-
-        <div class="mc-tabs">
-          <button type="button" class="mc-tab-btn skill-btn ${hasSkills ? '' : 'is-empty'}" onclick="openMemberDetail(${m._idx}, 'skills')">
-            💡 कौशल्य
-          </button>
-          <button type="button" class="mc-tab-btn ach-btn ${hasAch ? '' : 'is-empty'}" onclick="openMemberDetail(${m._idx}, 'achievements')">
-            🏆 उल्लेखनीय कार्य
-          </button>
-        </div>
-      </article>`;
+  async function handleFormSubmit(e){
+    e.preventDefault();
+    if(!compressedPhotoBase64){alert('कृपया फोटो निवडा.');return;}
+    const sal=document.getElementById('salutation').value.trim();
+    let raw=document.getElementById('fullName').value.trim().replace(/^(श्रीमती|सौ|कु|श्री|mrs|ms|miss|mr|smt|shri|ku)(\.\s*|\s+)/i,'').trim();
+    if(sal.includes('डॉ.')) raw=raw.replace(/^(डॉ|dr)(\.\s*|\s+)/i,'').trim();
+    if(!sal||!raw){alert('संबोधन व नाव टाका.');return;}
+    const mobile=cleanMobileNumber(document.getElementById('mobile').value), wa=cleanMobileNumber(document.getElementById('whatsapp').value);
+    const att=document.querySelector('input[name="attending27Dec"]:checked');
+    if(!att){alert('२७ डिसेंबरची उपस्थिती निवडा.');return;}
+    const uniSel=document.getElementById('university').value, finalUni=uniSel==='इतर'?document.getElementById('otherUniversityName').value.trim():uniSel;
+    const btn=document.getElementById('submitBtn'); btn.disabled=true; btn.textContent='नोंदणी सुरू... ⏳';
+    const skills=Array.from(document.querySelectorAll('input[name="skills"]:checked')).map(c=>c.value).concat(customSkills).join(', ');
+    const photoSave=compressedPhotoBase64;
+    try{
+      const res=await postApi({action:'register',photoBase64:photoSave,fullName:sal+' '+raw,mobile:mobile,whatsapp:wa,email:document.getElementById('email').value.trim(),privacyConsent:document.querySelector('input[name="privacyConsent"]:checked').value,bloodGroup:document.getElementById('bloodGroup').value,village:document.getElementById('village').value.trim(),taluka:document.getElementById('taluka').value,district:document.getElementById('district').value.trim(),education:document.getElementById('education').value,branch:document.getElementById('branch').value,college:document.getElementById('college').value.trim(),admissionYear:document.getElementById('admissionYear').value,university:finalUni,noUniReg:document.getElementById('noUniReg').checked,uniRegNo:document.getElementById('uniRegNo').value.trim(),occupationType:document.getElementById('occupationType').value,occupationDetail1:document.getElementById('occ1')?document.getElementById('occ1').value.trim():'',occupationDetail2:document.getElementById('occ2')?document.getElementById('occ2').value.trim():'',expertise:skills,achievements:document.getElementById('achievements').value.trim(),attending27Dec:att.value},35000);
+      if(res.status==='success'){
+        document.getElementById('regForm').reset(); document.getElementById('district').value='वाशिम'; document.getElementById('photoPreview').src=DEFAULT_PREVIEW; compressedPhotoBase64=''; customSkills=[]; renderCustomSkillTags(); directoryLoaded=false;
+        loadPublicStats(false,1);
+        showPassAndPoster({regId:res.regId,fullName:res.fullName,taluka:res.taluka,occupationType:res.occupationType,whatsapp:wa,photoBase64:photoSave},true);
+        document.getElementById('registerWrapper').classList.add('hidden');
+      } else alert(res.message||'त्रुटी आली.');
+    }catch(err){ alert('नोंदणी त्रुटी: '+err.message); }
+    finally{ btn.disabled=false; btn.textContent='नोंदणी पूर्ण करा 🎟️'; }
   }
 
-  function renderDirectory() {
-    const container = document.getElementById('directoryContainer');
-    const q = (document.getElementById('dirSearchInput').value || '').trim().toLowerCase();
-
-    const indexed = directoryMembers.map((m, idx) => ({ ...m, _idx: idx }));
-    const filtered = indexed.filter(m => {
-      if (selectedSector !== 'ALL' && (m.occupationType || 'इतर') !== selectedSector) return false;
-      if (!q) return true;
-      const hay = [
-        m.fullName, m.regId, m.college, m.admissionYear,
-        m.occupationType, m.occupationDetail1, m.occupationDetail2,
-        m.taluka, m.village, m.expertise, m.achievements,
-        m.privacyHide ? '' : m.mobile
-      ].join(' ').toLowerCase();
-      return hay.includes(q);
-    });
-
-    if (filtered.length === 0) {
-      container.innerHTML = '<div class="dir-status-box">🔍 या शोधाशी जुळणारे सदस्य आढळले नाहीत.</div>';
-      return;
-    }
-
-    // केस १: 'सर्व क्षेत्रे' (डीफॉल्ट ओपन) — क्षेत्र कोणतेही असो, सिनियर पहिले (प्रवेश वर्षानुसार + अ, आ, इ... नुसार)
-    if (selectedSector === 'ALL') {
-      const sortedAll = [...filtered].sort(sortBySeniorityAndName);
-      let html = `<section class="sector-group">
-        <div class="sector-header">
-          <h3>🌾 सर्व सदस्य — सिनियर ते ज्युनियर (प्रवेश वर्षानुसार)</h3>
-          <span class="sector-count">${sortedAll.length} सदस्य</span>
-        </div>
-        <div class="members-grid">`;
-      sortedAll.forEach((m, cardPos) => {
-        html += buildMemberCardHtml(m, cardPos);
-      });
-      html += `</div></section>`;
-      container.innerHTML = html;
-      return;
-    }
-
-    // केस २: विशिष्ट क्षेत्र निवडल्यावर — त्या क्षेत्रात प्रवेश वर्ष + नावानुसार (अ, आ, इ...) क्रमवारी
-    const sortedSector = [...filtered].sort(sortBySeniorityAndName);
-    const icon = SECTOR_ICONS[selectedSector] || '📌';
-    let html = `<section class="sector-group">
-      <div class="sector-header">
-        <h3>${icon} ${escapeHtml(selectedSector)}</h3>
-        <span class="sector-count">${sortedSector.length} सदस्य</span>
-      </div>
-      <div class="members-grid">`;
-    sortedSector.forEach((m, cardPos) => {
-      html += buildMemberCardHtml(m, cardPos);
-    });
-    html += `</div></section>`;
-    container.innerHTML = html;
+  function renderPassQR(text){
+    const b=document.getElementById('qrcode'); b.innerHTML='';
+    if(!text||typeof QRCode==='undefined')return;
+    new QRCode(b,{text:String(text),width:130,height:130,colorDark:'#064e3b',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.H});
   }
-
-  function openMemberDetail(memberIdx, tabType) {
-    const m = directoryMembers[memberIdx];
-    if (!m) return;
-    activeDetailMemberIdx = memberIdx;
-
-    const photoEl = document.getElementById('dmPhoto');
-    photoEl.onerror = function() { this.onerror = null; this.src = DEFAULT_AVATAR; };
-    photoEl.src = m.photoUrl || DEFAULT_AVATAR;
-
-    document.getElementById('dmName').textContent = m.fullName;
-    const subParts = [m.regId, m.occupationType, m.admissionYear ? ('प्रवेश: ' + m.admissionYear) : ''].filter(Boolean);
-    document.getElementById('dmSub').textContent = subParts.join(' • ');
-
-    switchMemberDetailTab(tabType);
-    document.getElementById('memberDetailModal').classList.remove('hidden');
+  async function findMyPass(){
+    const q=document.getElementById('searchQuery').value.trim(); if(!q){alert('क्रमांक टाका.');return;}
+    const btn=document.getElementById('findBtn'); btn.disabled=true;
+    try{ const r=await postApi({action:'findPass',query:q},25000); if(r.status==='success')showPassAndPoster(r.record,false); else alert(r.message||'नोंद नाही.'); }
+    catch(e){ alert('त्रुटी: '+e.message); } finally{ btn.disabled=false; }
   }
-
-  function switchMemberDetailTab(tabType) {
-    const m = directoryMembers[activeDetailMemberIdx];
-    if (!m) return;
-
-    const btnSkills = document.getElementById('dmBtnSkills');
-    const btnAch = document.getElementById('dmBtnAch');
-    btnSkills.classList.toggle('active', tabType === 'skills');
-    btnAch.classList.toggle('active', tabType === 'achievements');
-    btnAch.classList.toggle('ach', tabType === 'achievements');
-
-    const body = document.getElementById('dmBody');
-    if (tabType === 'skills') {
-      const skills = String(m.expertise || '').split(',').map(s => s.trim()).filter(Boolean);
-      if (skills.length > 0) {
-        body.innerHTML = '<div style="font-size:0.82rem; font-weight:700; color:#14532d; margin-bottom:10px;">रिसोर्स पर्सन म्हणून मार्गदर्शनाचे विषय:</div>' +
-          '<div class="dm-skill-chips">' +
-          skills.map(s => `<span class="dm-skill-chip">✓ ${escapeHtml(s)}</span>`).join('') +
-          '</div>';
-      } else {
-        body.innerHTML = '<div class="dm-empty">या सदस्याने अद्याप विशेष कौशल्याची माहिती नोंदवलेली नाही.</div>';
-      }
-    } else {
-      const ach = String(m.achievements || '').trim();
-      if (ach) {
-        body.innerHTML = '<div style="font-size:0.82rem; font-weight:700; color:#b45309; margin-bottom:8px;">उल्लेखनीय कार्य व सन्मान:</div>' +
-          `<div class="dm-ach-text">${escapeHtml(ach)}</div>`;
-      } else {
-        body.innerHTML = '<div class="dm-empty">या सदस्याने अद्याप उल्लेखनीय कार्याची माहिती नोंदवलेली नाही.</div>';
-      }
-    }
+  function showPassAndPoster(info,auto){
+    currentRegId=info.regId||''; currentMember=info;
+    const ph=info.photoBase64||DEFAULT_AVATAR;
+    document.getElementById('passPhoto').src=ph; document.getElementById('passName').textContent=info.fullName; document.getElementById('passMeta').textContent=info.occupationType+' • ता. '+info.taluka; document.getElementById('passIdBadge').textContent='ID: '+currentRegId;
+    document.getElementById('posterPhoto').src=ph; document.getElementById('posterName').textContent=info.fullName; document.getElementById('posterTaluka').textContent=info.occupationType+' | ता. '+info.taluka;
+    renderPassQR(currentRegId); document.getElementById('resultSection').classList.remove('hidden');
+    if(auto){ (async()=>{ const f=safeFileId(currentRegId); await delay(700); await downloadImage('entryPassCard','Agricos_Pass_'+f+'.png').catch(()=>{}); await delay(800); await downloadImage('statusPosterCard','Agricos_Status_'+f+'.png').catch(()=>{}); await delay(800); await downloadPdfPass(currentRegId).catch(()=>{}); document.getElementById('welcomeModal').classList.remove('hidden'); })(); }
   }
-
-  function closeMemberDetail() {
-    document.getElementById('memberDetailModal').classList.add('hidden');
-    activeDetailMemberIdx = -1;
+  function saveMagicLinkToWhatsApp(){
+    const link=window.location.origin+window.location.pathname+'?id='+encodeURIComponent(currentRegId);
+    const msg='🌾 *ॲग्रीकॉस दिन 2026 वाशिम*\n🆔 '+currentRegId+'\n🎟️ '+link+'\n📍 '+MAP_URL;
+    const wa=cleanMobileNumber(currentMember.whatsapp);
+    window.open((wa.length===10?'https://wa.me/91'+wa:'https://wa.me/')+'?text='+encodeURIComponent(msg),'_blank','noopener,noreferrer');
   }
+  async function downloadImage(id,fn){ if(typeof html2canvas==='undefined')return; const cv=await html2canvas(document.getElementById(id),{scale:2,useCORS:true}); const a=document.createElement('a'); a.download=fn; a.href=cv.toDataURL('image/png'); document.body.appendChild(a); a.click(); document.body.removeChild(a); }
+  async function buildPdfPassDoc(){ const cv=await html2canvas(document.getElementById('entryPassCard'),{scale:2,useCORS:true}); const {jsPDF}=window.jspdf; const w=105,h=cv.height*w/cv.width; const doc=new jsPDF({orientation:'portrait',unit:'mm',format:[w,h]}); doc.addImage(cv.toDataURL('image/png'),'PNG',0,0,w,h); return doc; }
+  async function downloadPdfPass(id){ const doc=await buildPdfPassDoc(); doc.save('Agricos_Pass_'+safeFileId(id)+'.pdf'); }
+  async function sharePdfPass(btn){ try{const doc=await buildPdfPassDoc(); const file=new File([doc.output('blob')],'Agricos_Pass.pdf',{type:'application/pdf'}); if(navigator.canShare&&navigator.canShare({files:[file]}))await navigator.share({files:[file]}); else doc.save('Agricos_Pass.pdf');}catch(e){} }
+  async function shareStatusPoster(btn){ try{const cv=await html2canvas(document.getElementById('statusPosterCard'),{scale:2,useCORS:true}); const blob=await new Promise(r=>cv.toBlob(r,'image/png')); const file=new File([blob],'Agricos_Status.png',{type:'image/png'}); if(navigator.canShare&&navigator.canShare({files:[file]}))await navigator.share({files:[file]}); else downloadImage('statusPosterCard','Agricos_Status.png');}catch(e){} }
 
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && !document.getElementById('memberDetailModal').classList.contains('hidden')) {
-      closeMemberDetail();
-    }
-  });
-
-  function closeModal() {
-    document.getElementById('welcomeModal').classList.add('hidden');
+  // Stage & Remote
+  function getAudioContext(){ if(!audioCtx){const AC=window.AudioContext||window.webkitAudioContext;if(AC)audioCtx=new AC();} if(audioCtx&&audioCtx.state==='suspended')audioCtx.resume().catch(()=>{}); return audioCtx; }
+  function playTone(f,o,d,t='triangle',p=0.22){ const c=getAudioContext();if(!c)return; const n=c.currentTime+o,o1=c.createOscillator(),g=c.createGain(); o1.type=t;o1.frequency.setValueAtTime(f,n); g.gain.setValueAtTime(0.0001,n);g.gain.exponentialRampToValueAtTime(p,n+0.02);g.gain.exponentialRampToValueAtTime(0.0001,n+d); o1.connect(g);g.connect(c.destination);o1.start(n);o1.stop(n+d+0.03); }
+  function playCountdownTick(n){ playTone(130,0,0.28,'sine',0.35); playTone(n===1?880:660,0,0.22,'triangle',0.2); }
+  function playLaunchFanfare(){ [[523.25,0,0.35],[659.25,0.14,0.35],[783.99,0.28,0.4],[1046.5,0.44,0.95],[1318.5,0.72,0.85]].forEach(x=>playTone(x[0],x[1],x[2],'triangle',0.22)); }
+  function enableStageSound(){ getAudioContext(); playTone(880,0,0.2); document.getElementById('stageSoundBtn').classList.add('sound-on'); }
+  function toggleStageFullscreen(){ if(!document.fullscreenElement)document.documentElement.requestFullscreen().catch(()=>{}); else document.exitFullscreen().catch(()=>{}); }
+  function launchConfettiShower(dur=6500){
+    const cv=document.getElementById('confettiCanvas'); cv.classList.remove('hidden'); const ctx=cv.getContext('2d'); cv.width=innerWidth; cv.height=innerHeight;
+    const cols=['#fbbf24','#22c55e','#f97316','#fde047','#fff'];
+    const ps=Array.from({length:160},()=>({x:Math.random()*cv.width,y:-20-Math.random()*cv.height,w:8+Math.random()*8,h:6+Math.random()*6,vx:(Math.random()-0.5)*4,vy:2.5+Math.random()*4,rot:Math.random()*6,c:cols[Math.floor(Math.random()*cols.length)]}));
+    const t0=performance.now();
+    const step=now=>{ const e=now-t0; ctx.clearRect(0,0,cv.width,cv.height); ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.rot+=0.1;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.fillStyle=p.c;ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);ctx.restore();}); if(e<dur)requestAnimationFrame(step); else{ctx.clearRect(0,0,cv.width,cv.height);cv.classList.add('hidden');} };
+    requestAnimationFrame(step);
   }
-
-  function syncWhatsApp() {
-    const chk = document.getElementById('sameAsMobile').checked;
-    const mob = document.getElementById('mobile').value;
-    const wa = document.getElementById('whatsapp');
-    if (chk) { wa.value = mob; wa.readOnly = true; } else { wa.readOnly = false; }
+  async function initStageMode(){
+    document.getElementById('stageOverlay').classList.remove('hidden'); switchTab('directory',true);
+    if(typeof QRCode!=='undefined'){const q=document.getElementById('stageAudienceQR');q.innerHTML='';new QRCode(q,{text:location.origin+location.pathname,width:90,height:90});}
+    try{
+      const d=await postApi({action:'publicStats'},15000);
+      document.getElementById('stageTotalCount').textContent=d.total;
+      if(d.directoryLaunched){document.getElementById('stageLaunchActionWrap').classList.add('hidden');document.getElementById('stageAlreadyLiveBox').classList.remove('hidden');}
+      else{stageInitialLocked=true;startStageWirelessPolling();}
+    }catch(e){stageInitialLocked=true;startStageWirelessPolling();}
   }
-
-  document.getElementById('mobile').addEventListener('input', (e) => {
-    e.target.value = cleanMobileNumber(e.target.value);
-    if (document.getElementById('sameAsMobile').checked) syncWhatsApp();
-  });
-  document.getElementById('whatsapp').addEventListener('input', (e) => {
-    e.target.value = cleanMobileNumber(e.target.value);
-  });
-
-  document.getElementById('searchQuery').addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') { e.preventDefault(); findMyPass(); }
-  });
-
-  function toggleOtherUni() {
-    const isOther = document.getElementById('university').value === 'इतर';
-    document.getElementById('otherUniGroup').classList.toggle('hidden', !isOther);
-    const inp = document.getElementById('otherUniversityName');
-    inp.required = isOther;
-    if (!isOther) inp.value = '';
+  function startStageWirelessPolling(){
+    clearInterval(stagePollTimer);
+    stagePollTimer=setInterval(async()=>{
+      if(stageLaunching||!stageInitialLocked)return;
+      try{const r=await postApi({action:'launchStatus'},10000);if(r.status==='success'&&r.directoryLaunched){clearInterval(stagePollTimer);runGrandLaunchSequence();}}catch(e){}
+    },2500);
   }
+  async function triggerStageDirectLaunch(){
+    enableStageSound(); const pin=remoteAdminPin||prompt('अ‍ॅडमिन PIN टाका:'); if(!pin)return;
+    const r=await postApi({action:'setDirectoryLaunch',pin:pin.trim(),launched:true},15000);
+    if(r.status==='success'){remoteAdminPin=pin.trim();clearInterval(stagePollTimer);runGrandLaunchSequence();}else alert(r.message||'चुकीचा PIN!');
+  }
+  async function resetStageToLocked(){
+    const pin=remoteAdminPin||prompt('PIN टाका:'); if(!pin)return;
+    const r=await postApi({action:'setDirectoryLaunch',pin:pin.trim(),launched:false},15000);
+    if(r.status==='success'){directoryLaunched=false;directoryLoaded=false;stageInitialLocked=true;syncDirectoryLockUI();document.getElementById('stageAlreadyLiveBox').classList.add('hidden');document.getElementById('stageLaunchActionWrap').classList.remove('hidden');startStageWirelessPolling();}
+  }
+  function enterLiveDirectoryFromStage(){ clearInterval(stagePollTimer);document.getElementById('stageOverlay').classList.add('hidden');directoryLaunched=true;switchTab('directory',true);syncDirectoryLockUI();loadDirectory(true); }
+  async function runGrandLaunchSequence(){
+    if(stageLaunching)return; stageLaunching=true;
+    document.getElementById('stageReadyView').classList.add('hidden'); document.getElementById('stageCountdownView').classList.remove('hidden');
+    directoryLaunched=true; switchTab('directory',true); syncDirectoryLockUI(); loadDirectory(true);
+    const el=document.getElementById('stageCountdownNum');
+    for(let n=5;n>=1;n--){el.textContent=n;playCountdownTick(n);await delay(1000);}
+    playLaunchFanfare(); launchConfettiShower(7000); document.getElementById('stageOverlay').classList.add('curtains-open');
+    await delay(2200); document.getElementById('stageOverlay').classList.add('hidden');
+  }
+  function initRemoteMode(){ document.getElementById('remoteOverlay').classList.remove('hidden'); }
+  async function unlockRemoteController(){
+    const pin=document.getElementById('remotePinInput').value.trim(); if(!pin)return;
+    const r=await postApi({action:'verifyPin',pin:pin},15000);
+    if(r.status==='success'){remoteAdminPin=pin;document.getElementById('remotePinStep').classList.add('hidden');document.getElementById('remoteControlStep').classList.remove('hidden');updateRemoteUI(Boolean(r.directoryLaunched));}else alert(r.message||'चुकीचा PIN!');
+  }
+  function updateRemoteUI(live){ const b=document.getElementById('remoteStatusBadge'); b.className='remote-status-badge'+(live?' live':''); b.textContent=live?'🟢 लाईव्ह':'🔴 सज्ज'; }
+  async function triggerWirelessLaunch(){ const r=await postApi({action:'setDirectoryLaunch',pin:remoteAdminPin,launched:true},15000); if(r.status==='success'){playLaunchFanfare();launchConfettiShower(5000);updateRemoteUI(true);} }
+  async function lockDirectoryFromRemote(){ const r=await postApi({action:'setDirectoryLaunch',pin:remoteAdminPin,launched:false},15000); if(r.status==='success'){updateRemoteUI(false);alert('🔒 लॉक झाले.');} }
 
-  function toggleUniReg() {
-    const noReg = document.getElementById('noUniReg').checked;
-    const input = document.getElementById('uniRegNo');
-    input.disabled = noReg;
-    input.required = !noReg;
-    if (noReg) input.value = '';
-    document.getElementById('uniReqStar').classList.toggle('hidden', noReg);
-    document.getElementById('autoIdNote').classList.toggle('hidden', !noReg);
-  }
-
-  function renderOccupationFields() {
-    const type = document.getElementById('occupationType').value;
-    const box = document.getElementById('dynamicOccFields');
-    box.innerHTML = '';
-    if (!type) return;
-
-    if (type === 'शेती') {
-      box.innerHTML = `<div class="form-group"><label for="occ1">शेती तपशील (मुख्य पिके / आधुनिक प्रयोग)</label>
-        <input type="text" id="occ1" placeholder="उदा. फळबाग, सोयाबीन, सेंद्रिय शेती"></div>`;
-    } else if (type === 'शासकीय नोकरी') {
-      box.innerHTML = `<div class="row">
-        <div class="form-group"><label for="occ1">पदनाम <span class="req">*</span></label><input type="text" id="occ1" required placeholder="उदा. कृषी अधिकारी"></div>
-        <div class="form-group"><label for="occ2">विभागाचे नाव <span class="req">*</span></label><input type="text" id="occ2" required placeholder="उदा. कृषी विभाग / जिल्हा परिषद"></div>
-      </div>`;
-    } else if (type === 'खाजगी नोकरी') {
-      box.innerHTML = `<div class="row">
-        <div class="form-group"><label for="occ1">पदनाम <span class="req">*</span></label><input type="text" id="occ1" required placeholder="उदा. एरिया मॅनेजर"></div>
-        <div class="form-group"><label for="occ2">संस्थेचे / कंपनीचे नाव <span class="req">*</span></label><input type="text" id="occ2" required placeholder="कंपनीचे नाव"></div>
-      </div>`;
-    } else if (type === 'कृषी व्यवसाय' || type === 'इतर व्यवसाय') {
-      box.innerHTML = `<div class="form-group"><label for="occ1">व्यवसायाचे नाव <span class="req">*</span></label>
-        <input type="text" id="occ1" required placeholder="उदा. कृषी सेवा केंद्र / प्रक्रिया उद्योग"></div>`;
-    } else if (type === 'सामाजिक क्षेत्र') {
-      box.innerHTML = `<div class="form-group"><label for="occ1">क्षेत्राचे / संस्थेचे नाव <span class="req">*</span></label>
-        <input type="text" id="occ1" required placeholder="संस्था किंवा कार्याचे क्षेत्र"></div>`;
-    } else if (type === 'राजकीय क्षेत्र') {
-      box.innerHTML = `<div class="form-group"><label for="occ1">पदनाम / जबाबदारी <span class="req">*</span></label>
-        <input type="text" id="occ1" required placeholder="पदनाम किंवा जबाबदारी"></div>`;
-    }
-  }
-
-  function toggleOtherSkills() {
-    const show = document.getElementById('otherSkillChk').checked;
-    document.getElementById('otherSkillsBox').classList.toggle('hidden', !show);
-    if (!show) { customSkills = []; renderCustomSkillTags(); }
-  }
-  function addCustomSkill() {
-    const inp = document.getElementById('customSkillInput');
-    const val = inp.value.trim();
-    if (!val) return;
-    if (!customSkills.includes(val)) {
-      customSkills.push(val);
-      renderCustomSkillTags();
-    }
-    inp.value = '';
-    inp.focus();
-  }
-  function removeCustomSkill(idx) {
-    customSkills.splice(idx, 1);
-    renderCustomSkillTags();
-  }
-  function renderCustomSkillTags() {
-    const container = document.getElementById('customSkillTags');
-    container.innerHTML = '';
-    customSkills.forEach((s, i) => {
-      const span = document.createElement('span');
-      span.className = 'tag-chip';
-      span.appendChild(document.createTextNode(s + ' '));
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.textContent = '×';
-      btn.setAttribute('aria-label', 'काढा');
-      btn.onclick = () => removeCustomSkill(i);
+  (function init(){
+    const sel=document.getElementById('admissionYear');
+    sel.innerHTML='<option value="">निवडा...</option>';
+    for(let y=2026;y>=1968;y--){const o=document.createElement('option');o.value=String(y);o.textContent=String(y);sel.appendChild(o);}
+    document.querySelectorAll('.js-map-link').forEach(a=>a.href=MAP_URL);
+    document.getElementById('mobile').addEventListener('input',e=>{e.target.value=cleanMobileNumber(e.target.value);if(document.getElementById('sameAsMobile').checked)syncWhatsApp();});
+    document.getElementById('whatsapp').addEventListener('input',e=>e.target.value=cleanMobileNumber(e.target.value));
+    document.getElementById('cameraInput').addEventListener('change',handlePhotoFile);
+    document.getElementById('galleryInput').addEventListener('change',handlePhotoFile);
+    document.getElementById('regForm').addEventListener('submit',handleFormSubmit);
+    startTeaserCountdown();
+    const p=new URLSearchParams(location.search);
+    if(p.get('remote')==='1'){initRemoteMode();return;}
+    if(p.get('stage')==='1'){initStageMode();return;}
+    if(p.get('id')){switchTab('find',true);document.getElementById('searchQuery').value=p.get('id');findMyPass();loadPublicStats(false,1);return;}
+    switchTab('register',true); setRegFormExpanded(true); loadPublicStats(true,1);
+  })();
+</script>
+</body>
+</html>
