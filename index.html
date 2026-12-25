@@ -28,10 +28,12 @@
     .stat-card.blue .stat-num { color:#1d4ed8; }
     .stat-label { font-size:0.72rem; font-weight:700; color:#374151; margin-top:3px; }
 
-    .tabs { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:10px; }
-    .tab-btn { padding:11px 6px; border:2px solid var(--primary); background:#fff; color:var(--primary); font-weight:700; border-radius:10px; cursor:pointer; font-size:0.84rem; }
+    .tabs { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-bottom:14px; }
+    @media (max-width:560px) { .tabs { grid-template-columns:repeat(2,1fr); } }
+    .tab-btn { padding:10px 6px; border:2px solid var(--primary); background:#fff; color:var(--primary); font-weight:700; border-radius:10px; cursor:pointer; font-size:0.8rem; }
     .tab-btn.active { background:var(--primary); color:#fff; }
-    .collapse-hint { text-align:center; font-size:0.82rem; color:#374151; background:#fff; border:1px dashed #9ca3af; border-radius:10px; padding:10px 12px; margin-bottom:14px; }
+    .tab-btn.scan-tab { border-color:#0f766e; color:#0f766e; }
+    .tab-btn.scan-tab.active { background:#0f766e; color:#fff; }
 
     .card { background:var(--card); border-radius:14px; padding:18px; box-shadow:0 4px 14px rgba(0,0,0,0.07); margin-bottom:18px; }
     .section-title { font-size:1.05rem; font-weight:700; color:var(--primary); border-left:4px solid var(--gold); padding-left:10px; margin:20px 0 10px; }
@@ -72,6 +74,14 @@
     .btn-map { display:block; width:100%; padding:12px; background:#1d4ed8; color:#fff; text-decoration:none; border-radius:10px; font-size:0.94rem; font-weight:700; text-align:center; margin-top:10px; }
     .btn-backup-dl { display:inline-block; padding:8px 12px; background:#f3f4f6; color:#374151; border:1px solid #d1d5db; border-radius:8px; font-size:0.8rem; font-weight:600; cursor:pointer; margin-top:8px; }
     .hidden { display:none !important; }
+
+    /* ===== SCANNER ===== */
+    .scanner-video-box { position:relative; width:100%; max-width:360px; margin:0 auto 12px; border-radius:14px; overflow:hidden; background:#052e16; border:3px solid #0f766e; aspect-ratio:1/1; display:flex; align-items:center; justify-content:center; }
+    .scanner-video-box video { width:100%; height:100%; object-fit:cover; }
+    .scanner-status { padding:10px 12px; border-radius:10px; font-size:0.86rem; font-weight:700; margin-bottom:12px; text-align:center; }
+    .scanner-status.ok { background:#dcfce7; color:#14532d; border:1px solid #86efac; }
+    .scanner-status.warn { background:#fef3c7; color:#92400e; border:1px solid #f59e0b; }
+    .scanner-status.err { background:#fee2e2; color:#991b1b; border:1px solid #fca5a5; }
 
     /* ===== DIRECTORY ===== */
     .dir-toolbar { background:#fff; border-radius:14px; padding:14px; box-shadow:0 3px 12px rgba(0,0,0,0.06); margin-bottom:14px; border-top:3px solid var(--gold); }
@@ -198,7 +208,7 @@
     .stage-main-h1 { margin:0; font-size:clamp(1.6rem,3.8vw,2.7rem); color:#fde68a; font-weight:800; }
     .btn-stage-launch { padding:16px 32px; border-radius:50px; border:3px solid #fef3c7; background:linear-gradient(135deg,#fde047,#f59e0b,#d97706); color:#052e16; font-size:1.2rem; font-weight:800; cursor:pointer; }
     .stage-countdown-num { font-size:clamp(5rem,15vw,9.5rem); font-weight:800; color:#fde047; line-height:1; }
-    .stage-qr-dock { position:fixed; right:16px; bottom:14px; z-index:5; background:#fff; color:#052e16; padding:8px 10px; border-radius:14px; border:3px solid #f59e0b; text-align:center; }
+    .stage-qr-dock { position:fixed; right:16px; bottom:14px; z-index:5; background:#fff; color:#052e16; padding:10px 12px; border-radius:14px; border:3px solid #f59e0b; text-align:center; }
     @media (max-width:980px) { .stage-qr-dock { display:none; } }
 
     .remote-overlay { position:fixed; inset:0; z-index:17000; overflow-y:auto; background:radial-gradient(circle at top,#166534,#052e16); color:#fff; display:flex; align-items:center; justify-content:center; padding:18px; }
@@ -225,15 +235,47 @@
     <div class="stat-card blue"><div class="stat-num" id="statPresent">...</div><div class="stat-label">प्रत्यक्ष उपस्थित झालेले</div></div>
   </div>
 
-  <!-- सर्व टॅब सुरुवातीला कोलॅप्स; क्लिक केल्यावरच उघडतील -->
+  <!-- उद्घाटनापर्यंत 'ॲग्रीकॉस डिरेक्टरी' डीफॉल्ट ओपन; इतर टॅब कोलॅप्स -->
   <div class="tabs">
+    <button type="button" class="tab-btn active" id="tabDir" onclick="switchTab('directory')">👥 ॲग्रीकॉस डिरेक्टरी</button>
     <button type="button" class="tab-btn" id="tabReg" onclick="switchTab('register')">📝 नवीन नोंदणी</button>
-    <button type="button" class="tab-btn" id="tabDir" onclick="switchTab('directory')">👥 सदस्य डिरेक्टरी</button>
     <button type="button" class="tab-btn" id="tabFind" onclick="switchTab('find')">🔍 माझा पास शोधा</button>
+    <button type="button" class="tab-btn scan-tab" id="tabScan" onclick="switchTab('scanner')">📷 उपस्थिती स्कॅनर</button>
   </div>
-  <div class="collapse-hint" id="collapseHint">ℹ️ सर्व टॅब सध्या बंद (कोलॅप्स) आहेत. संबंधित विभाग उघडण्यासाठी वरील टॅबवर क्लिक करा.</div>
 
-  <!-- नोंदणी फॉर्म (सुरुवातीला बंद) -->
+  <!-- ॲग्रीकॉस डिरेक्टरी (उद्घाटनापर्यंत डीफॉल्ट ओपन - टीझर पोस्टर) -->
+  <div id="directorySection">
+    <div id="dirTeaserBox" class="teaser-card">
+      <span class="teaser-ribbon">✨ भव्य लोकार्पण सोहळा • २७ डिसेंबर २०२६ ✨</span>
+      <div class="teaser-visual-row">
+        <img src="washim_map.png" class="teaser-side-img" alt="" onerror="this.style.visibility='hidden'">
+        <img id="teaserPortrait" src="bhausaheb1.png" class="teaser-portrait" alt="डॉ. पंजाबराव देशमुख">
+        <img src="washim_map.png" class="teaser-side-img" alt="" onerror="this.style.visibility='hidden'">
+      </div>
+      <h2 class="teaser-title">वत्सगुल्म ॲग्रीकॉस डिरेक्टरी</h2>
+      <p class="teaser-subtitle">शिक्षणमहर्षी डॉ. पंजाबराव देशमुख यांच्या जयंतीनिमित्त रविवार, २७ डिसेंबर २०२६ रोजी भव्य लोकार्पण!</p>
+      <div class="teaser-count-pill">🌾 आत्तापर्यंत <span id="teaserCount">...</span> ॲग्रीकॉस बांधव जोडले गेले आहेत!</div>
+      <div id="teaserTimerBox" class="teaser-timer-box">⏳ लोकार्पण वेळ मोजली जात आहे...</div>
+      <div class="teaser-actions">
+        <button type="button" class="btn-teaser-refresh" id="btnTeaserRefresh" onclick="checkLaunchAndOpen(this)">🔄 लोकार्पण झाले का तपासा</button>
+        <button type="button" class="btn-teaser-reg" onclick="openRegistrationDirectly()">📝 नवीन नोंदणी करा</button>
+      </div>
+      <div id="teaserStatusMsg" class="teaser-note"></div>
+    </div>
+
+    <div id="dirLiveContent" class="hidden">
+      <div class="dir-toolbar">
+        <div class="dir-search-row">
+          <input type="text" id="dirSearchInput" class="dir-search-input" placeholder="🔍 नाव, वर्ष, कॉलेज, गाव, पद किंवा ID..." oninput="renderDirectory()">
+          <button type="button" class="btn-refresh-dir" onclick="loadDirectory(true)">🔄 ताजे करा</button>
+        </div>
+        <div id="sectorPills" class="sector-pills"></div>
+      </div>
+      <div id="directoryContainer"><div class="dir-status-box">⏳ डिरेक्टरी लोड होत आहे...</div></div>
+    </div>
+  </div>
+
+  <!-- नोंदणी फॉर्म (कोलॅप्स) -->
   <div id="registerWrapper" class="hidden">
     <div id="registerSection" class="card">
       <form id="regForm">
@@ -295,21 +337,15 @@
         <div class="form-group">
           <label>प्रायव्हसी पर्याय <span class="req">*</span></label>
           <div class="privacy-box">
-            <label class="radio-option"><input type="radio" name="privacyConsent" value="Publish" checked required><span>डिरेक्टरीमध्ये माझा फोटो व संपर्क क्रमांक पब्लिश करण्यास हरकत नाही.</span></label>
-            <label class="radio-option"><input type="radio" name="privacyConsent" value="Hide" required><span>डिरेक्टरीमध्ये माझा फोटो व संपर्क क्रमांक <b>Hide</b> करावा.</span></label>
+            <label class="radio-option"><input type="radio" name="privacyConsent" value="Publish" checked required><span>ॲग्रीकॉस डिरेक्टरीमध्ये माझा फोटो व संपर्क क्रमांक पब्लिश करण्यास हरकत नाही.</span></label>
+            <label class="radio-option"><input type="radio" name="privacyConsent" value="Hide" required><span>ॲग्रीकॉस डिरेक्टरीमध्ये माझा फोटो व संपर्क क्रमांक <b>Hide</b> करावा.</span></label>
           </div>
         </div>
 
         <div class="section-title">२. शैक्षणिक माहिती व युनिक आयडी</div>
         <div class="row">
-          <div class="form-group">
-            <label for="education">शिक्षण <span class="req">*</span></label>
-            <select id="education" required><option value="">निवडा...</option><option value="पदविका (Diploma)">पदविका (Diploma)</option><option value="पदवी (B.Sc./B.Tech)">पदवी (B.Sc./B.Tech)</option><option value="पदव्युत्तर (M.Sc./M.Tech)">पदव्युत्तर (M.Sc./M.Tech)</option><option value="डॉक्टरेट (Ph.D.)">डॉक्टरेट (Ph.D.)</option><option value="इतर">इतर</option></select>
-          </div>
-          <div class="form-group">
-            <label for="branch">शाखा <span class="req">*</span></label>
-            <select id="branch" required><option value="">निवडा...</option><option>ॲग्रीकल्चर (Agri)</option><option>फॉरेस्ट्री (Forestry)</option><option>हॉर्टिकल्चर (Horticulture)</option><option>ॲग्री इंजिनिअरिंग (Agri Engg)</option><option>बायोटेक्नॉलॉजी / फूड टेक</option><option>इतर</option></select>
-          </div>
+          <div class="form-group"><label for="education">शिक्षण <span class="req">*</span></label><select id="education" required><option value="">निवडा...</option><option value="पदविका (Diploma)">पदविका (Diploma)</option><option value="पदवी (B.Sc./B.Tech)">पदवी (B.Sc./B.Tech)</option><option value="पदव्युत्तर (M.Sc./M.Tech)">पदव्युत्तर (M.Sc./M.Tech)</option><option value="डॉक्टरेट (Ph.D.)">डॉक्टरेट (Ph.D.)</option><option value="इतर">इतर</option></select></div>
+          <div class="form-group"><label for="branch">शाखा <span class="req">*</span></label><select id="branch" required><option value="">निवडा...</option><option>ॲग्रीकल्चर (Agri)</option><option>फॉरेस्ट्री (Forestry)</option><option>हॉर्टिकल्चर (Horticulture)</option><option>ॲग्री इंजिनिअरिंग (Agri Engg)</option><option>बायोटेक्नॉलॉजी / फूड टेक</option><option>इतर</option></select></div>
         </div>
 
         <div class="row">
@@ -320,12 +356,7 @@
         <div class="form-group">
           <label for="university">विद्यापीठाचे नाव <span class="req">*</span></label>
           <select id="university" onchange="toggleOtherUni()" required>
-            <option value="">निवडा...</option>
-            <option>डॉ. पंजाबराव देशमुख कृषी विद्यापीठ, अकोला</option>
-            <option>महात्मा फुले कृषी विद्यापीठ, राहुरी</option>
-            <option>वसंतराव नाईक मराठवाडा कृषी विद्यापीठ, परभणी</option>
-            <option>डॉ. बाळासाहेब सावंत कोकण कृषी विद्यापीठ, दापोली</option>
-            <option value="इतर">इतर विद्यापीठ</option>
+            <option value="">निवडा...</option><option>डॉ. पंजाबराव देशमुख कृषी विद्यापीठ, अकोला</option><option>महात्मा फुले कृषी विद्यापीठ, राहुरी</option><option>वसंतराव नाईक मराठवाडा कृषी विद्यापीठ, परभणी</option><option>डॉ. बाळासाहेब सावंत कोकण कृषी विद्यापीठ, दापोली</option><option value="इतर">इतर विद्यापीठ</option>
           </select>
         </div>
         <div class="form-group hidden" id="otherUniGroup"><label for="otherUniversityName">इतर विद्यापीठाचे नाव <span class="req">*</span></label><input type="text" id="otherUniversityName"></div>
@@ -341,9 +372,7 @@
         <div class="form-group">
           <label for="occupationType">सध्याचा व्यवसाय <span class="req">*</span></label>
           <select id="occupationType" onchange="renderOccupationFields()" required>
-            <option value="">निवडा...</option><option value="शेती">शेती</option><option value="शासकीय नोकरी">शासकीय नोकरी</option>
-            <option value="खाजगी नोकरी">खाजगी नोकरी</option><option value="कृषी व्यवसाय">कृषी व्यवसाय</option>
-            <option value="इतर व्यवसाय">इतर व्यवसाय</option><option value="सामाजिक क्षेत्र">सामाजिक क्षेत्र</option><option value="राजकीय क्षेत्र">राजकीय क्षेत्र</option>
+            <option value="">निवडा...</option><option value="शेती">शेती</option><option value="शासकीय नोकरी">शासकीय नोकरी</option><option value="खाजगी नोकरी">खाजगी नोकरी</option><option value="कृषी व्यवसाय">कृषी व्यवसाय</option><option value="इतर व्यवसाय">इतर व्यवसाय</option><option value="सामाजिक क्षेत्र">सामाजिक क्षेत्र</option><option value="राजकीय क्षेत्र">राजकीय क्षेत्र</option>
           </select>
         </div>
         <div id="dynamicOccFields"></div>
@@ -389,43 +418,35 @@
     </div>
   </div>
 
-  <!-- सदस्य डिरेक्टरी (सुरुवातीला बंद) -->
-  <div id="directorySection" class="hidden">
-    <div id="dirTeaserBox" class="teaser-card">
-      <span class="teaser-ribbon">✨ भव्य लोकार्पण सोहळा • २७ डिसेंबर २०२६ ✨</span>
-      <div class="teaser-visual-row">
-        <img src="washim_map.png" class="teaser-side-img" alt="" onerror="this.style.visibility='hidden'">
-        <img src="bhausaheb1.png" class="teaser-portrait" alt="डॉ. पंजाबराव देशमुख" onerror="this.onerror=null;this.src=DEFAULT_PANJABRAO;">
-        <img src="washim_map.png" class="teaser-side-img" alt="" onerror="this.style.visibility='hidden'">
-      </div>
-      <h2 class="teaser-title">वत्सगुल्म ॲग्रीकॉस डिजिटल डिरेक्टरी</h2>
-      <p class="teaser-subtitle">शिक्षणमहर्षी डॉ. पंजाबराव देशमुख यांच्या जयंतीनिमित्त रविवार, २७ डिसेंबर २०२६ रोजी भव्य लोकार्पण!</p>
-      <div class="teaser-count-pill">🌾 आत्तापर्यंत <span id="teaserCount">...</span> ॲग्रीकॉस बांधव जोडले गेले आहेत!</div>
-      <div id="teaserTimerBox" class="teaser-timer-box">⏳ लोकार्पण वेळ मोजली जात आहे...</div>
-      <div class="teaser-actions">
-        <button type="button" class="btn-teaser-refresh" id="btnTeaserRefresh" onclick="checkLaunchAndOpen(this)">🔄 लोकार्पण झाले का तपासा</button>
-        <button type="button" class="btn-teaser-reg" onclick="openRegistrationDirectly()">📝 नवीन नोंदणी करा</button>
-      </div>
-      <div id="teaserStatusMsg" class="teaser-note"></div>
-    </div>
-
-    <div id="dirLiveContent" class="hidden">
-      <div class="dir-toolbar">
-        <div class="dir-search-row">
-          <input type="text" id="dirSearchInput" class="dir-search-input" placeholder="🔍 नाव, वर्ष, कॉलेज, गाव, पद किंवा ID..." oninput="renderDirectory()">
-          <button type="button" class="btn-refresh-dir" onclick="loadDirectory(true)">🔄 ताजे करा</button>
-        </div>
-        <div id="sectorPills" class="sector-pills"></div>
-      </div>
-      <div id="directoryContainer"><div class="dir-status-box">⏳ डिरेक्टरी लोड होत आहे...</div></div>
-    </div>
-  </div>
-
-  <!-- पास शोधा (सुरुवातीला बंद) -->
+  <!-- माझा पास शोधा (कोलॅप्स) -->
   <div id="findSection" class="card hidden">
     <div class="section-title">माझे रजिस्ट्रेशन व पास शोधा</div>
     <div class="form-group"><label for="searchQuery">रजिस्ट्रेशन नंबर किंवा मोबाईल क्रमांक</label><input type="text" id="searchQuery"></div>
     <button type="button" class="btn-submit" id="findBtn" onclick="findMyPass()">माहिती व पास शोधा 🔍</button>
+  </div>
+
+  <!-- उपस्थिती स्कॅनर (प्रोजेक्टरवरील QR स्कॅन करून सेल्फ चेक-इन) -->
+  <div id="scannerSection" class="card hidden">
+    <div class="section-title">📷 ॲग्रीकॉस दिन उपस्थिती स्कॅनर</div>
+    <p style="font-size:0.84rem; color:#4b5563; margin-top:0;">प्रोजेक्टर स्क्रीनवरील QR कोड कॅमेऱ्याने स्कॅन करा; त्यानंतर तुमचा रजिस्ट्रेशन नंबर किंवा मोबाईल क्रमांक देऊन उपस्थिती नोंदवा.</p>
+    <div class="scanner-video-box">
+      <video id="scanVideo" playsinline muted autoplay></video>
+      <div id="scanOverlayMsg" style="color:#fde68a; font-weight:700; padding:12px; text-align:center;">कॅमेरा सुरू करण्यासाठी खालील बटण दाबा</div>
+    </div>
+    <div class="row" style="margin-bottom:10px;">
+      <button type="button" class="btn-submit" id="btnStartScan" style="margin-top:0;" onclick="startCameraScanner()">📷 QR कॅमेरा सुरू करा</button>
+      <button type="button" class="btn-submit" style="margin-top:0; background:#374151;" onclick="stopCameraScanner()">⏹️ थांबवा</button>
+    </div>
+    <div id="scannerStatusBox" class="scanner-status warn">QR कोड अद्याप स्कॅन झालेला नाही. (कॅमेरा सपोर्ट नसल्यास खालील QR कोड पडताळणी वापरा)</div>
+    <div class="form-group">
+      <label for="scannedQrCode">स्कॅन झालेला QR कोड</label>
+      <input type="text" id="scannedQrCode" placeholder="WSMAGRI-2026-CHECKIN">
+    </div>
+    <div class="form-group">
+      <label for="checkinMemberQuery">तुमचा रजिस्ट्रेशन नंबर किंवा मोबाईल क्रमांक <span class="req">*</span></label>
+      <input type="text" id="checkinMemberQuery" placeholder="उदा. WSMAGRI-001 किंवा 98XXXXXXXX">
+    </div>
+    <button type="button" class="btn-wa" id="btnSubmitCheckin" onclick="submitSelfCheckin()">✅ माझी उपस्थिती नोंदवा</button>
   </div>
 
   <!-- पास व पोस्टर -->
@@ -511,8 +532,8 @@
     <div id="stageReadyView">
       <h1 class="stage-main-h1">ॲग्रीकॉस दिन 2026 वाशिम</h1>
       <div class="stage-hero-row">
-        <img src="bhausaheb1.png" class="stage-portrait" alt="डॉ. पंजाबराव देशमुख" onerror="this.onerror=null;this.src=DEFAULT_PANJABRAO;">
-        <div>👥 एकूण नोंदणी: <b id="stageTotalCount">...</b></div>
+        <img id="stagePortrait" src="bhausaheb1.png" class="stage-portrait" alt="डॉ. पंजाबराव देशमुख">
+        <div>👥 एकूण नोंदणी: <b id="stageTotalCount">...</b> • ✅ उपस्थित: <b id="stagePresentCount">...</b></div>
         <img src="washim_map.png" class="stage-portrait" alt="" onerror="this.style.visibility='hidden'">
       </div>
       <div id="stageLaunchActionWrap"><button type="button" class="btn-stage-launch" id="btnStageDirectLaunch" onclick="triggerStageDirectLaunch()">🚀 डिजिटल डिरेक्टरी लोकार्पण करा</button></div>
@@ -523,12 +544,15 @@
     </div>
     <div id="stageCountdownView" class="hidden"><div id="stageCountdownNum" class="stage-countdown-num">5</div></div>
   </div>
-  <div class="stage-qr-dock"><div id="stageAudienceQR"></div><div style="font-size:0.7rem;font-weight:800;">स्कॅन करा</div></div>
+  <div class="stage-qr-dock">
+    <div id="stageAudienceQR"></div>
+    <div style="font-size:0.72rem;font-weight:800;margin-top:6px;">📷 उपस्थितीसाठी QR स्कॅन करा</div>
+  </div>
 </div>
 
 <div id="remoteOverlay" class="remote-overlay hidden">
   <div class="remote-card">
-    <img src="bhausaheb1.png" class="remote-portrait" alt="डॉ. पंजाबराव देशमुख" onerror="this.onerror=null;this.src=DEFAULT_PANJABRAO;">
+    <img id="remotePortrait" src="bhausaheb1.png" class="remote-portrait" alt="डॉ. पंजाबराव देशमुख">
     <h2 style="color:#fde68a;margin:0 0 6px;">वत्सगुल्म ॲग्रीकॉस युनियन, वाशिम</h2>
     <div id="remotePinStep">
       <input type="password" id="remotePinInput" placeholder="PIN टाका" style="text-align:center;margin-bottom:10px;">
@@ -547,16 +571,19 @@
 <script>
   const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzlNl-ICLehYiz-Stb9FsFBdm4QEEljJJeEnxQuIxe36cjQm1VcsTQcakiyOLVju6iK/exec";
   const MAP_URL = "https://maps.app.goo.gl/S8RCKMzZsgPN84T26";
+  const EVENT_QR_PAYLOAD = "WSMAGRI-2026-CHECKIN";
+
   const DEFAULT_PREVIEW = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='80'><rect width='100%' height='100%' fill='%23d1d5db'/><text x='50%' y='54%' dominant-baseline='middle' text-anchor='middle' font-size='12' fill='%234b5563'>फोटो</text></svg>";
   const DEFAULT_AVATAR = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23dcfce7'/><circle cx='50' cy='38' r='18' fill='%2315803d'/><path d='M20 88 C20 65, 80 65, 80 88 Z' fill='%2315803d'/></svg>";
-  const DEFAULT_PANJABRAO = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'><rect width='120' height='120' rx='60' fill='%23fef3c7'/><text x='50%' y='54%' dominant-baseline='middle' text-anchor='middle' font-size='14' font-weight='bold' fill='%23064e3b'>भाऊसाहेब</text></svg>";
+  const DEFAULT_PANJABRAO = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'><rect width='140' height='140' rx='70' fill='%23fef3c7'/><circle cx='70' cy='50' r='22' fill='%23064e3b'/><path d='M30 124 C30 92, 110 92, 110 124 Z' fill='%23064e3b'/><text x='70' y='135' text-anchor='middle' font-size='11' font-weight='bold' fill='%23fef3c7'>भाऊसाहेब</text></svg>";
 
   const SECTOR_ORDER = ['शासकीय नोकरी','खाजगी नोकरी','कृषी व्यवसाय','शेती','इतर व्यवसाय','सामाजिक क्षेत्र','राजकीय क्षेत्र'];
   const SECTOR_ICONS = {'शासकीय नोकरी':'🏛️','खाजगी नोकरी':'🏢','कृषी व्यवसाय':'🌱','शेती':'🚜','इतर व्यवसाय':'💼','सामाजिक क्षेत्र':'🤝','राजकीय क्षेत्र':'🇮🇳'};
 
   let compressedPhotoBase64='', customSkills=[], currentRegId='', currentMember={};
   let directoryMembers=[], directoryLoaded=false, directoryLaunched=false, selectedSector='ALL', activeDetailMemberIdx=-1;
-  let activeTabName=null, stagePollTimer=null, stageLaunching=false, stageInitialLocked=false, remoteAdminPin='', teaserTimerInterval=null, audioCtx=null;
+  let activeTabName='directory', stagePollTimer=null, stageLaunching=false, stageInitialLocked=false, remoteAdminPin='', teaserTimerInterval=null, audioCtx=null;
+  let scanStream=null, scanRafId=null, scanActive=false;
 
   const delay = ms => new Promise(r => setTimeout(r, ms));
   const escapeHtml = s => String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
@@ -566,6 +593,13 @@
   const extractYearNum = y => { const m=String(y||'').match(/\d{4}/); return m?parseInt(m[0],10):9999; };
   const sortBySeniorityAndName = (a,b) => extractYearNum(a.admissionYear)-extractYearNum(b.admissionYear) || stripSalutationForSort(a.fullName).localeCompare(stripSalutationForSort(b.fullName),'mr',{sensitivity:'base'});
 
+  function attachPortraitFallbacks() {
+    ['teaserPortrait','stagePortrait','remotePortrait'].forEach(id => {
+      const img = document.getElementById(id);
+      if (img) img.onerror = function(){ this.onerror = null; this.src = DEFAULT_PANJABRAO; };
+    });
+  }
+
   function syncDirectoryLockUI(){
     document.getElementById('dirTeaserBox').classList.toggle('hidden',directoryLaunched);
     document.getElementById('dirLiveContent').classList.toggle('hidden',!directoryLaunched);
@@ -573,25 +607,24 @@
 
   function collapseAllTabs(){
     activeTabName=null;
-    document.getElementById('registerWrapper').classList.add('hidden');
-    document.getElementById('directorySection').classList.add('hidden');
-    document.getElementById('findSection').classList.add('hidden');
-    document.getElementById('resultSection').classList.add('hidden');
-    ['tabReg','tabDir','tabFind'].forEach(id=>document.getElementById(id).classList.remove('active'));
-    document.getElementById('collapseHint').classList.remove('hidden');
+    stopCameraScanner();
+    ['registerWrapper','directorySection','findSection','scannerSection','resultSection'].forEach(id=>document.getElementById(id).classList.add('hidden'));
+    ['tabDir','tabReg','tabFind','tabScan'].forEach(id=>document.getElementById(id).classList.remove('active'));
   }
 
   function switchTab(tab, forceOpen){
     if(!forceOpen && activeTabName===tab){ collapseAllTabs(); return; }
+    stopCameraScanner();
     activeTabName=tab;
-    document.getElementById('collapseHint').classList.add('hidden');
-    document.getElementById('registerWrapper').classList.toggle('hidden', tab!=='register');
     document.getElementById('directorySection').classList.toggle('hidden', tab!=='directory');
+    document.getElementById('registerWrapper').classList.toggle('hidden', tab!=='register');
     document.getElementById('findSection').classList.toggle('hidden', tab!=='find');
+    document.getElementById('scannerSection').classList.toggle('hidden', tab!=='scanner');
     document.getElementById('resultSection').classList.add('hidden');
-    document.getElementById('tabReg').classList.toggle('active', tab==='register');
     document.getElementById('tabDir').classList.toggle('active', tab==='directory');
+    document.getElementById('tabReg').classList.toggle('active', tab==='register');
     document.getElementById('tabFind').classList.toggle('active', tab==='find');
+    document.getElementById('tabScan').classList.toggle('active', tab==='scanner');
     if(tab==='directory'){ syncDirectoryLockUI(); if(directoryLaunched && !directoryLoaded) loadDirectory(false); }
   }
   function openRegistrationDirectly(){ switchTab('register',true); document.getElementById('registerWrapper').scrollIntoView({behavior:'smooth'}); }
@@ -615,6 +648,7 @@
         document.getElementById('statPresent').textContent=d.presentCount;
         document.getElementById('teaserCount').textContent=d.total+'+';
         document.getElementById('stageTotalCount').textContent=d.total;
+        document.getElementById('stagePresentCount').textContent=d.presentCount;
         directoryLaunched=Boolean(d.directoryLaunched);
         syncDirectoryLockUI();
         if(activeTabName==='directory' && directoryLaunched && !directoryLoaded) loadDirectory(false);
@@ -706,6 +740,85 @@
   function closeMemberDetail(){ document.getElementById('memberDetailModal').classList.add('hidden'); activeDetailMemberIdx=-1; }
   function closeModal(){ document.getElementById('welcomeModal').classList.add('hidden'); }
 
+  // ===== QR कॅमेरा स्कॅनर व सेल्फ चेक-इन =====
+  function setScannerStatus(cls, txt){
+    const box=document.getElementById('scannerStatusBox');
+    box.className='scanner-status '+cls;
+    box.textContent=txt;
+  }
+
+  async function startCameraScanner(){
+    if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+      setScannerStatus('warn','कॅमेरा उपलब्ध नाही. कृपया खालील QR कोड बॉक्समध्ये WSMAGRI-2026-CHECKIN व तुमचा नंबर टाका.');
+      return;
+    }
+    try{
+      stopCameraScanner();
+      scanStream = await navigator.mediaDevices.getUserMedia({ video:{ facingMode:'environment' } });
+      const video = document.getElementById('scanVideo');
+      video.srcObject = scanStream;
+      document.getElementById('scanOverlayMsg').classList.add('hidden');
+      scanActive = true;
+      setScannerStatus('warn','📷 QR कोड कॅमेऱ्यासमोर धरा...');
+
+      if('BarcodeDetector' in window){
+        const detector = new BarcodeDetector({ formats:['qr_code'] });
+        const tick = async () => {
+          if(!scanActive) return;
+          try{
+            const codes = await detector.detect(video);
+            if(codes && codes.length){
+              const val = String(codes[0].rawValue||'').trim();
+              document.getElementById('scannedQrCode').value = val;
+              setScannerStatus('ok','✅ QR स्कॅन झाला ('+val+'). आता खाली तुमचा Reg. ID किंवा मोबाईल टाकून उपस्थिती नोंदवा.');
+              stopCameraScanner();
+              return;
+            }
+          }catch(e){}
+          scanRafId = requestAnimationFrame(tick);
+        };
+        scanRafId = requestAnimationFrame(tick);
+      } else {
+        setScannerStatus('warn','या ब्राउझरमध्ये ऑटो-डिटेक्ट नाही; QR वाचल्यावर WSMAGRI-2026-CHECKIN टाका.');
+      }
+    }catch(err){
+      setScannerStatus('err','कॅमेरा परवानगी मिळाली नाही: '+err.message);
+    }
+  }
+
+  function stopCameraScanner(){
+    scanActive = false;
+    if(scanRafId){ cancelAnimationFrame(scanRafId); scanRafId = null; }
+    if(scanStream){ scanStream.getTracks().forEach(t=>t.stop()); scanStream = null; }
+    const msg = document.getElementById('scanOverlayMsg');
+    if(msg) msg.classList.remove('hidden');
+  }
+
+  async function submitSelfCheckin(){
+    const qrCode = document.getElementById('scannedQrCode').value.trim();
+    const query = document.getElementById('checkinMemberQuery').value.trim();
+    if(!qrCode){ setScannerStatus('err','कृपया प्रोजेक्टरवरील QR कोड स्कॅन करा किंवा टाका.'); return; }
+    if(!query){ setScannerStatus('err','कृपया तुमचा रजिस्ट्रेशन नंबर किंवा मोबाईल क्रमांक टाका.'); return; }
+    const btn = document.getElementById('btnSubmitCheckin');
+    btn.disabled = true; btn.textContent = 'उपस्थिती नोंदवत आहे... ⏳';
+    try{
+      const res = await postApi({ action:'selfCheckin', qrCode:qrCode, query:query }, 25000);
+      if(res.status==='success'){
+        setScannerStatus('ok','🎉 '+res.fullName+' ('+res.regId+') — '+res.message);
+        loadPublicStats(1);
+      } else if(res.status==='duplicate'){
+        setScannerStatus('warn','⚠️ '+res.message);
+      } else {
+        setScannerStatus('err','❌ '+(res.message||'उपस्थिती नोंदवता आली नाही.'));
+      }
+    }catch(e){
+      setScannerStatus('err','⚠️ नेटवर्क त्रुटी: '+e.message);
+    }finally{
+      btn.disabled = false; btn.textContent = '✅ माझी उपस्थिती नोंदवा';
+    }
+  }
+
+  // ===== नोंदणी फॉर्म =====
   function syncWhatsApp(){ const c=document.getElementById('sameAsMobile').checked, w=document.getElementById('whatsapp'); if(c){w.value=document.getElementById('mobile').value;w.readOnly=true;}else w.readOnly=false; }
   function toggleOtherTaluka(){ const o=document.getElementById('taluka').value==='इतर'; document.getElementById('otherTalukaGroup').classList.toggle('hidden',!o); document.getElementById('otherTalukaName').required=o; if(!o)document.getElementById('otherTalukaName').value=''; }
   function toggleOtherUni(){ const o=document.getElementById('university').value==='इतर'; document.getElementById('otherUniGroup').classList.toggle('hidden',!o); document.getElementById('otherUniversityName').required=o; }
@@ -789,6 +902,7 @@
   async function sharePdfPass(btn){ try{const doc=await buildPdfPassDoc(); const file=new File([doc.output('blob')],'Agricos_Pass.pdf',{type:'application/pdf'}); if(navigator.canShare&&navigator.canShare({files:[file]}))await navigator.share({files:[file]}); else doc.save('Agricos_Pass.pdf');}catch(e){} }
   async function shareStatusPoster(btn){ try{const cv=await html2canvas(document.getElementById('statusPosterCard'),{scale:2,useCORS:true}); const blob=await new Promise(r=>cv.toBlob(r,'image/png')); const file=new File([blob],'Agricos_Status.png',{type:'image/png'}); if(navigator.canShare&&navigator.canShare({files:[file]}))await navigator.share({files:[file]}); else downloadImage('statusPosterCard','Agricos_Status.png');}catch(e){} }
 
+  // टाळ्यांचा कडकडाट व पुष्पवृष्टी
   function getAudioContext(){ if(!audioCtx){const AC=window.AudioContext||window.webkitAudioContext;if(AC)audioCtx=new AC();} if(audioCtx&&audioCtx.state==='suspended')audioCtx.resume().catch(()=>{}); return audioCtx; }
   function playTone(f,o,d,t='triangle',p=0.22){ const c=getAudioContext();if(!c)return; const n=c.currentTime+o,o1=c.createOscillator(),g=c.createGain(); o1.type=t;o1.frequency.setValueAtTime(f,n); g.gain.setValueAtTime(0.0001,n);g.gain.exponentialRampToValueAtTime(p,n+0.02);g.gain.exponentialRampToValueAtTime(0.0001,n+d); o1.connect(g);g.connect(c.destination);o1.start(n);o1.stop(n+d+0.03); }
   function playCountdownTick(n){ playTone(130,0,0.28,'sine',0.35); playTone(n===1?880:660,0,0.22,'triangle',0.2); }
@@ -824,12 +938,19 @@
     requestAnimationFrame(step);
   }
 
+  function renderStageEventQR(){
+    if(typeof QRCode==='undefined')return;
+    const q=document.getElementById('stageAudienceQR'); q.innerHTML='';
+    new QRCode(q,{text:EVENT_QR_PAYLOAD,width:118,height:118,colorDark:'#064e3b',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.H});
+  }
+
   async function initStageMode(){
     document.getElementById('stageOverlay').classList.remove('hidden'); switchTab('directory',true);
-    if(typeof QRCode!=='undefined'){const q=document.getElementById('stageAudienceQR');q.innerHTML='';new QRCode(q,{text:location.origin+location.pathname,width:90,height:90});}
+    renderStageEventQR();
     try{
       const d=await postApi({action:'publicStats'},15000);
       document.getElementById('stageTotalCount').textContent=d.total;
+      document.getElementById('stagePresentCount').textContent=d.presentCount;
       if(d.directoryLaunched){document.getElementById('stageLaunchActionWrap').classList.add('hidden');document.getElementById('stageAlreadyLiveBox').classList.remove('hidden');}
       else{stageInitialLocked=true;startStageWirelessPolling();}
     }catch(e){stageInitialLocked=true;startStageWirelessPolling();}
@@ -854,6 +975,7 @@
   function enterLiveDirectoryFromStage(){ clearInterval(stagePollTimer);document.getElementById('stageOverlay').classList.add('hidden');directoryLaunched=true;switchTab('directory',true);syncDirectoryLockUI();loadDirectory(true); }
   async function runGrandLaunchSequence(){
     if(stageLaunching)return; stageLaunching=true;
+    renderStageEventQR();
     document.getElementById('stageReadyView').classList.add('hidden'); document.getElementById('stageCountdownView').classList.remove('hidden');
     directoryLaunched=true; switchTab('directory',true); syncDirectoryLockUI(); loadDirectory(true);
     const el=document.getElementById('stageCountdownNum');
@@ -872,6 +994,7 @@
   async function lockDirectoryFromRemote(){ const r=await postApi({action:'setDirectoryLaunch',pin:remoteAdminPin,launched:false},15000); if(r.status==='success'){updateRemoteUI(false);alert('🔒 लॉक झाले.');} }
 
   (function init(){
+    attachPortraitFallbacks();
     const sel=document.getElementById('admissionYear');
     sel.innerHTML='<option value="">निवडा...</option>';
     for(let y=2026;y>=1968;y--){const o=document.createElement('option');o.value=String(y);o.textContent=String(y);sel.appendChild(o);}
@@ -881,12 +1004,13 @@
     document.getElementById('cameraInput').addEventListener('change',handlePhotoFile);
     document.getElementById('galleryInput').addEventListener('change',handlePhotoFile);
     document.getElementById('regForm').addEventListener('submit',handleFormSubmit);
-    collapseAllTabs();
     startTeaserCountdown();
     const p=new URLSearchParams(location.search);
     if(p.get('remote')==='1'){initRemoteMode();return;}
     if(p.get('stage')==='1'){initStageMode();return;}
     if(p.get('id')){switchTab('find',true);document.getElementById('searchQuery').value=p.get('id');findMyPass();loadPublicStats(1);return;}
+    // उद्घाटनापर्यंत 'ॲग्रीकॉस डिरेक्टरी' डीफॉल्ट ओपन; इतर टॅब कोलॅप्स
+    switchTab('directory',true);
     loadPublicStats(1);
   })();
 </script>
