@@ -28,17 +28,14 @@
     .stat-card.blue .stat-num { color:#1d4ed8; }
     .stat-label { font-size:0.72rem; font-weight:700; color:#374151; margin-top:3px; }
 
-    .tabs { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:16px; }
+    .tabs { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:10px; }
     .tab-btn { padding:11px 6px; border:2px solid var(--primary); background:#fff; color:var(--primary); font-weight:700; border-radius:10px; cursor:pointer; font-size:0.84rem; }
     .tab-btn.active { background:var(--primary); color:#fff; }
-
-    .reg-accordion-btn { width:100%; display:flex; align-items:center; justify-content:space-between; padding:13px 16px; margin-bottom:12px; background:linear-gradient(135deg,#15803d,#14532d); color:#fff; border:2px solid #f59e0b; border-radius:12px; font-size:0.96rem; font-weight:700; cursor:pointer; }
-    .acc-badge { background:#fef3c7; color:#78350f; font-size:0.72rem; font-weight:800; padding:3px 9px; border-radius:20px; }
+    .collapse-hint { text-align:center; font-size:0.82rem; color:#374151; background:#fff; border:1px dashed #9ca3af; border-radius:10px; padding:10px 12px; margin-bottom:14px; }
 
     .card { background:var(--card); border-radius:14px; padding:18px; box-shadow:0 4px 14px rgba(0,0,0,0.07); margin-bottom:18px; }
     .section-title { font-size:1.05rem; font-weight:700; color:var(--primary); border-left:4px solid var(--gold); padding-left:10px; margin:20px 0 10px; }
     .section-title:first-child { margin-top:0; }
-    .section-sub { font-size:0.82rem; color:#4b5563; margin:-6px 0 12px 14px; }
     .form-group { margin-bottom:13px; }
     label { display:block; font-size:0.88rem; font-weight:600; margin-bottom:5px; }
     .req { color:#dc2626; }
@@ -120,12 +117,12 @@
     .mc-tab-btn.ach-btn { background:#b45309; }
     .mc-tab-btn.is-empty { background:#f3f4f6; color:#6b7280; }
 
-    /* ===== TEASER ===== */
+    /* ===== TEASER POSTER ===== */
     .teaser-card { background:radial-gradient(circle at top,#166534 0%,#064e3b 65%,#052e16 100%); color:#fff; border-radius:18px; padding:24px 16px; text-align:center; border:3px solid #f59e0b; margin-bottom:18px; }
     .teaser-ribbon { display:inline-block; background:linear-gradient(135deg,#fbbf24,#f59e0b); color:#052e16; font-weight:800; font-size:0.78rem; padding:5px 15px; border-radius:24px; }
     .teaser-visual-row { display:flex; align-items:center; justify-content:center; gap:14px; margin:16px 0 12px; }
     .teaser-side-img { width:74px; height:92px; object-fit:contain; }
-    .teaser-crest { width:96px; height:96px; border-radius:50%; background:radial-gradient(circle,#fef3c7,#f59e0b); border:4px solid #fde68a; display:flex; align-items:center; justify-content:center; font-size:2.6rem; }
+    .teaser-portrait { width:108px; height:108px; border-radius:50%; object-fit:cover; object-position:top center; border:4px solid #fbbf24; background:#fff; box-shadow:0 0 24px rgba(251,191,36,0.5); flex-shrink:0; }
     .teaser-title { margin:6px 0 4px; font-size:1.32rem; font-weight:800; color:#fde68a; }
     .teaser-subtitle { margin:0 0 14px; font-size:0.92rem; color:#dcfce7; line-height:1.5; }
     .teaser-count-pill { display:inline-block; background:rgba(255,255,255,0.14); border:1.5px solid rgba(253,230,138,0.55); border-radius:12px; padding:8px 16px; font-size:0.9rem; font-weight:700; color:#fef3c7; margin-bottom:14px; }
@@ -206,7 +203,8 @@
 
     .remote-overlay { position:fixed; inset:0; z-index:17000; overflow-y:auto; background:radial-gradient(circle at top,#166534,#052e16); color:#fff; display:flex; align-items:center; justify-content:center; padding:18px; }
     .remote-card { width:100%; max-width:440px; text-align:center; background:rgba(255,255,255,0.08); border:2.5px solid #f59e0b; border-radius:24px; padding:24px 18px; }
-    .btn-remote-giant { width:210px; height:210px; border-radius:50%; margin:14px auto; border:6px solid #fef3c7; background:radial-gradient(circle at 35% 30%,#fef08a,#f59e0b 55%,#b45309 100%); color:#052e16; font-size:1.15rem; font-weight:800; cursor:pointer; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; }
+    .remote-portrait { width:104px; height:104px; border-radius:50%; object-fit:cover; object-position:top center; border:4px solid #fbbf24; background:#fff; margin:8px auto 12px; display:block; }
+    .btn-remote-launch { width:236px; height:236px; border-radius:50%; margin:12px auto; border:6px solid #fef3c7; background:radial-gradient(circle at 35% 30%,#fef08a,#f59e0b 55%,#b45309 100%); color:#052e16; font-size:1.05rem; font-weight:800; line-height:1.35; cursor:pointer; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; padding:16px; }
     .remote-status-badge { display:inline-block; padding:6px 14px; border-radius:24px; font-size:0.82rem; font-weight:800; margin:10px 0; background:#fef3c7; color:#92400e; }
     .remote-status-badge.live { background:#dcfce7; color:#14532d; }
     footer.main-footer { text-align:center; font-size:0.76rem; color:#4b5563; margin-top:22px; padding:10px; }
@@ -227,18 +225,16 @@
     <div class="stat-card blue"><div class="stat-num" id="statPresent">...</div><div class="stat-label">प्रत्यक्ष उपस्थित झालेले</div></div>
   </div>
 
+  <!-- सर्व टॅब सुरुवातीला कोलॅप्स; क्लिक केल्यावरच उघडतील -->
   <div class="tabs">
-    <button type="button" class="tab-btn active" id="tabReg" onclick="switchTab('register')">📝 नवीन नोंदणी</button>
+    <button type="button" class="tab-btn" id="tabReg" onclick="switchTab('register')">📝 नवीन नोंदणी</button>
     <button type="button" class="tab-btn" id="tabDir" onclick="switchTab('directory')">👥 सदस्य डिरेक्टरी</button>
     <button type="button" class="tab-btn" id="tabFind" onclick="switchTab('find')">🔍 माझा पास शोधा</button>
   </div>
+  <div class="collapse-hint" id="collapseHint">ℹ️ सर्व टॅब सध्या बंद (कोलॅप्स) आहेत. संबंधित विभाग उघडण्यासाठी वरील टॅबवर क्लिक करा.</div>
 
-  <!-- नोंदणी फॉर्म -->
-  <div id="registerWrapper">
-    <button type="button" class="reg-accordion-btn" onclick="toggleRegFormBody()">
-      <span class="acc-left"><span>📝</span> <span>ऑनलाइन नोंदणी फॉर्म (ॲग्रीकॉस दिन 2026)</span></span>
-      <span class="acc-badge" id="regAccBadge">▲ बंद करा</span>
-    </button>
+  <!-- नोंदणी फॉर्म (सुरुवातीला बंद) -->
+  <div id="registerWrapper" class="hidden">
     <div id="registerSection" class="card">
       <form id="regForm">
         <div class="section-title">१. वैयक्तिक व संपर्क माहिती</div>
@@ -257,7 +253,7 @@
           <label for="fullName">संपूर्ण नाव <span class="req">*</span></label>
           <div style="display:flex; gap:8px;">
             <select id="salutation" required style="width:132px; flex-shrink:0;">
-              <option value="">निवडा...</option>
+              <option value="">संबोधन *</option>
               <option value="श्री.">श्री.</option><option value="सौ.">सौ.</option><option value="कु.">कु.</option><option value="श्रीमती.">श्रीमती.</option>
               <option value="श्री. डॉ.">श्री. डॉ.</option><option value="सौ. डॉ.">सौ. डॉ.</option><option value="कु. डॉ.">कु. डॉ.</option><option value="श्रीमती. डॉ.">श्रीमती. डॉ.</option>
             </select>
@@ -286,8 +282,12 @@
           <div class="form-group"><label for="village">मूळ गाव <span class="req">*</span></label><input type="text" id="village" required></div>
           <div class="form-group">
             <label for="taluka">तालुका <span class="req">*</span></label>
-            <select id="taluka" required><option value="">निवडा...</option><option>वाशिम</option><option>मालेगाव</option><option>रिसोड</option><option>मंगरूळपीर</option><option>कारंजा</option><option>मानोरा</option><option>इतर</option></select>
+            <select id="taluka" onchange="toggleOtherTaluka()" required><option value="">निवडा...</option><option>वाशिम</option><option>मालेगाव</option><option>रिसोड</option><option>मंगरूळपीर</option><option>कारंजा</option><option>मानोरा</option><option value="इतर">इतर</option></select>
           </div>
+        </div>
+        <div class="form-group hidden" id="otherTalukaGroup">
+          <label for="otherTalukaName">इतर तालुक्याचे नाव लिहा <span class="req">*</span></label>
+          <input type="text" id="otherTalukaName" placeholder="तालुक्याचे नाव टाका">
         </div>
 
         <div class="form-group"><label for="district">जिल्हा <span class="req">*</span></label><input type="text" id="district" value="वाशिम" required></div>
@@ -389,17 +389,17 @@
     </div>
   </div>
 
-  <!-- सदस्य डिरेक्टरी -->
+  <!-- सदस्य डिरेक्टरी (सुरुवातीला बंद) -->
   <div id="directorySection" class="hidden">
     <div id="dirTeaserBox" class="teaser-card">
       <span class="teaser-ribbon">✨ भव्य लोकार्पण सोहळा • २७ डिसेंबर २०२६ ✨</span>
       <div class="teaser-visual-row">
-        <img src="bhausaheb1.png" class="teaser-side-img" alt="" onerror="this.style.visibility='hidden'">
-        <div class="teaser-crest">🔒</div>
+        <img src="washim_map.png" class="teaser-side-img" alt="" onerror="this.style.visibility='hidden'">
+        <img src="bhausaheb1.png" class="teaser-portrait" alt="डॉ. पंजाबराव देशमुख" onerror="this.onerror=null;this.src=DEFAULT_PANJABRAO;">
         <img src="washim_map.png" class="teaser-side-img" alt="" onerror="this.style.visibility='hidden'">
       </div>
       <h2 class="teaser-title">वत्सगुल्म ॲग्रीकॉस डिजिटल डिरेक्टरी</h2>
-      <p class="teaser-subtitle">रविवार, २७ डिसेंबर २०२६ रोजी मान्यवरांच्या शुभहस्ते लोकार्पित होत आहे!</p>
+      <p class="teaser-subtitle">शिक्षणमहर्षी डॉ. पंजाबराव देशमुख यांच्या जयंतीनिमित्त रविवार, २७ डिसेंबर २०२६ रोजी भव्य लोकार्पण!</p>
       <div class="teaser-count-pill">🌾 आत्तापर्यंत <span id="teaserCount">...</span> ॲग्रीकॉस बांधव जोडले गेले आहेत!</div>
       <div id="teaserTimerBox" class="teaser-timer-box">⏳ लोकार्पण वेळ मोजली जात आहे...</div>
       <div class="teaser-actions">
@@ -421,7 +421,7 @@
     </div>
   </div>
 
-  <!-- पास शोधा -->
+  <!-- पास शोधा (सुरुवातीला बंद) -->
   <div id="findSection" class="card hidden">
     <div class="section-title">माझे रजिस्ट्रेशन व पास शोधा</div>
     <div class="form-group"><label for="searchQuery">रजिस्ट्रेशन नंबर किंवा मोबाईल क्रमांक</label><input type="text" id="searchQuery"></div>
@@ -435,7 +435,7 @@
       <div id="entryPassCard" class="pass-wrapper">
         <div class="pass-header"><span class="tag">OFFICIAL ENTRY PASS</span><h2>ॲग्रीकॉस दिन 2026 वाशिम</h2></div>
         <div class="pass-visual-row">
-          <img src="bhausaheb1.png" class="side-graphic" alt="" onerror="this.style.visibility='hidden'">
+          <img src="bhausaheb1.png" class="side-graphic" alt="" onerror="this.onerror=null;this.src=DEFAULT_PANJABRAO;">
           <img id="passPhoto" class="pass-photo" src="" alt="">
           <img src="washim_map.png" class="side-graphic" alt="" onerror="this.style.visibility='hidden'">
         </div>
@@ -462,7 +462,7 @@
         <span class="poster-top-badge">🌾 २७ डिसेंबर २०२६ • वाशिम 🌾</span>
         <div class="poster-title">ॲग्रीकॉस दिन 2026 वाशिम</div>
         <div class="poster-visual-row">
-          <img src="bhausaheb1.png" class="poster-side-img" alt="" onerror="this.style.visibility='hidden'">
+          <img src="bhausaheb1.png" class="poster-side-img" alt="" onerror="this.onerror=null;this.src=DEFAULT_PANJABRAO;">
           <img id="posterPhoto" class="poster-photo" src="" alt="">
           <img src="washim_map.png" class="poster-side-img" alt="" onerror="this.style.visibility='hidden'">
         </div>
@@ -511,7 +511,7 @@
     <div id="stageReadyView">
       <h1 class="stage-main-h1">ॲग्रीकॉस दिन 2026 वाशिम</h1>
       <div class="stage-hero-row">
-        <img src="bhausaheb1.png" class="stage-portrait" alt="" onerror="this.style.visibility='hidden'">
+        <img src="bhausaheb1.png" class="stage-portrait" alt="डॉ. पंजाबराव देशमुख" onerror="this.onerror=null;this.src=DEFAULT_PANJABRAO;">
         <div>👥 एकूण नोंदणी: <b id="stageTotalCount">...</b></div>
         <img src="washim_map.png" class="stage-portrait" alt="" onerror="this.style.visibility='hidden'">
       </div>
@@ -528,14 +528,15 @@
 
 <div id="remoteOverlay" class="remote-overlay hidden">
   <div class="remote-card">
-    <h2 style="color:#fde68a;margin:0 0 8px;">लोकार्पण रिमोट</h2>
+    <img src="bhausaheb1.png" class="remote-portrait" alt="डॉ. पंजाबराव देशमुख" onerror="this.onerror=null;this.src=DEFAULT_PANJABRAO;">
+    <h2 style="color:#fde68a;margin:0 0 6px;">वत्सगुल्म ॲग्रीकॉस युनियन, वाशिम</h2>
     <div id="remotePinStep">
       <input type="password" id="remotePinInput" placeholder="PIN टाका" style="text-align:center;margin-bottom:10px;">
       <button type="button" class="btn-teaser-refresh" id="btnRemoteUnlock" style="width:100%;" onclick="unlockRemoteController()">🔓 अनलॉक करा</button>
     </div>
     <div id="remoteControlStep" class="hidden">
       <div id="remoteStatusBadge" class="remote-status-badge">⏳ तपासत आहे...</div>
-      <button type="button" class="btn-remote-giant" id="btnRemoteLaunch" onclick="triggerWirelessLaunch()">🚀 लोकार्पण करा</button>
+      <button type="button" class="btn-remote-launch" id="btnRemoteLaunch" onclick="triggerWirelessLaunch()">🚀<span>ॲग्रीकॉस डिरेक्टरी लोकार्पण सोहळा</span></button>
       <button type="button" class="btn-teaser-reg" style="width:100%;margin-top:10px;" onclick="lockDirectoryFromRemote()">🔒 पुन्हा लॉक करा</button>
     </div>
   </div>
@@ -548,13 +549,14 @@
   const MAP_URL = "https://maps.app.goo.gl/S8RCKMzZsgPN84T26";
   const DEFAULT_PREVIEW = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='80'><rect width='100%' height='100%' fill='%23d1d5db'/><text x='50%' y='54%' dominant-baseline='middle' text-anchor='middle' font-size='12' fill='%234b5563'>फोटो</text></svg>";
   const DEFAULT_AVATAR = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23dcfce7'/><circle cx='50' cy='38' r='18' fill='%2315803d'/><path d='M20 88 C20 65, 80 65, 80 88 Z' fill='%2315803d'/></svg>";
+  const DEFAULT_PANJABRAO = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'><rect width='120' height='120' rx='60' fill='%23fef3c7'/><text x='50%' y='54%' dominant-baseline='middle' text-anchor='middle' font-size='14' font-weight='bold' fill='%23064e3b'>भाऊसाहेब</text></svg>";
 
   const SECTOR_ORDER = ['शासकीय नोकरी','खाजगी नोकरी','कृषी व्यवसाय','शेती','इतर व्यवसाय','सामाजिक क्षेत्र','राजकीय क्षेत्र'];
   const SECTOR_ICONS = {'शासकीय नोकरी':'🏛️','खाजगी नोकरी':'🏢','कृषी व्यवसाय':'🌱','शेती':'🚜','इतर व्यवसाय':'💼','सामाजिक क्षेत्र':'🤝','राजकीय क्षेत्र':'🇮🇳'};
 
   let compressedPhotoBase64='', customSkills=[], currentRegId='', currentMember={};
   let directoryMembers=[], directoryLoaded=false, directoryLaunched=false, selectedSector='ALL', activeDetailMemberIdx=-1;
-  let userInteractedWithTabs=false, stagePollTimer=null, stageLaunching=false, stageInitialLocked=false, remoteAdminPin='', teaserTimerInterval=null, audioCtx=null;
+  let activeTabName=null, stagePollTimer=null, stageLaunching=false, stageInitialLocked=false, remoteAdminPin='', teaserTimerInterval=null, audioCtx=null;
 
   const delay = ms => new Promise(r => setTimeout(r, ms));
   const escapeHtml = s => String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
@@ -564,12 +566,25 @@
   const extractYearNum = y => { const m=String(y||'').match(/\d{4}/); return m?parseInt(m[0],10):9999; };
   const sortBySeniorityAndName = (a,b) => extractYearNum(a.admissionYear)-extractYearNum(b.admissionYear) || stripSalutationForSort(a.fullName).localeCompare(stripSalutationForSort(b.fullName),'mr',{sensitivity:'base'});
 
-  function setRegFormExpanded(exp){ document.getElementById('registerSection').classList.toggle('hidden',!exp); document.getElementById('regAccBadge').textContent=exp?'▲ बंद करा':'▼ उघडा'; }
-  function toggleRegFormBody(){ setRegFormExpanded(document.getElementById('registerSection').classList.contains('hidden')); }
-  function syncDirectoryLockUI(){ document.getElementById('dirTeaserBox').classList.toggle('hidden',directoryLaunched); document.getElementById('dirLiveContent').classList.toggle('hidden',!directoryLaunched); }
+  function syncDirectoryLockUI(){
+    document.getElementById('dirTeaserBox').classList.toggle('hidden',directoryLaunched);
+    document.getElementById('dirLiveContent').classList.toggle('hidden',!directoryLaunched);
+  }
 
-  function switchTab(tab, isSystem){
-    if(!isSystem) userInteractedWithTabs = true;
+  function collapseAllTabs(){
+    activeTabName=null;
+    document.getElementById('registerWrapper').classList.add('hidden');
+    document.getElementById('directorySection').classList.add('hidden');
+    document.getElementById('findSection').classList.add('hidden');
+    document.getElementById('resultSection').classList.add('hidden');
+    ['tabReg','tabDir','tabFind'].forEach(id=>document.getElementById(id).classList.remove('active'));
+    document.getElementById('collapseHint').classList.remove('hidden');
+  }
+
+  function switchTab(tab, forceOpen){
+    if(!forceOpen && activeTabName===tab){ collapseAllTabs(); return; }
+    activeTabName=tab;
+    document.getElementById('collapseHint').classList.add('hidden');
     document.getElementById('registerWrapper').classList.toggle('hidden', tab!=='register');
     document.getElementById('directorySection').classList.toggle('hidden', tab!=='directory');
     document.getElementById('findSection').classList.toggle('hidden', tab!=='find');
@@ -577,10 +592,9 @@
     document.getElementById('tabReg').classList.toggle('active', tab==='register');
     document.getElementById('tabDir').classList.toggle('active', tab==='directory');
     document.getElementById('tabFind').classList.toggle('active', tab==='find');
-    if(tab==='register') setRegFormExpanded(!directoryLaunched);
     if(tab==='directory'){ syncDirectoryLockUI(); if(directoryLaunched && !directoryLoaded) loadDirectory(false); }
   }
-  function openRegistrationDirectly(){ switchTab('register',false); setRegFormExpanded(true); document.getElementById('registerWrapper').scrollIntoView({behavior:'smooth'}); }
+  function openRegistrationDirectly(){ switchTab('register',true); document.getElementById('registerWrapper').scrollIntoView({behavior:'smooth'}); }
 
   async function postApi(payload, timeoutMs=25000){
     const ctrl = new AbortController();
@@ -592,7 +606,7 @@
     } finally { clearTimeout(t); }
   }
 
-  async function loadPublicStats(autoSwitch=false, attempt=1){
+  async function loadPublicStats(attempt=1){
     try{
       const d = await postApi({action:'publicStats'},20000);
       if(d.status==='success'){
@@ -603,10 +617,10 @@
         document.getElementById('stageTotalCount').textContent=d.total;
         directoryLaunched=Boolean(d.directoryLaunched);
         syncDirectoryLockUI();
-        if(autoSwitch && directoryLaunched && !userInteractedWithTabs){ switchTab('directory',true); loadDirectory(false); }
+        if(activeTabName==='directory' && directoryLaunched && !directoryLoaded) loadDirectory(false);
       }
     }catch(e){
-      if(attempt<2){ setTimeout(()=>loadPublicStats(autoSwitch,attempt+1),2000); return; }
+      if(attempt<2){ setTimeout(()=>loadPublicStats(attempt+1),2000); return; }
       ['statTotal','statAttending','statPresent'].forEach(id=>{ const el=document.getElementById(id); if(el&&el.textContent==='...')el.textContent='—'; });
     }
   }
@@ -625,7 +639,7 @@
     if(btn){btn.disabled=true;btn.textContent='तपासत आहे... ⏳';}
     try{
       const d=await postApi({action:'launchStatus'},15000);
-      if(d.status==='success'&&d.directoryLaunched){ directoryLaunched=true; syncDirectoryLockUI(); launchConfettiShower(4500); loadDirectory(true); }
+      if(d.status==='success'&&d.directoryLaunched){ directoryLaunched=true; syncDirectoryLockUI(); launchConfettiShower(8500); loadDirectory(true); }
       else if(msg) msg.textContent='🔒 अद्याप लोकार्पण व्हायचे आहे.';
     }catch(e){ if(msg) msg.textContent='⚠️ नेटवर्क त्रुटी.'; }
     finally{ if(btn){btn.disabled=false;btn.textContent='🔄 लोकार्पण झाले का तपासा';} }
@@ -693,6 +707,7 @@
   function closeModal(){ document.getElementById('welcomeModal').classList.add('hidden'); }
 
   function syncWhatsApp(){ const c=document.getElementById('sameAsMobile').checked, w=document.getElementById('whatsapp'); if(c){w.value=document.getElementById('mobile').value;w.readOnly=true;}else w.readOnly=false; }
+  function toggleOtherTaluka(){ const o=document.getElementById('taluka').value==='इतर'; document.getElementById('otherTalukaGroup').classList.toggle('hidden',!o); document.getElementById('otherTalukaName').required=o; if(!o)document.getElementById('otherTalukaName').value=''; }
   function toggleOtherUni(){ const o=document.getElementById('university').value==='इतर'; document.getElementById('otherUniGroup').classList.toggle('hidden',!o); document.getElementById('otherUniversityName').required=o; }
   function toggleUniReg(){ const n=document.getElementById('noUniReg').checked, i=document.getElementById('uniRegNo'); i.disabled=n; i.required=!n; if(n)i.value=''; document.getElementById('uniReqStar').classList.toggle('hidden',n); document.getElementById('autoIdNote').classList.toggle('hidden',!n); }
   function renderOccupationFields(){
@@ -715,9 +730,15 @@
     e.preventDefault();
     if(!compressedPhotoBase64){alert('कृपया फोटो निवडा.');return;}
     const sal=document.getElementById('salutation').value.trim();
+    if(!sal){alert('कृपया संबोधन निवडा.');document.getElementById('salutation').focus();return;}
     let raw=document.getElementById('fullName').value.trim().replace(/^(श्रीमती|सौ|कु|श्री|mrs|ms|miss|mr|smt|shri|ku)(\.\s*|\s+)/i,'').trim();
     if(sal.includes('डॉ.')) raw=raw.replace(/^(डॉ|dr)(\.\s*|\s+)/i,'').trim();
-    if(!sal||!raw){alert('संबोधन व नाव टाका.');return;}
+    if(!raw){alert('कृपया संपूर्ण नाव टाका.');return;}
+
+    const talSel=document.getElementById('taluka').value;
+    const finalTaluka=talSel==='इतर'?document.getElementById('otherTalukaName').value.trim():talSel;
+    if(!finalTaluka){alert('कृपया तालुक्याचे नाव लिहा.');document.getElementById('otherTalukaName').focus();return;}
+
     const mobile=cleanMobileNumber(document.getElementById('mobile').value), wa=cleanMobileNumber(document.getElementById('whatsapp').value);
     const att=document.querySelector('input[name="attending27Dec"]:checked');
     if(!att){alert('२७ डिसेंबरची उपस्थिती निवडा.');return;}
@@ -726,12 +747,12 @@
     const skills=Array.from(document.querySelectorAll('input[name="skills"]:checked')).map(c=>c.value).concat(customSkills).join(', ');
     const photoSave=compressedPhotoBase64;
     try{
-      const res=await postApi({action:'register',photoBase64:photoSave,fullName:sal+' '+raw,mobile:mobile,whatsapp:wa,email:document.getElementById('email').value.trim(),privacyConsent:document.querySelector('input[name="privacyConsent"]:checked').value,bloodGroup:document.getElementById('bloodGroup').value,village:document.getElementById('village').value.trim(),taluka:document.getElementById('taluka').value,district:document.getElementById('district').value.trim(),education:document.getElementById('education').value,branch:document.getElementById('branch').value,college:document.getElementById('college').value.trim(),admissionYear:document.getElementById('admissionYear').value,university:finalUni,noUniReg:document.getElementById('noUniReg').checked,uniRegNo:document.getElementById('uniRegNo').value.trim(),occupationType:document.getElementById('occupationType').value,occupationDetail1:document.getElementById('occ1')?document.getElementById('occ1').value.trim():'',occupationDetail2:document.getElementById('occ2')?document.getElementById('occ2').value.trim():'',expertise:skills,achievements:document.getElementById('achievements').value.trim(),attending27Dec:att.value},35000);
+      const res=await postApi({action:'register',photoBase64:photoSave,fullName:sal+' '+raw,mobile:mobile,whatsapp:wa,email:document.getElementById('email').value.trim(),privacyConsent:document.querySelector('input[name="privacyConsent"]:checked').value,bloodGroup:document.getElementById('bloodGroup').value,village:document.getElementById('village').value.trim(),taluka:finalTaluka,district:document.getElementById('district').value.trim(),education:document.getElementById('education').value,branch:document.getElementById('branch').value,college:document.getElementById('college').value.trim(),admissionYear:document.getElementById('admissionYear').value,university:finalUni,noUniReg:document.getElementById('noUniReg').checked,uniRegNo:document.getElementById('uniRegNo').value.trim(),occupationType:document.getElementById('occupationType').value,occupationDetail1:document.getElementById('occ1')?document.getElementById('occ1').value.trim():'',occupationDetail2:document.getElementById('occ2')?document.getElementById('occ2').value.trim():'',expertise:skills,achievements:document.getElementById('achievements').value.trim(),attending27Dec:att.value},35000);
       if(res.status==='success'){
-        document.getElementById('regForm').reset(); document.getElementById('district').value='वाशिम'; document.getElementById('photoPreview').src=DEFAULT_PREVIEW; compressedPhotoBase64=''; customSkills=[]; renderCustomSkillTags(); directoryLoaded=false;
-        loadPublicStats(false,1);
+        document.getElementById('regForm').reset(); document.getElementById('district').value='वाशिम'; document.getElementById('otherTalukaGroup').classList.add('hidden'); document.getElementById('otherUniGroup').classList.add('hidden'); document.getElementById('photoPreview').src=DEFAULT_PREVIEW; compressedPhotoBase64=''; customSkills=[]; renderCustomSkillTags(); directoryLoaded=false;
+        loadPublicStats(1);
         showPassAndPoster({regId:res.regId,fullName:res.fullName,taluka:res.taluka,occupationType:res.occupationType,whatsapp:wa,photoBase64:photoSave},true);
-        document.getElementById('registerWrapper').classList.add('hidden');
+        collapseAllTabs(); document.getElementById('resultSection').classList.remove('hidden');
       } else alert(res.message||'त्रुटी आली.');
     }catch(err){ alert('नोंदणी त्रुटी: '+err.message); }
     finally{ btn.disabled=false; btn.textContent='नोंदणी पूर्ण करा 🎟️'; }
@@ -768,21 +789,41 @@
   async function sharePdfPass(btn){ try{const doc=await buildPdfPassDoc(); const file=new File([doc.output('blob')],'Agricos_Pass.pdf',{type:'application/pdf'}); if(navigator.canShare&&navigator.canShare({files:[file]}))await navigator.share({files:[file]}); else doc.save('Agricos_Pass.pdf');}catch(e){} }
   async function shareStatusPoster(btn){ try{const cv=await html2canvas(document.getElementById('statusPosterCard'),{scale:2,useCORS:true}); const blob=await new Promise(r=>cv.toBlob(r,'image/png')); const file=new File([blob],'Agricos_Status.png',{type:'image/png'}); if(navigator.canShare&&navigator.canShare({files:[file]}))await navigator.share({files:[file]}); else downloadImage('statusPosterCard','Agricos_Status.png');}catch(e){} }
 
-  // Stage & Remote
   function getAudioContext(){ if(!audioCtx){const AC=window.AudioContext||window.webkitAudioContext;if(AC)audioCtx=new AC();} if(audioCtx&&audioCtx.state==='suspended')audioCtx.resume().catch(()=>{}); return audioCtx; }
   function playTone(f,o,d,t='triangle',p=0.22){ const c=getAudioContext();if(!c)return; const n=c.currentTime+o,o1=c.createOscillator(),g=c.createGain(); o1.type=t;o1.frequency.setValueAtTime(f,n); g.gain.setValueAtTime(0.0001,n);g.gain.exponentialRampToValueAtTime(p,n+0.02);g.gain.exponentialRampToValueAtTime(0.0001,n+d); o1.connect(g);g.connect(c.destination);o1.start(n);o1.stop(n+d+0.03); }
   function playCountdownTick(n){ playTone(130,0,0.28,'sine',0.35); playTone(n===1?880:660,0,0.22,'triangle',0.2); }
-  function playLaunchFanfare(){ [[523.25,0,0.35],[659.25,0.14,0.35],[783.99,0.28,0.4],[1046.5,0.44,0.95],[1318.5,0.72,0.85]].forEach(x=>playTone(x[0],x[1],x[2],'triangle',0.22)); }
+  function playApplauseBurst(){
+    const ctx=getAudioContext(); if(!ctx)return;
+    try{
+      const dur=5.2, sr=ctx.sampleRate, buf=ctx.createBuffer(1,sr*dur,sr), ch=buf.getChannelData(0);
+      for(let i=0;i<ch.length;i++){
+        const pos=i/sr, env=Math.sin(Math.min(1,pos/dur)*Math.PI);
+        const clap=(Math.sin(i*0.37)*Math.sin(i*1.13)>0.55)?1.9:0.55;
+        ch[i]=(Math.random()*2-1)*env*clap*0.42;
+      }
+      const src=ctx.createBufferSource(); src.buffer=buf;
+      const bp=ctx.createBiquadFilter(); bp.type='bandpass'; bp.frequency.value=1450; bp.Q.value=0.65;
+      const g=ctx.createGain(); g.gain.setValueAtTime(0.05,ctx.currentTime); g.gain.linearRampToValueAtTime(0.65,ctx.currentTime+0.5); g.gain.exponentialRampToValueAtTime(0.01,ctx.currentTime+dur);
+      src.connect(bp); bp.connect(g); g.connect(ctx.destination); src.start();
+    }catch(e){}
+  }
+  function playLaunchFanfare(){
+    [[523.25,0,0.35],[659.25,0.14,0.35],[783.99,0.28,0.4],[1046.5,0.44,0.95],[1318.5,0.72,0.85],[1567.98,0.95,1.0]].forEach(x=>playTone(x[0],x[1],x[2],'triangle',0.26));
+    playApplauseBurst();
+  }
   function enableStageSound(){ getAudioContext(); playTone(880,0,0.2); document.getElementById('stageSoundBtn').classList.add('sound-on'); }
   function toggleStageFullscreen(){ if(!document.fullscreenElement)document.documentElement.requestFullscreen().catch(()=>{}); else document.exitFullscreen().catch(()=>{}); }
-  function launchConfettiShower(dur=6500){
+  function launchConfettiShower(dur=8500){
     const cv=document.getElementById('confettiCanvas'); cv.classList.remove('hidden'); const ctx=cv.getContext('2d'); cv.width=innerWidth; cv.height=innerHeight;
-    const cols=['#fbbf24','#22c55e','#f97316','#fde047','#fff'];
-    const ps=Array.from({length:160},()=>({x:Math.random()*cv.width,y:-20-Math.random()*cv.height,w:8+Math.random()*8,h:6+Math.random()*6,vx:(Math.random()-0.5)*4,vy:2.5+Math.random()*4,rot:Math.random()*6,c:cols[Math.floor(Math.random()*cols.length)]}));
+    const cols=['#f59e0b','#f97316','#ef4444','#ec4899','#22c55e','#fde047'];
+    const ps=Array.from({length:240},()=>({x:Math.random()*cv.width,y:-20-Math.random()*cv.height,rx:5+Math.random()*7,ry:3+Math.random()*5,vx:(Math.random()-0.5)*3.6,vy:2.2+Math.random()*3.8,rot:Math.random()*6,vr:(Math.random()-0.5)*0.18,c:cols[Math.floor(Math.random()*cols.length)]}));
     const t0=performance.now();
-    const step=now=>{ const e=now-t0; ctx.clearRect(0,0,cv.width,cv.height); ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.rot+=0.1;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.fillStyle=p.c;ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);ctx.restore();}); if(e<dur)requestAnimationFrame(step); else{ctx.clearRect(0,0,cv.width,cv.height);cv.classList.add('hidden');} };
+    const step=now=>{ const e=now-t0; ctx.clearRect(0,0,cv.width,cv.height); ctx.globalAlpha=e>dur-1400?Math.max(0,(dur-e)/1400):1;
+      ps.forEach(p=>{p.x+=p.vx+Math.sin(e*0.004+p.rot)*0.8;p.y+=p.vy;p.rot+=p.vr;if(p.y>cv.height+20&&e<dur-1600){p.y=-20;p.x=Math.random()*cv.width;}ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.fillStyle=p.c;ctx.beginPath();ctx.ellipse(0,0,p.rx,p.ry,0,0,Math.PI*2);ctx.fill();ctx.restore();});
+      if(e<dur)requestAnimationFrame(step); else{ctx.clearRect(0,0,cv.width,cv.height);cv.classList.add('hidden');} };
     requestAnimationFrame(step);
   }
+
   async function initStageMode(){
     document.getElementById('stageOverlay').classList.remove('hidden'); switchTab('directory',true);
     if(typeof QRCode!=='undefined'){const q=document.getElementById('stageAudienceQR');q.innerHTML='';new QRCode(q,{text:location.origin+location.pathname,width:90,height:90});}
@@ -817,7 +858,7 @@
     directoryLaunched=true; switchTab('directory',true); syncDirectoryLockUI(); loadDirectory(true);
     const el=document.getElementById('stageCountdownNum');
     for(let n=5;n>=1;n--){el.textContent=n;playCountdownTick(n);await delay(1000);}
-    playLaunchFanfare(); launchConfettiShower(7000); document.getElementById('stageOverlay').classList.add('curtains-open');
+    playLaunchFanfare(); launchConfettiShower(8500); document.getElementById('stageOverlay').classList.add('curtains-open');
     await delay(2200); document.getElementById('stageOverlay').classList.add('hidden');
   }
   function initRemoteMode(){ document.getElementById('remoteOverlay').classList.remove('hidden'); }
@@ -827,7 +868,7 @@
     if(r.status==='success'){remoteAdminPin=pin;document.getElementById('remotePinStep').classList.add('hidden');document.getElementById('remoteControlStep').classList.remove('hidden');updateRemoteUI(Boolean(r.directoryLaunched));}else alert(r.message||'चुकीचा PIN!');
   }
   function updateRemoteUI(live){ const b=document.getElementById('remoteStatusBadge'); b.className='remote-status-badge'+(live?' live':''); b.textContent=live?'🟢 लाईव्ह':'🔴 सज्ज'; }
-  async function triggerWirelessLaunch(){ const r=await postApi({action:'setDirectoryLaunch',pin:remoteAdminPin,launched:true},15000); if(r.status==='success'){playLaunchFanfare();launchConfettiShower(5000);updateRemoteUI(true);} }
+  async function triggerWirelessLaunch(){ const r=await postApi({action:'setDirectoryLaunch',pin:remoteAdminPin,launched:true},15000); if(r.status==='success'){playLaunchFanfare();launchConfettiShower(7500);updateRemoteUI(true);} }
   async function lockDirectoryFromRemote(){ const r=await postApi({action:'setDirectoryLaunch',pin:remoteAdminPin,launched:false},15000); if(r.status==='success'){updateRemoteUI(false);alert('🔒 लॉक झाले.');} }
 
   (function init(){
@@ -840,12 +881,13 @@
     document.getElementById('cameraInput').addEventListener('change',handlePhotoFile);
     document.getElementById('galleryInput').addEventListener('change',handlePhotoFile);
     document.getElementById('regForm').addEventListener('submit',handleFormSubmit);
+    collapseAllTabs();
     startTeaserCountdown();
     const p=new URLSearchParams(location.search);
     if(p.get('remote')==='1'){initRemoteMode();return;}
     if(p.get('stage')==='1'){initStageMode();return;}
-    if(p.get('id')){switchTab('find',true);document.getElementById('searchQuery').value=p.get('id');findMyPass();loadPublicStats(false,1);return;}
-    switchTab('register',true); setRegFormExpanded(true); loadPublicStats(true,1);
+    if(p.get('id')){switchTab('find',true);document.getElementById('searchQuery').value=p.get('id');findMyPass();loadPublicStats(1);return;}
+    loadPublicStats(1);
   })();
 </script>
 </body>
