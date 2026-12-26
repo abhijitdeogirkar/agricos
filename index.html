@@ -49,7 +49,6 @@
     .mode-switch { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:14px; }
     .mode-btn { padding:10px; border-radius:10px; border:2px solid #0f766e; background:#fff; color:#0f766e; font-weight:800; cursor:pointer; font-size:0.84rem; }
     .mode-btn.active { background:#0f766e; color:#fff; }
-
     .scanner-box { position:relative; width:100%; max-width:360px; margin:0 auto 12px; border-radius:14px; overflow:hidden; background:#052e16; border:3px solid #0f766e; aspect-ratio:1/1; display:flex; align-items:center; justify-content:center; }
     .scanner-box video { width:100%; height:100%; object-fit:cover; display:block; }
     .scan-reticle { position:absolute; width:64%; height:64%; border:3px solid #fde047; border-radius:16px; box-shadow:0 0 0 999px rgba(0,0,0,0.28); pointer-events:none; }
@@ -58,6 +57,9 @@
     .scan-banner.warn { background:#fef3c7; color:#92400e; border:2px solid #f59e0b; }
     .scan-banner.err { background:#fee2e2; color:#991b1b; border:2px solid #ef4444; }
     .vol-preview-card { background:#f0fdf4; border:2px solid #15803d; border-radius:12px; padding:12px; margin-bottom:12px; }
+
+    .match-choice-btn { width:100%; text-align:left; padding:10px 12px; margin-bottom:7px; border-radius:10px; border:1.5px solid #86efac; background:#f0fdf4; cursor:pointer; }
+    .match-choice-btn:hover { background:#dcfce7; }
 
     .checkbox-inline { display:flex; align-items:center; gap:8px; font-size:0.84rem; margin-top:6px; cursor:pointer; }
     .checkbox-inline input { width:17px; height:17px; accent-color:var(--primary); }
@@ -86,7 +88,6 @@
     .btn-backup-dl { display:inline-block; padding:8px 12px; background:#f3f4f6; color:#374151; border:1px solid #d1d5db; border-radius:8px; font-size:0.8rem; font-weight:600; cursor:pointer; margin-top:8px; }
     .hidden { display:none !important; }
 
-    /* Directory & Teaser */
     .dir-toolbar { background:#fff; border-radius:14px; padding:14px; box-shadow:0 3px 12px rgba(0,0,0,0.06); margin-bottom:14px; border-top:3px solid var(--gold); }
     .dir-search-row { display:flex; gap:8px; margin-bottom:10px; }
     .dir-search-input { flex:1; padding:10px 12px; border:1.5px solid #cbd5e1; border-radius:9px; font-size:0.9rem; }
@@ -158,17 +159,6 @@
     .pass-footer { background:#f59e0b; color:#064e3b; text-align:center; padding:7px; font-weight:800; font-size:0.82rem; }
     .pass-map-strip { background:#1d4ed8; color:#fff; text-align:center; padding:8px; font-weight:700; font-size:0.78rem; }
     .pass-credit { background:#052e16; color:#a7f3d0; text-align:center; padding:4px; font-size:0.65rem; }
-
-    .poster-wrapper { width:380px; max-width:100%; margin:0 auto; background:radial-gradient(circle at top,#166534,#052e16); border:5px solid #f59e0b; border-radius:16px; padding:16px 12px; text-align:center; color:#fff; }
-    .poster-top-badge { background:#f59e0b; color:#052e16; font-weight:800; display:inline-block; padding:4px 14px; border-radius:20px; font-size:0.76rem; }
-    .poster-title { color:#fde68a; font-size:1.18rem; font-weight:800; margin:8px 0 2px; }
-    .poster-visual-row { display:flex; align-items:center; justify-content:space-between; gap:6px; margin:6px 0; }
-    .poster-side-img { width:82px; height:105px; object-fit:contain; }
-    .poster-photo { width:112px; height:112px; border-radius:50%; object-fit:cover; border:4px solid #fbbf24; }
-    .poster-quote { background:rgba(255,255,255,0.12); border-radius:10px; padding:9px; margin:10px 0 8px; font-size:0.88rem; color:#fef3c7; }
-    .poster-name { font-size:1.12rem; font-weight:800; margin:4px 0 2px; }
-    .poster-taluka { font-size:0.8rem; color:#a7f3d0; margin:0 0 10px; }
-    .poster-bottom { border-top:1px solid rgba(255,255,255,0.25); padding-top:8px; font-size:0.78rem; color:#fde68a; font-weight:700; }
 
     .modal-overlay { position:fixed; inset:0; background:rgba(0,0,0,0.65); display:flex; align-items:center; justify-content:center; padding:16px; z-index:9999; }
     .modal-box { background:#fff; border-radius:18px; max-width:420px; width:100%; padding:20px 16px; text-align:center; border-top:6px solid #15803d; }
@@ -367,56 +357,44 @@
     </div>
   </div>
 
-  <!-- पास शोधा -->
+  <!-- माझा पास शोधा (द्विभाषिक + फझी + एकापेक्षा अधिक रिझल्ट्स) -->
   <div id="findSection" class="card hidden">
     <div class="section-title">माझे रजिस्ट्रेशन व पास शोधा</div>
-    <div class="form-group"><label for="searchQuery">रजिस्ट्रेशन नंबर किंवा मोबाईल क्रमांक</label><input type="text" id="searchQuery"></div>
+    <div class="form-group">
+      <label for="searchQuery">नाव (मराठी / इंग्रजी), मोबाईल किंवा रजिस्ट्रेशन नंबर</label>
+      <input type="text" id="searchQuery" placeholder="उदा. अभिजीत / Abhijit / PDKV20011234 / 98XXXXXXXX">
+    </div>
     <button type="button" class="btn-submit" id="findBtn" onclick="findMyPass()">माहिती व पास शोधा 🔍</button>
+    <div id="findMatchesList" style="margin-top:12px;"></div>
   </div>
 
-  <!-- उपस्थिती स्कॅनर (दोन स्वतंत्र पद्धती) -->
+  <!-- उपस्थिती स्कॅनर -->
   <div id="scannerSection" class="card hidden">
     <div class="mode-switch">
       <button type="button" class="mode-btn active" id="modeVolBtn" onclick="switchScanMode('volunteer')">🛡️ स्वयंसेवक पास स्कॅनर</button>
       <button type="button" class="mode-btn" id="modeSelfBtn" onclick="switchScanMode('self')">📱 सेल्फ चेक-इन QR</button>
     </div>
-
     <div class="scanner-box">
       <video id="scanVideo" playsinline muted autoplay></video>
       <div class="scan-reticle"></div>
     </div>
-
     <div id="scanBanner" class="scan-banner warn">📷 "कॅमेरा सुरू करा" दाबून QR स्कॅन करा</div>
-
     <div class="row" style="margin-bottom:12px;">
       <button type="button" class="btn-submit" style="margin-top:0;" onclick="startCameraScanner()">📷 कॅमेरा सुरू करा</button>
       <button type="button" class="btn-submit" style="margin-top:0; background:#374151;" onclick="stopCameraScanner()">⏹️ थांबवा</button>
     </div>
-
-    <!-- १. स्वयंसेवक पास स्कॅनर -->
     <div id="volunteerScanPanel">
-      <div class="form-group">
-        <label for="volPinInput">स्वयंसेवक PIN <span class="req">*</span></label>
-        <input type="password" id="volPinInput" inputmode="numeric" value="2712">
-      </div>
+      <div class="form-group"><label for="volPinInput">स्वयंसेवक PIN <span class="req">*</span></label><input type="password" id="volPinInput" inputmode="numeric" value="2712"></div>
       <div id="volMemberCard" class="vol-preview-card hidden">
         <div style="font-weight:800;color:#14532d;" id="volMemName"></div>
         <div style="font-size:0.84rem;color:#374151;" id="volMemMeta"></div>
         <button type="button" class="btn-wa" id="btnConfirmVolCheckin" onclick="confirmVolunteerCheckin()">✅ उपस्थिती नोंदवा</button>
       </div>
-      <div class="form-group">
-        <label for="volManualId">पास ID (QR मधून आपोआप येईल)</label>
-        <input type="text" id="volManualId" placeholder="उदा. WSMAGRI-001">
-      </div>
+      <div class="form-group"><label for="volManualId">पास ID (QR मधून आपोआप येईल)</label><input type="text" id="volManualId" placeholder="उदा. WSMAGRI-001"></div>
       <button type="button" class="btn-submit" onclick="lookupVolunteerPass()">🔍 पास तपासा</button>
     </div>
-
-    <!-- २. सेल्फ चेक-इन QR (कोड लिहून देण्याची गरज नाही) -->
     <div id="selfScanPanel" class="hidden">
-      <div class="form-group">
-        <label for="selfQueryInput">तुमचे नाव किंवा मोबाईल किंवा रजिस्ट्रेशन नंबर <span class="req">*</span></label>
-        <input type="text" id="selfQueryInput" placeholder="उदा. 98XXXXXXXX किंवा WSMAGRI-001 किंवा नाव">
-      </div>
+      <div class="form-group"><label for="selfQueryInput">तुमचे नाव किंवा मोबाईल किंवा रजिस्ट्रेशन नंबर <span class="req">*</span></label><input type="text" id="selfQueryInput" placeholder="उदा. 98XXXXXXXX किंवा WSMAGRI-001 किंवा नाव"></div>
       <button type="button" class="btn-wa" id="btnSelfCheckin" onclick="submitSelfCheckin()">✅ माझी उपस्थिती नोंदवा</button>
     </div>
   </div>
@@ -558,14 +536,8 @@
   }
 
   function switchTab(tab, forceOpen){
-    if(!forceOpen && activeTabName===tab && tab!=='directory'){
-      stopCameraScanner();
-      activeTabName='directory';
-      tab='directory';
-    } else {
-      stopCameraScanner();
-      activeTabName=tab;
-    }
+    if(!forceOpen && activeTabName===tab && tab!=='directory'){ stopCameraScanner(); activeTabName='directory'; tab='directory'; }
+    else { stopCameraScanner(); activeTabName=tab; }
     document.getElementById('directorySection').classList.toggle('hidden', tab!=='directory');
     document.getElementById('registerWrapper').classList.toggle('hidden', tab!=='register');
     document.getElementById('findSection').classList.toggle('hidden', tab!=='find');
@@ -585,140 +557,81 @@
     document.getElementById('modeSelfBtn').classList.toggle('active', mode==='self');
     document.getElementById('volunteerScanPanel').classList.toggle('hidden', mode!=='volunteer');
     document.getElementById('selfScanPanel').classList.toggle('hidden', mode!=='self');
-    setScanBanner('warn', mode==='volunteer'
-      ? '🛡️ पाहुण्यांच्या पासवरील QR स्कॅन करा (PIN: 2712)'
-      : '📱 प्रोजेक्टरवरील QR स्कॅन करा — स्कॅन झाल्यावर बीप येईल');
+    setScanBanner('warn', mode==='volunteer' ? '🛡️ पाहुण्यांच्या पासवरील QR स्कॅन करा (PIN: 2712)' : '📱 प्रोजेक्टरवरील QR स्कॅन करा — स्कॅन झाल्यावर बीप येईल');
   }
 
   function playScanBeep(){
-    try{
-      const AC=window.AudioContext||window.webkitAudioContext; if(!AC)return;
-      const ctx=new AC(), osc=ctx.createOscillator(), g=ctx.createGain();
-      osc.frequency.value=1046; g.gain.value=0.2;
-      osc.connect(g); g.connect(ctx.destination); osc.start(); osc.stop(ctx.currentTime+0.16);
-    }catch(e){}
+    try{ const AC=window.AudioContext||window.webkitAudioContext; if(!AC)return; const ctx=new AC(), osc=ctx.createOscillator(), g=ctx.createGain(); osc.frequency.value=1046; g.gain.value=0.2; osc.connect(g); g.connect(ctx.destination); osc.start(); osc.stop(ctx.currentTime+0.16); }catch(e){}
   }
-
-  function setScanBanner(cls, msg){
-    const b=document.getElementById('scanBanner');
-    b.className='scan-banner '+cls;
-    b.textContent=msg;
-  }
+  function setScanBanner(cls, msg){ const b=document.getElementById('scanBanner'); b.className='scan-banner '+cls; b.textContent=msg; }
 
   async function startCameraScanner(){
-    if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
-      setScanBanner('err','या ब्राउझरमध्ये कॅमेरा उपलब्ध नाही.');
-      return;
-    }
+    if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){ setScanBanner('err','या ब्राउझरमध्ये कॅमेरा उपलब्ध नाही.'); return; }
     try{
       stopCameraScanner();
       scanStream = await navigator.mediaDevices.getUserMedia({ video:{ facingMode:{ ideal:'environment' } } });
-      const video = document.getElementById('scanVideo');
-      video.srcObject = scanStream;
-      await video.play();
-      scanActive = true;
-      scanCanvas = document.createElement('canvas');
+      const video = document.getElementById('scanVideo'); video.srcObject = scanStream; await video.play();
+      scanActive = true; scanCanvas = document.createElement('canvas');
       setScanBanner('warn','📷 कॅमेरा सुरू आहे — QR कोड फ्रेममध्ये धरा...');
-
       const loop = () => {
         if(!scanActive) return;
         if(video.readyState >= video.HAVE_ENOUGH_DATA && typeof jsQR !== 'undefined'){
-          scanCanvas.width = video.videoWidth;
-          scanCanvas.height = video.videoHeight;
-          const ctx = scanCanvas.getContext('2d');
-          ctx.drawImage(video, 0, 0, scanCanvas.width, scanCanvas.height);
-          const img = ctx.getImageData(0, 0, scanCanvas.width, scanCanvas.height);
-          const code = jsQR(img.data, img.width, img.height);
-          if(code && code.data){
-            const val = String(code.data).trim();
-            playScanBeep();
-            stopCameraScanner();
-            onQrDetected(val);
-            return;
-          }
+          scanCanvas.width = video.videoWidth; scanCanvas.height = video.videoHeight;
+          const ctx = scanCanvas.getContext('2d'); ctx.drawImage(video, 0, 0, scanCanvas.width, scanCanvas.height);
+          const code = jsQR(ctx.getImageData(0, 0, scanCanvas.width, scanCanvas.height).data, scanCanvas.width, scanCanvas.height);
+          if(code && code.data){ playScanBeep(); stopCameraScanner(); onQrDetected(String(code.data).trim()); return; }
         }
         scanRafId = requestAnimationFrame(loop);
       };
       scanRafId = requestAnimationFrame(loop);
-    }catch(e){
-      setScanBanner('err','कॅमेरा सुरू होऊ शकला नाही: '+e.message);
-    }
+    }catch(e){ setScanBanner('err','कॅमेरा सुरू होऊ शकला नाही: '+e.message); }
   }
 
-  function stopCameraScanner(){
-    scanActive = false;
-    if(scanRafId){ cancelAnimationFrame(scanRafId); scanRafId=null; }
-    if(scanStream){ scanStream.getTracks().forEach(t=>t.stop()); scanStream=null; }
-  }
+  function stopCameraScanner(){ scanActive=false; if(scanRafId){cancelAnimationFrame(scanRafId);scanRafId=null;} if(scanStream){scanStream.getTracks().forEach(t=>t.stop());scanStream=null;} }
 
   function onQrDetected(val){
-    if(scanMode === 'volunteer'){
-      document.getElementById('volManualId').value = val;
-      setScanBanner('ok','✅ QR स्कॅन झाला! ('+val+') — तपशील तपासत आहे...');
-      lookupVolunteerPass();
-    } else {
-      selfQrVerified = val.toUpperCase().indexOf('WSMAGRI-2026') !== -1 || val.toUpperCase().indexOf('CHECKIN') !== -1;
-      setScanBanner('ok','✅ इव्हेंट QR स्कॅन झाला! आता खाली तुमचे नाव / मोबाईल / ID टाकून उपस्थिती नोंदवा.');
-    }
+    if(scanMode === 'volunteer'){ document.getElementById('volManualId').value = val; setScanBanner('ok','✅ QR स्कॅन झाला! ('+val+')'); lookupVolunteerPass(); }
+    else { selfQrVerified = val.toUpperCase().indexOf('WSMAGRI-2026') !== -1 || val.toUpperCase().indexOf('CHECKIN') !== -1; setScanBanner('ok','✅ इव्हेंट QR स्कॅन झाला! आता नाव / मोबाईल / ID टाकून उपस्थिती नोंदवा.'); }
   }
 
   async function lookupVolunteerPass(){
-    const id = document.getElementById('volManualId').value.trim();
-    const pin = document.getElementById('volPinInput').value.trim();
-    if(!id){ setScanBanner('err','पास ID टाका किंवा स्कॅन करा.'); return; }
+    const id = document.getElementById('volManualId').value.trim(), pin = document.getElementById('volPinInput').value.trim();
+    if(!id){ setScanBanner('err','पास ID टाका.'); return; }
     try{
       const r = await postApi({ action:'lookupPass', pin:pin, regId:id }, 20000);
-      if(r.status==='success'){
-        pendingVolRegId = r.regId;
-        document.getElementById('volMemberCard').classList.remove('hidden');
-        document.getElementById('volMemName').textContent = r.fullName + ' ('+r.regId+')';
-        document.getElementById('volMemMeta').textContent = (r.occupationType||'') + ' • ता. '+(r.taluka||'') + ' • स्थिती: '+(r.attendanceStatus||'Registered');
-        setScanBanner('ok','✅ पास सापडला — "उपस्थिती नोंदवा" बटन दाबा.');
-      } else {
-        document.getElementById('volMemberCard').classList.add('hidden');
-        setScanBanner('err','❌ '+(r.message||'नोंद सापडली नाही.'));
-      }
+      if(r.status==='success'){ pendingVolRegId=r.regId; document.getElementById('volMemberCard').classList.remove('hidden'); document.getElementById('volMemName').textContent=r.fullName+' ('+r.regId+')'; document.getElementById('volMemMeta').textContent=(r.occupationType||'')+' • ता. '+(r.taluka||'')+' • '+(r.attendanceStatus||'Registered'); setScanBanner('ok','✅ पास सापडला.'); }
+      else { document.getElementById('volMemberCard').classList.add('hidden'); setScanBanner('err','❌ '+(r.message||'नोंद नाही.')); }
     }catch(e){ setScanBanner('err','⚠️ त्रुटी: '+e.message); }
   }
 
   async function confirmVolunteerCheckin(){
-    const pin = document.getElementById('volPinInput').value.trim();
-    const id = pendingVolRegId || document.getElementById('volManualId').value.trim();
-    const btn = document.getElementById('btnConfirmVolCheckin');
-    btn.disabled = true;
+    const pin=document.getElementById('volPinInput').value.trim(), id=pendingVolRegId||document.getElementById('volManualId').value.trim(), btn=document.getElementById('btnConfirmVolCheckin');
+    btn.disabled=true;
     try{
-      const r = await postApi({ action:'checkin', pin:pin, regId:id }, 20000);
-      if(r.status==='success'){ setScanBanner('ok','🎉 '+r.fullName+' यांची उपस्थिती नोंदवली!'); loadPublicStats(1); }
-      else if(r.status==='duplicate'){ setScanBanner('warn','⚠️ '+r.message); }
+      const r=await postApi({action:'checkin',pin:pin,regId:id},20000);
+      if(r.status==='success'){setScanBanner('ok','🎉 '+r.fullName+' यांची उपस्थिती नोंदवली!');loadPublicStats(1);}
+      else if(r.status==='duplicate'){setScanBanner('warn','⚠️ '+r.message);}
       else setScanBanner('err','❌ '+(r.message||'त्रुटी'));
-    }finally{ btn.disabled = false; }
+    }finally{ btn.disabled=false; }
   }
 
   async function submitSelfCheckin(){
-    const query = document.getElementById('selfQueryInput').value.trim();
-    if(!query){ setScanBanner('err','कृपया तुमचे नाव, मोबाईल किंवा रजिस्ट्रेशन नंबर टाका.'); return; }
-    const btn = document.getElementById('btnSelfCheckin');
-    btn.disabled = true; btn.textContent = 'नोंदवत आहे... ⏳';
+    const query=document.getElementById('selfQueryInput').value.trim();
+    if(!query){setScanBanner('err','नाव, मोबाईल किंवा रजिस्ट्रेशन नंबर टाका.');return;}
+    const btn=document.getElementById('btnSelfCheckin'); btn.disabled=true; btn.textContent='नोंदवत आहे... ⏳';
     try{
-      const r = await postApi({ action:'selfCheckin', qrCode: selfQrVerified ? EVENT_QR_PAYLOAD : EVENT_QR_PAYLOAD, query:query }, 20000);
-      if(r.status==='success'){
-        setScanBanner('ok','🎉 '+r.fullName+' ('+r.regId+') — तुमची उपस्थिती नोंदवली गेली!');
-        document.getElementById('selfQueryInput').value='';
-        loadPublicStats(1);
-      } else if(r.status==='duplicate'){
-        setScanBanner('warn','⚠️ '+r.message);
-      } else {
-        setScanBanner('err','❌ '+(r.message||'नोंदणी आढळली नाही.'));
-      }
-    }catch(e){ setScanBanner('err','⚠️ नेटवर्क त्रुटी: '+e.message); }
-    finally{ btn.disabled = false; btn.textContent = '✅ माझी उपस्थिती नोंदवा'; }
+      const r=await postApi({action:'selfCheckin',qrCode:EVENT_QR_PAYLOAD,query:query},20000);
+      if(r.status==='success'){setScanBanner('ok','🎉 '+r.fullName+' ('+r.regId+') — उपस्थिती नोंदवली!');document.getElementById('selfQueryInput').value='';loadPublicStats(1);}
+      else if(r.status==='duplicate'){setScanBanner('warn','⚠️ '+r.message);}
+      else setScanBanner('err','❌ '+(r.message||'नोंदणी आढळली नाही.'));
+    }catch(e){setScanBanner('err','⚠️ त्रुटी: '+e.message);}
+    finally{btn.disabled=false;btn.textContent='✅ माझी उपस्थिती नोंदवा';}
   }
 
   async function postApi(payload, timeoutMs=25000){
-    const ctrl = new AbortController();
-    const t = setTimeout(()=>ctrl.abort(), timeoutMs);
+    const ctrl=new AbortController(), t=setTimeout(()=>ctrl.abort(),timeoutMs);
     try{
-      const res = await fetch(SCRIPT_URL,{method:'POST',redirect:'follow',cache:'no-store',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload),signal:ctrl.signal});
+      const res=await fetch(SCRIPT_URL,{method:'POST',redirect:'follow',cache:'no-store',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload),signal:ctrl.signal});
       if(!res.ok) throw new Error('HTTP '+res.status);
       return JSON.parse(await res.text());
     } finally { clearTimeout(t); }
@@ -726,160 +639,154 @@
 
   async function loadPublicStats(attempt=1){
     try{
-      const d = await postApi({action:'publicStats'},20000);
+      const d=await postApi({action:'publicStats'},20000);
       if(d.status==='success'){
-        document.getElementById('statTotal').textContent=d.total;
-        document.getElementById('statAttending').textContent=d.attendingCount;
-        document.getElementById('statPresent').textContent=d.presentCount;
-        document.getElementById('teaserCount').textContent=d.total+'+';
-        document.getElementById('stageTotalCount').textContent=d.total;
-        document.getElementById('stagePresentCount').textContent=d.presentCount;
-        directoryLaunched=Boolean(d.directoryLaunched);
-        syncDirectoryLockUI();
+        document.getElementById('statTotal').textContent=d.total; document.getElementById('statAttending').textContent=d.attendingCount; document.getElementById('statPresent').textContent=d.presentCount;
+        document.getElementById('teaserCount').textContent=d.total+'+'; document.getElementById('stageTotalCount').textContent=d.total; document.getElementById('stagePresentCount').textContent=d.presentCount;
+        directoryLaunched=Boolean(d.directoryLaunched); syncDirectoryLockUI();
         if(activeTabName==='directory' && directoryLaunched && !directoryLoaded) loadDirectory(false);
       }
-    }catch(e){
-      if(attempt<2){ setTimeout(()=>loadPublicStats(attempt+1),2000); return; }
-      ['statTotal','statAttending','statPresent'].forEach(id=>{ const el=document.getElementById(id); if(el&&el.textContent==='...')el.textContent='—'; });
-    }
+    }catch(e){ if(attempt<2){setTimeout(()=>loadPublicStats(attempt+1),2000);return;} ['statTotal','statAttending','statPresent'].forEach(id=>{const el=document.getElementById(id);if(el&&el.textContent==='...')el.textContent='—';}); }
   }
 
   function startTeaserCountdown(){
     const el=document.getElementById('teaserTimerBox'); if(!el) return;
     const target=new Date(2026,11,27,10,30,0).getTime();
-    const tick=()=>{ const diff=target-Date.now(); if(diff<=0){ el.innerHTML='🎉 आजच लोकार्पण होत आहे! Refresh दाबा.'; return; }
-      const p=n=>String(n).padStart(2,'0');
-      el.innerHTML='⏳ उर्वरित वेळ: '+p(Math.floor(diff/3600000))+' : '+p(Math.floor(diff%3600000/60000))+' : '+p(Math.floor(diff%60000/1000)); };
+    const tick=()=>{ const diff=target-Date.now(); if(diff<=0){el.innerHTML='🎉 आजच लोकार्पण होत आहे! Refresh दाबा.';return;} const p=n=>String(n).padStart(2,'0'); el.innerHTML='⏳ उर्वरित वेळ: '+p(Math.floor(diff/3600000))+' : '+p(Math.floor(diff%3600000/60000))+' : '+p(Math.floor(diff%60000/1000)); };
     tick(); clearInterval(teaserTimerInterval); teaserTimerInterval=setInterval(tick,1000);
   }
 
   async function checkLaunchAndOpen(btn){
-    const msg=document.getElementById('teaserStatusMsg');
-    if(btn){btn.disabled=true;btn.textContent='तपासत आहे... ⏳';}
-    try{
-      const d=await postApi({action:'launchStatus'},15000);
-      if(d.status==='success'&&d.directoryLaunched){ directoryLaunched=true; syncDirectoryLockUI(); launchConfettiShower(8500); loadDirectory(true); }
-      else if(msg) msg.textContent='🔒 अद्याप लोकार्पण व्हायचे आहे.';
-    }catch(e){ if(msg) msg.textContent='⚠️ नेटवर्क त्रुटी.'; }
-    finally{ if(btn){btn.disabled=false;btn.textContent='🔄 लोकार्पण झाले का तपासा';} }
+    const msg=document.getElementById('teaserStatusMsg'); if(btn){btn.disabled=true;btn.textContent='तपासत आहे... ⏳';}
+    try{ const d=await postApi({action:'launchStatus'},15000); if(d.status==='success'&&d.directoryLaunched){directoryLaunched=true;syncDirectoryLockUI();launchConfettiShower(8500);loadDirectory(true);} else if(msg) msg.textContent='🔒 अद्याप लोकार्पण व्हायचे आहे.'; }
+    catch(e){if(msg)msg.textContent='⚠️ नेटवर्क त्रुटी.';} finally{if(btn){btn.disabled=false;btn.textContent='🔄 लोकार्पण झाले का तपासा';}}
   }
 
   async function loadDirectory(force=false){
     if(directoryLoaded&&!force){renderDirectory();return;}
-    const box=document.getElementById('directoryContainer');
-    box.innerHTML='<div class="dir-status-box">⏳ डिरेक्टरी लोड होत आहे...</div>';
-    try{
-      const d=await postApi({action:'getDirectory'},25000);
-      if(d.status==='locked'){directoryLaunched=false;syncDirectoryLockUI();return;}
-      if(d.status==='success'){directoryLaunched=true;syncDirectoryLockUI();directoryMembers=d.members||[];directoryLoaded=true;buildSectorPills();renderDirectory();}
-    }catch(e){ box.innerHTML='<div class="dir-status-box">⚠️ लोड होऊ शकले नाही.</div>'; }
+    const box=document.getElementById('directoryContainer'); box.innerHTML='<div class="dir-status-box">⏳ डिरेक्टरी लोड होत आहे...</div>';
+    try{ const d=await postApi({action:'getDirectory'},25000); if(d.status==='locked'){directoryLaunched=false;syncDirectoryLockUI();return;} if(d.status==='success'){directoryLaunched=true;syncDirectoryLockUI();directoryMembers=d.members||[];directoryLoaded=true;buildSectorPills();renderDirectory();} }
+    catch(e){box.innerHTML='<div class="dir-status-box">⚠️ लोड होऊ शकले नाही.</div>';}
   }
 
   function getOrderedSectors(list){ const f=new Set(list.map(m=>m.occupationType||'इतर')); const o=[]; SECTOR_ORDER.forEach(s=>{if(f.has(s))o.push(s);}); f.forEach(s=>{if(!o.includes(s))o.push(s);}); return o; }
   function buildSectorPills(){
-    const el=document.getElementById('sectorPills'), c={};
-    directoryMembers.forEach(m=>{const s=m.occupationType||'इतर';c[s]=(c[s]||0)+1;});
+    const el=document.getElementById('sectorPills'), c={}; directoryMembers.forEach(m=>{const s=m.occupationType||'इतर';c[s]=(c[s]||0)+1;});
     let h='<button type="button" class="sector-pill '+(selectedSector==='ALL'?'active':'')+'" data-sector="ALL" onclick="selectSector(this.dataset.sector)">🌾 सर्व ('+directoryMembers.length+')</button>';
-    getOrderedSectors(directoryMembers).forEach(s=>{ h+='<button type="button" class="sector-pill '+(selectedSector===s?'active':'')+'" data-sector="'+escapeHtml(s)+'" onclick="selectSector(this.dataset.sector)">'+(SECTOR_ICONS[s]||'📌')+' '+escapeHtml(s)+' ('+c[s]+')</button>'; });
+    getOrderedSectors(directoryMembers).forEach(s=>{h+='<button type="button" class="sector-pill '+(selectedSector===s?'active':'')+'" data-sector="'+escapeHtml(s)+'" onclick="selectSector(this.dataset.sector)">'+(SECTOR_ICONS[s]||'📌')+' '+escapeHtml(s)+' ('+c[s]+')</button>';});
     el.innerHTML=h;
   }
   function selectSector(s){selectedSector=s;buildSectorPills();renderDirectory();}
 
   function renderDirectory(){
-    const container=document.getElementById('directoryContainer');
-    const q=(document.getElementById('dirSearchInput').value||'').trim().toLowerCase();
-    const filtered=directoryMembers.map((m,i)=>Object.assign({},m,{_idx:i})).filter(m=>{
-      if(selectedSector!=='ALL'&&(m.occupationType||'इतर')!==selectedSector)return false;
-      if(!q)return true;
-      return [m.fullName,m.regId,m.college,m.admissionYear,m.occupationType,m.occupationDetail1,m.occupationDetail2,m.taluka,m.village,m.expertise,m.achievements,m.privacyHide?'':m.mobile].join(' ').toLowerCase().includes(q);
-    }).sort(sortBySeniorityAndName);
+    const container=document.getElementById('directoryContainer'), q=(document.getElementById('dirSearchInput').value||'').trim().toLowerCase();
+    const filtered=directoryMembers.map((m,i)=>Object.assign({},m,{_idx:i})).filter(m=>{ if(selectedSector!=='ALL'&&(m.occupationType||'इतर')!==selectedSector)return false; if(!q)return true; return [m.fullName,m.regId,m.college,m.admissionYear,m.occupationType,m.occupationDetail1,m.occupationDetail2,m.taluka,m.village,m.expertise,m.achievements,m.privacyHide?'':m.mobile].join(' ').toLowerCase().includes(q); }).sort(sortBySeniorityAndName);
     if(!filtered.length){container.innerHTML='<div class="dir-status-box">🔍 सदस्य आढळले नाहीत.</div>';return;}
     const title=selectedSector==='ALL'?'🌾 सर्व सदस्य — सिनियर ते ज्युनियर':((SECTOR_ICONS[selectedSector]||'📌')+' '+escapeHtml(selectedSector));
     let html='<div class="sector-header"><h3>'+title+'</h3><span class="sector-count">'+filtered.length+' सदस्य</span></div><div class="members-grid">';
     filtered.forEach((m,pos)=>{
-      const alt=pos%2===0?'card-alt-green':'card-alt-gold';
-      const mob=cleanMobileNumber(m.mobile), wa=cleanMobileNumber(m.whatsapp||m.mobile)||mob;
+      const alt=pos%2===0?'card-alt-green':'card-alt-gold', mob=cleanMobileNumber(m.mobile), wa=cleanMobileNumber(m.whatsapp||m.mobile)||mob;
       const contact=m.privacyHide?'<div class="mc-contact-box"><div class="mc-phone-line"><span class="mc-phone-hidden">📞 XXXXXXXXXX</span><span class="mc-hide-badge">🔒 Hide</span></div></div>':(mob.length===10?'<div class="mc-contact-box"><div class="mc-phone-line"><span>📞 '+escapeHtml(mob)+'</span></div><div class="mc-contact-actions"><a class="mc-act-btn call" href="tel:+91'+mob+'">📞 कॉल</a><a class="mc-act-btn sms" href="sms:+91'+mob+'">💬 SMS</a><a class="mc-act-btn wa" href="https://wa.me/91'+wa+'" target="_blank" rel="noopener noreferrer">📲 WA</a></div></div>':'');
       html+='<article class="member-card '+alt+'"><div><div class="mc-top"><img class="mc-photo" src="'+(m.photoUrl?escapeHtml(m.photoUrl):DEFAULT_AVATAR)+'" loading="lazy" onerror="this.onerror=null;this.src=DEFAULT_AVATAR;"><div><h4 class="mc-name">'+escapeHtml(m.fullName)+'</h4><div class="mc-badges"><span class="mc-badge-id">🆔 '+escapeHtml(m.regId)+'</span>'+(m.admissionYear?'<span class="mc-badge-year">📅 '+escapeHtml(m.admissionYear)+'</span>':'')+'</div></div></div><div class="mc-details">'+(m.college?'<div class="mc-detail-row">🎓 <span>'+escapeHtml(m.college)+'</span></div>':'')+'<div class="mc-detail-row">💼 <span><b>'+escapeHtml(m.occupationType)+'</b>'+([m.occupationDetail1,m.occupationDetail2].filter(Boolean).length?' — '+escapeHtml([m.occupationDetail1,m.occupationDetail2].filter(Boolean).join(' • ')):'')+'</span></div>'+(m.taluka?'<div class="mc-detail-row">📍 <span>ता. '+escapeHtml(m.taluka)+'</span></div>':'')+'</div>'+contact+'</div><div class="mc-tabs"><button type="button" class="mc-tab-btn skill-btn '+((m.expertise||'').trim()?'':'is-empty')+'" onclick="openMemberDetail('+m._idx+',\'skills\')">💡 कौशल्य</button><button type="button" class="mc-tab-btn ach-btn '+((m.achievements||'').trim()?'':'is-empty')+'" onclick="openMemberDetail('+m._idx+',\'achievements\')">🏆 उल्लेखनीय कार्य</button></div></article>';
     });
     container.innerHTML=html+'</div>';
   }
 
-  function openMemberDetail(idx,tab){ const m=directoryMembers[idx]; if(!m)return; activeDetailMemberIdx=idx; const p=document.getElementById('dmPhoto'); p.onerror=function(){this.onerror=null;this.src=DEFAULT_AVATAR;}; p.src=m.photoUrl||DEFAULT_AVATAR; document.getElementById('dmName').textContent=m.fullName; document.getElementById('dmSub').textContent=m.regId+' • '+m.occupationType; switchMemberDetailTab(tab); document.getElementById('memberDetailModal').classList.remove('hidden'); }
-  function switchMemberDetailTab(tab){ const m=directoryMembers[activeDetailMemberIdx]; if(!m)return; document.getElementById('dmBtnSkills').classList.toggle('active',tab==='skills'); const ba=document.getElementById('dmBtnAch'); ba.classList.toggle('active',tab==='achievements'); ba.classList.toggle('ach',tab==='achievements'); const body=document.getElementById('dmBody'); if(tab==='skills'){ const sk=String(m.expertise||'').split(',').map(s=>s.trim()).filter(Boolean); body.innerHTML=sk.length?'<div class="dm-skill-chips">'+sk.map(s=>'<span class="dm-skill-chip">✓ '+escapeHtml(s)+'</span>').join('')+'</div>':'माहिती नाही.'; } else { const a=String(m.achievements||'').trim(); body.innerHTML=a?'<div class="dm-ach-text">'+escapeHtml(a)+'</div>':'माहिती नाही.'; } }
-  function closeMemberDetail(){ document.getElementById('memberDetailModal').classList.add('hidden'); activeDetailMemberIdx=-1; }
+  function openMemberDetail(idx,tab){ const m=directoryMembers[idx];if(!m)return;activeDetailMemberIdx=idx;const p=document.getElementById('dmPhoto');p.onerror=function(){this.onerror=null;this.src=DEFAULT_AVATAR;};p.src=m.photoUrl||DEFAULT_AVATAR;document.getElementById('dmName').textContent=m.fullName;document.getElementById('dmSub').textContent=m.regId+' • '+m.occupationType;switchMemberDetailTab(tab);document.getElementById('memberDetailModal').classList.remove('hidden'); }
+  function switchMemberDetailTab(tab){ const m=directoryMembers[activeDetailMemberIdx];if(!m)return;document.getElementById('dmBtnSkills').classList.toggle('active',tab==='skills');const ba=document.getElementById('dmBtnAch');ba.classList.toggle('active',tab==='achievements');ba.classList.toggle('ach',tab==='achievements');const body=document.getElementById('dmBody');if(tab==='skills'){const sk=String(m.expertise||'').split(',').map(s=>s.trim()).filter(Boolean);body.innerHTML=sk.length?'<div class="dm-skill-chips">'+sk.map(s=>'<span class="dm-skill-chip">✓ '+escapeHtml(s)+'</span>').join('')+'</div>':'माहिती नाही.';}else{const a=String(m.achievements||'').trim();body.innerHTML=a?'<div class="dm-ach-text">'+escapeHtml(a)+'</div>':'माहिती नाही.';} }
+  function closeMemberDetail(){ document.getElementById('memberDetailModal').classList.add('hidden');activeDetailMemberIdx=-1; }
   function closeModal(){ document.getElementById('welcomeModal').classList.add('hidden'); }
 
-  function syncWhatsApp(){ const c=document.getElementById('sameAsMobile').checked, w=document.getElementById('whatsapp'); if(c){w.value=document.getElementById('mobile').value;w.readOnly=true;}else w.readOnly=false; }
-  function toggleOtherTaluka(){ const o=document.getElementById('taluka').value==='इतर'; document.getElementById('otherTalukaGroup').classList.toggle('hidden',!o); document.getElementById('otherTalukaName').required=o; if(!o)document.getElementById('otherTalukaName').value=''; }
-  function toggleOtherUni(){ const o=document.getElementById('university').value==='इतर'; document.getElementById('otherUniGroup').classList.toggle('hidden',!o); document.getElementById('otherUniversityName').required=o; }
-  function toggleUniReg(){ const n=document.getElementById('noUniReg').checked, i=document.getElementById('uniRegNo'); i.disabled=n; i.required=!n; if(n)i.value=''; document.getElementById('uniReqStar').classList.toggle('hidden',n); document.getElementById('autoIdNote').classList.toggle('hidden',!n); }
-  function renderOccupationFields(){ const t=document.getElementById('occupationType').value, b=document.getElementById('dynamicOccFields'); b.innerHTML=''; if(t==='शेती') b.innerHTML='<div class="form-group"><label>शेती तपशील</label><input type="text" id="occ1"></div>'; else if(t==='शासकीय नोकरी'||t==='खाजगी नोकरी') b.innerHTML='<div class="row"><div class="form-group"><label>पदनाम *</label><input type="text" id="occ1" required></div><div class="form-group"><label>विभाग/कंपनी *</label><input type="text" id="occ2" required></div></div>'; else if(t) b.innerHTML='<div class="form-group"><label>तपशील *</label><input type="text" id="occ1" required></div>'; }
-  function toggleOtherSkills(){ const s=document.getElementById('otherSkillChk').checked; document.getElementById('otherSkillsBox').classList.toggle('hidden',!s); if(!s){customSkills=[];renderCustomSkillTags();} }
-  function addCustomSkill(){ const i=document.getElementById('customSkillInput'), v=i.value.trim(); if(v&&!customSkills.includes(v)){customSkills.push(v);renderCustomSkillTags();} i.value=''; }
-  function removeCustomSkill(i){ customSkills.splice(i,1); renderCustomSkillTags(); }
-  function renderCustomSkillTags(){ const c=document.getElementById('customSkillTags'); c.innerHTML=''; customSkills.forEach((s,i)=>{ const sp=document.createElement('span'); sp.className='tag-chip'; sp.textContent=s+' '; const b=document.createElement('button'); b.type='button'; b.textContent='×'; b.onclick=()=>removeCustomSkill(i); sp.appendChild(b); c.appendChild(sp); }); }
-  function handlePhotoFile(e){ const f=e.target.files[0]; if(!f||!f.type.startsWith('image/'))return; const r=new FileReader(); r.onload=ev=>{ const img=new Image(); img.onload=()=>{ const cv=document.createElement('canvas'); cv.width=cv.height=400; const ctx=cv.getContext('2d'), m=Math.min(img.width,img.height); ctx.drawImage(img,(img.width-m)/2,img.height>img.width?(img.height-m)*0.2:0,m,m,0,0,400,400); compressedPhotoBase64=cv.toDataURL('image/jpeg',0.75); document.getElementById('photoPreview').src=compressedPhotoBase64; e.target.value=''; }; img.src=ev.target.result; }; r.readAsDataURL(f); }
+  function syncWhatsApp(){ const c=document.getElementById('sameAsMobile').checked,w=document.getElementById('whatsapp');if(c){w.value=document.getElementById('mobile').value;w.readOnly=true;}else w.readOnly=false; }
+  function toggleOtherTaluka(){ const o=document.getElementById('taluka').value==='इतर';document.getElementById('otherTalukaGroup').classList.toggle('hidden',!o);document.getElementById('otherTalukaName').required=o;if(!o)document.getElementById('otherTalukaName').value=''; }
+  function toggleOtherUni(){ const o=document.getElementById('university').value==='इतर';document.getElementById('otherUniGroup').classList.toggle('hidden',!o);document.getElementById('otherUniversityName').required=o; }
+  function toggleUniReg(){ const n=document.getElementById('noUniReg').checked,i=document.getElementById('uniRegNo');i.disabled=n;i.required=!n;if(n)i.value='';document.getElementById('uniReqStar').classList.toggle('hidden',n);document.getElementById('autoIdNote').classList.toggle('hidden',!n); }
+  function renderOccupationFields(){ const t=document.getElementById('occupationType').value,b=document.getElementById('dynamicOccFields');b.innerHTML='';if(t==='शेती')b.innerHTML='<div class="form-group"><label>शेती तपशील</label><input type="text" id="occ1"></div>';else if(t==='शासकीय नोकरी'||t==='खाजगी नोकरी')b.innerHTML='<div class="row"><div class="form-group"><label>पदनाम *</label><input type="text" id="occ1" required></div><div class="form-group"><label>विभाग/कंपनी *</label><input type="text" id="occ2" required></div></div>';else if(t)b.innerHTML='<div class="form-group"><label>तपशील *</label><input type="text" id="occ1" required></div>'; }
+  function toggleOtherSkills(){ const s=document.getElementById('otherSkillChk').checked;document.getElementById('otherSkillsBox').classList.toggle('hidden',!s);if(!s){customSkills=[];renderCustomSkillTags();} }
+  function addCustomSkill(){ const i=document.getElementById('customSkillInput'),v=i.value.trim();if(v&&!customSkills.includes(v)){customSkills.push(v);renderCustomSkillTags();}i.value=''; }
+  function removeCustomSkill(i){ customSkills.splice(i,1);renderCustomSkillTags(); }
+  function renderCustomSkillTags(){ const c=document.getElementById('customSkillTags');c.innerHTML='';customSkills.forEach((s,i)=>{const sp=document.createElement('span');sp.className='tag-chip';sp.textContent=s+' ';const b=document.createElement('button');b.type='button';b.textContent='×';b.onclick=()=>removeCustomSkill(i);sp.appendChild(b);c.appendChild(sp);}); }
+  function handlePhotoFile(e){ const f=e.target.files[0];if(!f||!f.type.startsWith('image/'))return;const r=new FileReader();r.onload=ev=>{const img=new Image();img.onload=()=>{const cv=document.createElement('canvas');cv.width=cv.height=400;const ctx=cv.getContext('2d'),m=Math.min(img.width,img.height);ctx.drawImage(img,(img.width-m)/2,img.height>img.width?(img.height-m)*0.2:0,m,m,0,0,400,400);compressedPhotoBase64=cv.toDataURL('image/jpeg',0.75);document.getElementById('photoPreview').src=compressedPhotoBase64;e.target.value='';};img.src=ev.target.result;};r.readAsDataURL(f); }
 
   async function handleFormSubmit(e){
-    e.preventDefault();
-    if(!compressedPhotoBase64){alert('कृपया फोटो निवडा.');return;}
-    const sal=document.getElementById('salutation').value.trim(); if(!sal){alert('संबोधन निवडा.');return;}
+    e.preventDefault(); if(!compressedPhotoBase64){alert('कृपया फोटो निवडा.');return;}
+    const sal=document.getElementById('salutation').value.trim();if(!sal){alert('संबोधन निवडा.');return;}
     let raw=document.getElementById('fullName').value.trim().replace(/^(श्रीमती|सौ|कु|श्री|mrs|ms|miss|mr|smt|shri|ku)(\.\s*|\s+)/i,'').trim();
-    if(sal.includes('डॉ.')) raw=raw.replace(/^(डॉ|dr)(\.\s*|\s+)/i,'').trim();
-    const talSel=document.getElementById('taluka').value, finalTaluka=talSel==='इतर'?document.getElementById('otherTalukaName').value.trim():talSel;
+    if(sal.includes('डॉ.'))raw=raw.replace(/^(डॉ|dr)(\.\s*|\s+)/i,'').trim();
+    const talSel=document.getElementById('taluka').value,finalTaluka=talSel==='इतर'?document.getElementById('otherTalukaName').value.trim():talSel;
     if(!finalTaluka){alert('तालुका टाका.');return;}
-    const mobile=cleanMobileNumber(document.getElementById('mobile').value), wa=cleanMobileNumber(document.getElementById('whatsapp').value);
-    const att=document.querySelector('input[name="attending27Dec"]:checked'); if(!att){alert('उपस्थिती निवडा.');return;}
-    const uniSel=document.getElementById('university').value, finalUni=uniSel==='इतर'?document.getElementById('otherUniversityName').value.trim():uniSel;
-    const btn=document.getElementById('submitBtn'); btn.disabled=true;
+    const mobile=cleanMobileNumber(document.getElementById('mobile').value),wa=cleanMobileNumber(document.getElementById('whatsapp').value);
+    const att=document.querySelector('input[name="attending27Dec"]:checked');if(!att){alert('उपस्थिती निवडा.');return;}
+    const uniSel=document.getElementById('university').value,finalUni=uniSel==='इतर'?document.getElementById('otherUniversityName').value.trim():uniSel;
+    const btn=document.getElementById('submitBtn');btn.disabled=true;
     const skills=Array.from(document.querySelectorAll('input[name="skills"]:checked')).map(c=>c.value).concat(customSkills).join(', ');
     const photoSave=compressedPhotoBase64;
     try{
       const res=await postApi({action:'register',photoBase64:photoSave,fullName:sal+' '+raw,mobile:mobile,whatsapp:wa,email:document.getElementById('email').value.trim(),privacyConsent:document.querySelector('input[name="privacyConsent"]:checked').value,bloodGroup:document.getElementById('bloodGroup').value,village:document.getElementById('village').value.trim(),taluka:finalTaluka,district:document.getElementById('district').value.trim(),education:document.getElementById('education').value,branch:document.getElementById('branch').value,college:document.getElementById('college').value.trim(),admissionYear:document.getElementById('admissionYear').value,university:finalUni,noUniReg:document.getElementById('noUniReg').checked,uniRegNo:document.getElementById('uniRegNo').value.trim(),occupationType:document.getElementById('occupationType').value,occupationDetail1:document.getElementById('occ1')?document.getElementById('occ1').value.trim():'',occupationDetail2:document.getElementById('occ2')?document.getElementById('occ2').value.trim():'',expertise:skills,achievements:document.getElementById('achievements').value.trim(),attending27Dec:att.value},35000);
-      if(res.status==='success'){ document.getElementById('regForm').reset(); document.getElementById('district').value='वाशिम'; document.getElementById('photoPreview').src=DEFAULT_PREVIEW; compressedPhotoBase64=''; customSkills=[]; renderCustomSkillTags(); directoryLoaded=false; loadPublicStats(1); showPassAndPoster({regId:res.regId,fullName:res.fullName,taluka:res.taluka,occupationType:res.occupationType,whatsapp:wa,photoBase64:photoSave},true); }
+      if(res.status==='success'){document.getElementById('regForm').reset();document.getElementById('district').value='वाशिम';document.getElementById('photoPreview').src=DEFAULT_PREVIEW;compressedPhotoBase64='';customSkills=[];renderCustomSkillTags();directoryLoaded=false;loadPublicStats(1);showPassAndPoster({regId:res.regId,fullName:res.fullName,taluka:res.taluka,occupationType:res.occupationType,whatsapp:wa,photoBase64:photoSave},true);}
       else alert(res.message||'त्रुटी आली.');
-    }catch(err){ alert('त्रुटी: '+err.message); } finally{ btn.disabled=false; }
+    }catch(err){alert('त्रुटी: '+err.message);}finally{btn.disabled=false;}
   }
 
-  function renderPassQR(text){ const b=document.getElementById('qrcode'); b.innerHTML=''; if(!text||typeof QRCode==='undefined')return; new QRCode(b,{text:String(text),width:130,height:130,colorDark:'#064e3b',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.H}); }
-  async function findMyPass(){ const q=document.getElementById('searchQuery').value.trim(); if(!q)return; const r=await postApi({action:'findPass',query:q},25000); if(r.status==='success')showPassAndPoster(r.record,false); else alert(r.message||'नोंद नाही.'); }
-  function showPassAndPoster(info,auto){ currentRegId=info.regId||''; currentMember=info; const ph=info.photoBase64||DEFAULT_AVATAR; document.getElementById('passPhoto').src=ph; document.getElementById('passName').textContent=info.fullName; document.getElementById('passMeta').textContent=info.occupationType+' • ता. '+info.taluka; document.getElementById('passIdBadge').textContent='ID: '+currentRegId; renderPassQR(currentRegId); switchTab('directory',true); document.getElementById('resultSection').classList.remove('hidden'); if(auto)document.getElementById('welcomeModal').classList.remove('hidden'); }
-  function saveMagicLinkToWhatsApp(){ const link=window.location.origin+window.location.pathname+'?id='+encodeURIComponent(currentRegId); const wa=cleanMobileNumber(currentMember.whatsapp); window.open((wa.length===10?'https://wa.me/91'+wa:'https://wa.me/')+'?text='+encodeURIComponent('🌾 '+currentRegId+' '+link),'_blank','noopener,noreferrer'); }
-  async function downloadImage(id,fn){ if(typeof html2canvas==='undefined')return; const cv=await html2canvas(document.getElementById(id),{scale:2,useCORS:true}); const a=document.createElement('a'); a.download=fn; a.href=cv.toDataURL('image/png'); document.body.appendChild(a); a.click(); document.body.removeChild(a); }
-  async function buildPdfPassDoc(){ const cv=await html2canvas(document.getElementById('entryPassCard'),{scale:2,useCORS:true}); const {jsPDF}=window.jspdf; const w=105,h=cv.height*w/cv.width; const doc=new jsPDF({orientation:'portrait',unit:'mm',format:[w,h]}); doc.addImage(cv.toDataURL('image/png'),'PNG',0,0,w,h); return doc; }
-  async function downloadPdfPass(id){ const doc=await buildPdfPassDoc(); doc.save('Agricos_Pass_'+safeFileId(id)+'.pdf'); }
-  async function sharePdfPass(){ try{const doc=await buildPdfPassDoc(); const file=new File([doc.output('blob')],'Agricos_Pass.pdf',{type:'application/pdf'}); if(navigator.canShare&&navigator.canShare({files:[file]}))await navigator.share({files:[file]}); else doc.save('Agricos_Pass.pdf');}catch(e){} }
-  async function shareStatusPoster(){ try{const cv=await html2canvas(document.getElementById('statusPosterCard'),{scale:2,useCORS:true}); const blob=await new Promise(r=>cv.toBlob(r,'image/png')); const file=new File([blob],'Agricos_Status.png',{type:'image/png'}); if(navigator.canShare&&navigator.canShare({files:[file]}))await navigator.share({files:[file]}); else downloadImage('statusPosterCard','Agricos_Status.png');}catch(e){} }
+  function renderPassQR(text){ const b=document.getElementById('qrcode');b.innerHTML='';if(!text||typeof QRCode==='undefined')return;new QRCode(b,{text:String(text),width:130,height:130,colorDark:'#064e3b',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.H}); }
 
-  function getAudioContext(){ if(!audioCtx){const AC=window.AudioContext||window.webkitAudioContext;if(AC)audioCtx=new AC();} if(audioCtx&&audioCtx.state==='suspended')audioCtx.resume().catch(()=>{}); return audioCtx; }
-  function playTone(f,o,d,t='triangle',p=0.22){ const c=getAudioContext();if(!c)return; const n=c.currentTime+o,o1=c.createOscillator(),g=c.createGain(); o1.type=t;o1.frequency.setValueAtTime(f,n); g.gain.setValueAtTime(0.0001,n);g.gain.exponentialRampToValueAtTime(p,n+0.02);g.gain.exponentialRampToValueAtTime(0.0001,n+d); o1.connect(g);g.connect(c.destination);o1.start(n);o1.stop(n+d+0.03); }
-  function playCountdownTick(n){ playTone(130,0,0.28,'sine',0.35); playTone(n===1?880:660,0,0.22,'triangle',0.2); }
+  async function findMyPass(forcedQuery){
+    const q=(forcedQuery!==undefined?String(forcedQuery):document.getElementById('searchQuery').value).trim();
+    if(!q){alert('नाव, मोबाईल किंवा रजिस्ट्रेशन नंबर टाका.');return;}
+    const btn=document.getElementById('findBtn'), listBox=document.getElementById('findMatchesList');
+    if(btn){btn.disabled=true;btn.textContent='शोध सुरू आहे... ⏳';}
+    if(listBox) listBox.innerHTML='';
+    try{
+      const r=await postApi({action:'findPass',query:q},25000);
+      if(r.status==='success'){ showPassAndPoster(r.record,false); }
+      else if(r.status==='multiple' && Array.isArray(r.matches)){
+        let h='<div style="font-size:0.86rem;font-weight:700;color:#14532d;margin-bottom:8px;">'+escapeHtml(r.message)+'</div>';
+        r.matches.forEach(m=>{
+          h+='<button type="button" class="match-choice-btn" onclick="findMyPass(\''+escapeHtml(m.regId).replace(/'/g,"\\'")+'\')">'+
+            '<div style="font-weight:800;color:#111827;">'+escapeHtml(m.fullName)+'</div>'+
+            '<div style="font-size:0.78rem;color:#374151;">🆔 '+escapeHtml(m.regId)+(m.admissionYear?' • प्रवेश: '+escapeHtml(m.admissionYear):'')+(m.taluka?' • ता. '+escapeHtml(m.taluka):'')+'</div></button>';
+        });
+        if(listBox) listBox.innerHTML=h;
+      } else alert(r.message||'नोंद नाही.');
+    }catch(e){alert('त्रुटी: '+e.message);}finally{if(btn){btn.disabled=false;btn.textContent='माहिती व पास शोधा 🔍';}}
+  }
+
+  function showPassAndPoster(info,auto){ currentRegId=info.regId||'';currentMember=info;const ph=info.photoBase64||DEFAULT_AVATAR;document.getElementById('passPhoto').src=ph;document.getElementById('passName').textContent=info.fullName;document.getElementById('passMeta').textContent=info.occupationType+' • ता. '+info.taluka;document.getElementById('passIdBadge').textContent='ID: '+currentRegId;renderPassQR(currentRegId);switchTab('directory',true);document.getElementById('resultSection').classList.remove('hidden');if(auto)document.getElementById('welcomeModal').classList.remove('hidden'); }
+  function saveMagicLinkToWhatsApp(){ const link=window.location.origin+window.location.pathname+'?id='+encodeURIComponent(currentRegId);const wa=cleanMobileNumber(currentMember.whatsapp);window.open((wa.length===10?'https://wa.me/91'+wa:'https://wa.me/')+'?text='+encodeURIComponent('🌾 '+currentRegId+' '+link),'_blank','noopener,noreferrer'); }
+  async function downloadImage(id,fn){ if(typeof html2canvas==='undefined')return;const cv=await html2canvas(document.getElementById(id),{scale:2,useCORS:true});const a=document.createElement('a');a.download=fn;a.href=cv.toDataURL('image/png');document.body.appendChild(a);a.click();document.body.removeChild(a); }
+  async function buildPdfPassDoc(){ const cv=await html2canvas(document.getElementById('entryPassCard'),{scale:2,useCORS:true});const {jsPDF}=window.jspdf;const w=105,h=cv.height*w/cv.width;const doc=new jsPDF({orientation:'portrait',unit:'mm',format:[w,h]});doc.addImage(cv.toDataURL('image/png'),'PNG',0,0,w,h);return doc; }
+  async function downloadPdfPass(id){ const doc=await buildPdfPassDoc();doc.save('Agricos_Pass_'+safeFileId(id)+'.pdf'); }
+  async function sharePdfPass(){ try{const doc=await buildPdfPassDoc();const file=new File([doc.output('blob')],'Agricos_Pass.pdf',{type:'application/pdf'});if(navigator.canShare&&navigator.canShare({files:[file]}))await navigator.share({files:[file]});else doc.save('Agricos_Pass.pdf');}catch(e){} }
+
+  function getAudioContext(){ if(!audioCtx){const AC=window.AudioContext||window.webkitAudioContext;if(AC)audioCtx=new AC();}if(audioCtx&&audioCtx.state==='suspended')audioCtx.resume().catch(()=>{});return audioCtx; }
+  function playTone(f,o,d,t='triangle',p=0.22){ const c=getAudioContext();if(!c)return;const n=c.currentTime+o,o1=c.createOscillator(),g=c.createGain();o1.type=t;o1.frequency.setValueAtTime(f,n);g.gain.setValueAtTime(0.0001,n);g.gain.exponentialRampToValueAtTime(p,n+0.02);g.gain.exponentialRampToValueAtTime(0.0001,n+d);o1.connect(g);g.connect(c.destination);o1.start(n);o1.stop(n+d+0.03); }
+  function playCountdownTick(n){ playTone(130,0,0.28,'sine',0.35);playTone(n===1?880:660,0,0.22,'triangle',0.2); }
   function playLaunchFanfare(){ [[523.25,0,0.35],[659.25,0.14,0.35],[783.99,0.28,0.4],[1046.5,0.44,0.95],[1318.5,0.72,0.85]].forEach(x=>playTone(x[0],x[1],x[2],'triangle',0.26)); }
-  function enableStageSound(){ getAudioContext(); playTone(880,0,0.2); document.getElementById('stageSoundBtn').classList.add('sound-on'); }
-  function toggleStageFullscreen(){ if(!document.fullscreenElement)document.documentElement.requestFullscreen().catch(()=>{}); else document.exitFullscreen().catch(()=>{}); }
-  function launchConfettiShower(dur=8500){ const cv=document.getElementById('confettiCanvas'); cv.classList.remove('hidden'); const ctx=cv.getContext('2d'); cv.width=innerWidth; cv.height=innerHeight; const cols=['#f59e0b','#f97316','#ef4444','#ec4899','#22c55e','#fde047']; const ps=Array.from({length:220},()=>({x:Math.random()*cv.width,y:-20-Math.random()*cv.height,rx:5+Math.random()*7,ry:3+Math.random()*5,vx:(Math.random()-0.5)*3.6,vy:2.2+Math.random()*3.8,rot:Math.random()*6,vr:(Math.random()-0.5)*0.18,c:cols[Math.floor(Math.random()*cols.length)]})); const t0=performance.now(); const step=now=>{ const e=now-t0; ctx.clearRect(0,0,cv.width,cv.height); ctx.globalAlpha=e>dur-1400?Math.max(0,(dur-e)/1400):1; ps.forEach(p=>{p.x+=p.vx+Math.sin(e*0.004+p.rot)*0.8;p.y+=p.vy;p.rot+=p.vr;if(p.y>cv.height+20&&e<dur-1600){p.y=-20;p.x=Math.random()*cv.width;}ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.fillStyle=p.c;ctx.beginPath();ctx.ellipse(0,0,p.rx,p.ry,0,0,Math.PI*2);ctx.fill();ctx.restore();}); if(e<dur)requestAnimationFrame(step); else{ctx.clearRect(0,0,cv.width,cv.height);cv.classList.add('hidden');} }; requestAnimationFrame(step); }
-  function renderStageEventQR(){ if(typeof QRCode==='undefined')return; const q=document.getElementById('stageAudienceQR'); q.innerHTML=''; new QRCode(q,{text:EVENT_QR_PAYLOAD,width:118,height:118,colorDark:'#064e3b',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.H}); }
+  function enableStageSound(){ getAudioContext();playTone(880,0,0.2);document.getElementById('stageSoundBtn').classList.add('sound-on'); }
+  function toggleStageFullscreen(){ if(!document.fullscreenElement)document.documentElement.requestFullscreen().catch(()=>{});else document.exitFullscreen().catch(()=>{}); }
+  function launchConfettiShower(dur=8500){ const cv=document.getElementById('confettiCanvas');cv.classList.remove('hidden');const ctx=cv.getContext('2d');cv.width=innerWidth;cv.height=innerHeight;const cols=['#f59e0b','#f97316','#ef4444','#ec4899','#22c55e','#fde047'];const ps=Array.from({length:220},()=>({x:Math.random()*cv.width,y:-20-Math.random()*cv.height,rx:5+Math.random()*7,ry:3+Math.random()*5,vx:(Math.random()-0.5)*3.6,vy:2.2+Math.random()*3.8,rot:Math.random()*6,vr:(Math.random()-0.5)*0.18,c:cols[Math.floor(Math.random()*cols.length)]}));const t0=performance.now();const step=now=>{const e=now-t0;ctx.clearRect(0,0,cv.width,cv.height);ctx.globalAlpha=e>dur-1400?Math.max(0,(dur-e)/1400):1;ps.forEach(p=>{p.x+=p.vx+Math.sin(e*0.004+p.rot)*0.8;p.y+=p.vy;p.rot+=p.vr;if(p.y>cv.height+20&&e<dur-1600){p.y=-20;p.x=Math.random()*cv.width;}ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.fillStyle=p.c;ctx.beginPath();ctx.ellipse(0,0,p.rx,p.ry,0,0,Math.PI*2);ctx.fill();ctx.restore();});if(e<dur)requestAnimationFrame(step);else{ctx.clearRect(0,0,cv.width,cv.height);cv.classList.add('hidden');}};requestAnimationFrame(step); }
+  function renderStageEventQR(){ if(typeof QRCode==='undefined')return;const q=document.getElementById('stageAudienceQR');q.innerHTML='';new QRCode(q,{text:EVENT_QR_PAYLOAD,width:118,height:118,colorDark:'#064e3b',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.H}); }
 
-  async function initStageMode(){ document.getElementById('stageOverlay').classList.remove('hidden'); switchTab('directory',true); renderStageEventQR(); try{ const d=await postApi({action:'publicStats'},15000); document.getElementById('stageTotalCount').textContent=d.total; document.getElementById('stagePresentCount').textContent=d.presentCount; if(d.directoryLaunched){document.getElementById('stageLaunchActionWrap').classList.add('hidden');document.getElementById('stageAlreadyLiveBox').classList.remove('hidden');} else{stageInitialLocked=true;startStageWirelessPolling();} }catch(e){stageInitialLocked=true;startStageWirelessPolling();} }
-  function startStageWirelessPolling(){ clearInterval(stagePollTimer); stagePollTimer=setInterval(async()=>{ if(stageLaunching||!stageInitialLocked)return; try{const r=await postApi({action:'launchStatus'},10000);if(r.status==='success'&&r.directoryLaunched){clearInterval(stagePollTimer);runGrandLaunchSequence();}}catch(e){} },2500); }
-  async function triggerStageDirectLaunch(){ enableStageSound(); const pin=remoteAdminPin||prompt('PIN टाका:'); if(!pin)return; const r=await postApi({action:'setDirectoryLaunch',pin:pin.trim(),launched:true},15000); if(r.status==='success'){remoteAdminPin=pin.trim();clearInterval(stagePollTimer);runGrandLaunchSequence();}else alert(r.message||'चुकीचा PIN!'); }
-  async function resetStageToLocked(){ const pin=remoteAdminPin||prompt('PIN टाका:'); if(!pin)return; const r=await postApi({action:'setDirectoryLaunch',pin:pin.trim(),launched:false},15000); if(r.status==='success'){directoryLaunched=false;directoryLoaded=false;stageInitialLocked=true;syncDirectoryLockUI();document.getElementById('stageAlreadyLiveBox').classList.add('hidden');document.getElementById('stageLaunchActionWrap').classList.remove('hidden');startStageWirelessPolling();} }
+  async function initStageMode(){ document.getElementById('stageOverlay').classList.remove('hidden');switchTab('directory',true);renderStageEventQR();try{const d=await postApi({action:'publicStats'},15000);document.getElementById('stageTotalCount').textContent=d.total;document.getElementById('stagePresentCount').textContent=d.presentCount;if(d.directoryLaunched){document.getElementById('stageLaunchActionWrap').classList.add('hidden');document.getElementById('stageAlreadyLiveBox').classList.remove('hidden');}else{stageInitialLocked=true;startStageWirelessPolling();}}catch(e){stageInitialLocked=true;startStageWirelessPolling();} }
+  function startStageWirelessPolling(){ clearInterval(stagePollTimer);stagePollTimer=setInterval(async()=>{if(stageLaunching||!stageInitialLocked)return;try{const r=await postApi({action:'launchStatus'},10000);if(r.status==='success'&&r.directoryLaunched){clearInterval(stagePollTimer);runGrandLaunchSequence();}}catch(e){}},2500); }
+  async function triggerStageDirectLaunch(){ enableStageSound();const pin=remoteAdminPin||prompt('PIN टाका:');if(!pin)return;const r=await postApi({action:'setDirectoryLaunch',pin:pin.trim(),launched:true},15000);if(r.status==='success'){remoteAdminPin=pin.trim();clearInterval(stagePollTimer);runGrandLaunchSequence();}else alert(r.message||'चुकीचा PIN!'); }
+  async function resetStageToLocked(){ const pin=remoteAdminPin||prompt('PIN टाका:');if(!pin)return;const r=await postApi({action:'setDirectoryLaunch',pin:pin.trim(),launched:false},15000);if(r.status==='success'){directoryLaunched=false;directoryLoaded=false;stageInitialLocked=true;syncDirectoryLockUI();document.getElementById('stageAlreadyLiveBox').classList.add('hidden');document.getElementById('stageLaunchActionWrap').classList.remove('hidden');startStageWirelessPolling();} }
   function enterLiveDirectoryFromStage(){ clearInterval(stagePollTimer);document.getElementById('stageOverlay').classList.add('hidden');directoryLaunched=true;switchTab('directory',true);syncDirectoryLockUI();loadDirectory(true); }
-  async function runGrandLaunchSequence(){ if(stageLaunching)return; stageLaunching=true; renderStageEventQR(); document.getElementById('stageReadyView').classList.add('hidden'); document.getElementById('stageCountdownView').classList.remove('hidden'); directoryLaunched=true; switchTab('directory',true); syncDirectoryLockUI(); loadDirectory(true); const el=document.getElementById('stageCountdownNum'); for(let n=5;n>=1;n--){el.textContent=n;playCountdownTick(n);await delay(1000);} playLaunchFanfare(); launchConfettiShower(8500); document.getElementById('stageOverlay').classList.add('curtains-open'); await delay(2200); document.getElementById('stageOverlay').classList.add('hidden'); }
+  async function runGrandLaunchSequence(){ if(stageLaunching)return;stageLaunching=true;renderStageEventQR();document.getElementById('stageReadyView').classList.add('hidden');document.getElementById('stageCountdownView').classList.remove('hidden');directoryLaunched=true;switchTab('directory',true);syncDirectoryLockUI();loadDirectory(true);const el=document.getElementById('stageCountdownNum');for(let n=5;n>=1;n--){el.textContent=n;playCountdownTick(n);await delay(1000);}playLaunchFanfare();launchConfettiShower(8500);document.getElementById('stageOverlay').classList.add('curtains-open');await delay(2200);document.getElementById('stageOverlay').classList.add('hidden'); }
   function initRemoteMode(){ document.getElementById('remoteOverlay').classList.remove('hidden'); }
-  async function unlockRemoteController(){ const pin=document.getElementById('remotePinInput').value.trim(); if(!pin)return; const r=await postApi({action:'verifyPin',pin:pin},15000); if(r.status==='success'){remoteAdminPin=pin;document.getElementById('remotePinStep').classList.add('hidden');document.getElementById('remoteControlStep').classList.remove('hidden');updateRemoteUI(Boolean(r.directoryLaunched));}else alert(r.message||'चुकीचा PIN!'); }
-  function updateRemoteUI(live){ const b=document.getElementById('remoteStatusBadge'); b.className='remote-status-badge'+(live?' live':''); b.textContent=live?'🟢 लाईव्ह':'🔴 सज्ज'; }
-  async function triggerWirelessLaunch(){ const r=await postApi({action:'setDirectoryLaunch',pin:remoteAdminPin,launched:true},15000); if(r.status==='success'){playLaunchFanfare();launchConfettiShower(7500);updateRemoteUI(true);} }
-  async function lockDirectoryFromRemote(){ const r=await postApi({action:'setDirectoryLaunch',pin:remoteAdminPin,launched:false},15000); if(r.status==='success'){updateRemoteUI(false);alert('🔒 लॉक झाले.');} }
+  async function unlockRemoteController(){ const pin=document.getElementById('remotePinInput').value.trim();if(!pin)return;const r=await postApi({action:'verifyPin',pin:pin},15000);if(r.status==='success'){remoteAdminPin=pin;document.getElementById('remotePinStep').classList.add('hidden');document.getElementById('remoteControlStep').classList.remove('hidden');updateRemoteUI(Boolean(r.directoryLaunched));}else alert(r.message||'चुकीचा PIN!'); }
+  function updateRemoteUI(live){ const b=document.getElementById('remoteStatusBadge');b.className='remote-status-badge'+(live?' live':'');b.textContent=live?'🟢 लाईव्ह':'🔴 सज्ज'; }
+  async function triggerWirelessLaunch(){ const r=await postApi({action:'setDirectoryLaunch',pin:remoteAdminPin,launched:true},15000);if(r.status==='success'){playLaunchFanfare();launchConfettiShower(7500);updateRemoteUI(true);} }
+  async function lockDirectoryFromRemote(){ const r=await postApi({action:'setDirectoryLaunch',pin:remoteAdminPin,launched:false},15000);if(r.status==='success'){updateRemoteUI(false);alert('🔒 लॉक झाले.');} }
 
   (function init(){
     attachPortraitFallbacks();
-    const sel=document.getElementById('admissionYear'); sel.innerHTML='<option value="">निवडा...</option>';
+    const sel=document.getElementById('admissionYear');sel.innerHTML='<option value="">निवडा...</option>';
     for(let y=2026;y>=1968;y--){const o=document.createElement('option');o.value=String(y);o.textContent=String(y);sel.appendChild(o);}
     document.querySelectorAll('.js-map-link').forEach(a=>a.href=MAP_URL);
     document.getElementById('mobile').addEventListener('input',e=>{e.target.value=cleanMobileNumber(e.target.value);if(document.getElementById('sameAsMobile').checked)syncWhatsApp();});
     document.getElementById('whatsapp').addEventListener('input',e=>e.target.value=cleanMobileNumber(e.target.value));
+    document.getElementById('searchQuery').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();findMyPass();}});
     document.getElementById('cameraInput').addEventListener('change',handlePhotoFile);
     document.getElementById('galleryInput').addEventListener('change',handlePhotoFile);
     document.getElementById('regForm').addEventListener('submit',handleFormSubmit);
