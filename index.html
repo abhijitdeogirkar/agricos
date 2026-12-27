@@ -877,7 +877,69 @@
   function getAudioContext(){ if(!audioCtx){const AC=window.AudioContext||window.webkitAudioContext;if(AC)audioCtx=new AC();}if(audioCtx&&audioCtx.state==='suspended')audioCtx.resume().catch(()=>{});return audioCtx; }
   function playTone(f,o,d,t='triangle',p=0.22){ const c=getAudioContext();if(!c)return;const n=c.currentTime+o,o1=c.createOscillator(),g=c.createGain();o1.type=t;o1.frequency.setValueAtTime(f,n);g.gain.setValueAtTime(0.0001,n);g.gain.exponentialRampToValueAtTime(p,n+0.02);g.gain.exponentialRampToValueAtTime(0.0001,n+d);o1.connect(g);g.connect(c.destination);o1.start(n);o1.stop(n+d+0.03); }
   function playCountdownTick(n){ playTone(130,0,0.28,'sine',0.35);playTone(n===1?880:660,0,0.22,'triangle',0.2); }
-  function playLaunchFanfare(){ [[523.25,0,0.35],[659.25,0.14,0.35],[783.99,0.28,0.4],[1046.5,0.44,0.95],[1318.5,0.72,0.85]].forEach(x=>playTone(x[0],x[1],x[2],'triangle',0.26)); }
+  function playApplauseBurst(durationSec = 6.5) {
+    const ctx = getAudioContext();
+    if (!ctx) return;
+    try {
+      const sr = ctx.sampleRate;
+      const totalSamples = Math.floor(sr * durationSec);
+      const buf = ctx.createBuffer(2, totalSamples, sr);
+
+      for (let chIdx = 0; chIdx < 2; chIdx++) {
+        const data = buf.getChannelData(chIdx);
+        // अनेक टाळ्यांचे वेगवेगळे थर (Dense Crowd Claps)
+        const clapCount = 260;
+        for (let c = 0; c < clapCount; c++) {
+          const startPos = Math.floor(Math.random() * (totalSamples - sr * 0.08));
+          const clapLen = Math.floor(sr * (0.025 + Math.random() * 0.045));
+          const tSec = startPos / sr;
+          // सुरुवातीला एकदम जोरदार, नंतर हळू हळू विरघळणारा कडकडाट
+          const envOverall = tSec < 0.4 ? (tSec / 0.4) : Math.max(0.18, Math.pow(1 - (tSec - 0.4) / durationSec, 0.75));
+          const amp = (0.35 + Math.random() * 0.45) * envOverall;
+          for (let j = 0; j < clapLen && (startPos + j) < totalSamples; j++) {
+            const localEnv = Math.exp(-j / (sr * 0.011));
+            data[startPos + j] += (Math.random() * 2 - 1) * localEnv * amp;
+          }
+        }
+        // पार्श्वभूमीवरील सभागृहाचा आवाज (Hall Ambience)
+        for (let i = 0; i < totalSamples; i++) {
+          const tSec = i / sr;
+          const swell = tSec < 0.35 ? (tSec / 0.35) : Math.max(0, 1 - (tSec - 0.35) / durationSec);
+          data[i] += (Math.random() * 2 - 1) * 0.14 * swell;
+        }
+      }
+
+      const src = ctx.createBufferSource();
+      src.buffer = buf;
+
+      const bp = ctx.createBiquadFilter();
+      bp.type = 'bandpass';
+      bp.frequency.value = 1400;
+      bp.Q.value = 0.55;
+
+      const compressor = ctx.createDynamicsCompressor();
+      compressor.threshold.value = -14;
+      compressor.knee.value = 18;
+      compressor.ratio.value = 6;
+
+      const masterGain = ctx.createGain();
+      masterGain.gain.setValueAtTime(0.05, ctx.currentTime);
+      masterGain.gain.linearRampToValueAtTime(1.45, ctx.currentTime + 0.18);
+      masterGain.gain.setValueAtTime(1.35, ctx.currentTime + durationSec - 1.2);
+      masterGain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + durationSec);
+
+      src.connect(bp);
+      bp.connect(compressor);
+      compressor.connect(masterGain);
+      masterGain.connect(ctx.destination);
+      src.start();
+    } catch (e) {}
+  }
+
+  function playLaunchFanfare(){
+    [[523.25,0,0.4],[659.25,0.14,0.4],[783.99,0.28,0.45],[1046.5,0.44,1.0],[1318.5,0.72,0.95],[1567.98,0.95,1.1]].forEach(x=>playTone(x[0],x[1],x[2],'triangle',0.32));
+    playApplauseBurst(6.5);
+  }
   function enableStageSound(){ getAudioContext();playTone(880,0,0.2);document.getElementById('stageSoundBtn').classList.add('sound-on'); }
   function toggleStageFullscreen(){ if(!document.fullscreenElement)document.documentElement.requestFullscreen().catch(()=>{});else document.exitFullscreen().catch(()=>{}); }
   function launchConfettiShower(dur=8500){ const cv=document.getElementById('confettiCanvas');cv.classList.remove('hidden');const ctx=cv.getContext('2d');cv.width=innerWidth;cv.height=innerHeight;const cols=['#f59e0b','#f97316','#ef4444','#ec4899','#22c55e','#fde047'];const ps=Array.from({length:220},()=>({x:Math.random()*cv.width,y:-20-Math.random()*cv.height,rx:5+Math.random()*7,ry:3+Math.random()*5,vx:(Math.random()-0.5)*3.6,vy:2.2+Math.random()*3.8,rot:Math.random()*6,vr:(Math.random()-0.5)*0.18,c:cols[Math.floor(Math.random()*cols.length)]}));const t0=performance.now();const step=now=>{const e=now-t0;ctx.clearRect(0,0,cv.width,cv.height);ctx.globalAlpha=e>dur-1400?Math.max(0,(dur-e)/1400):1;ps.forEach(p=>{p.x+=p.vx+Math.sin(e*0.004+p.rot)*0.8;p.y+=p.vy;p.rot+=p.vr;if(p.y>cv.height+20&&e<dur-1600){p.y=-20;p.x=Math.random()*cv.width;}ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.fillStyle=p.c;ctx.beginPath();ctx.ellipse(0,0,p.rx,p.ry,0,0,Math.PI*2);ctx.fill();ctx.restore();});if(e<dur)requestAnimationFrame(step);else{ctx.clearRect(0,0,cv.width,cv.height);cv.classList.add('hidden');}};requestAnimationFrame(step); }
